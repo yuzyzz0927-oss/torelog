@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0d">
+  <meta name="torelog-build" content="20261222-v1.0e">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -423,18 +423,45 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 .photo-viewer-bar{display:flex;gap:12px;margin-top:14px}
 .photo-viewer-btn{min-height:44px;padding:0 22px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:900;font-size:15px}
 .photo-viewer-btn.danger{border-color:#ff5d73;color:#ff5d73}
+.brandbar{padding:0 0 12px;margin-bottom:14px;align-items:center}
+.logo{width:36px;height:38px}
+.volt-clock{width:min(34vw,170px)}
+.set-foot:not(:has(span:not(:empty))){display:none}
+.set-row .set-number .dot,.remove-set:disabled{display:none}
+.set-foot,.set-field label,.remove-set,.bw-btn,.sets-count,.tag,.cal-key,.set-chip,.entry .meta{font-size:13px}
+.set-foot,.entry .meta,.hint{color:#c9cdc9}
+#todayList .entry-bottom .rmvalue{font-size:13px}
+.memo-quick textarea{min-height:50px!important}
+.save-exercise{min-height:58px!important;margin-bottom:22px}
+#calTitle{font-weight:800}
+.cal-grid>span{border:0;background:transparent;padding:4px 0;font-size:13px;color:#b9bcb9}
+.paint-tools{margin-top:16px;border-top:1px solid #34383a}
+.paint-tools summary{cursor:pointer;min-height:44px;padding:12px 0 6px;font-weight:800;color:#d9ff43}
+.top-five{margin-top:0;border-top:0}
+.top-five summary{padding:8px 0}
+.volume-summary-card h3{margin-bottom:12px}
+.volume-summary{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.volume-summary-item{min-height:0!important;padding:12px 10px!important;gap:4px;border-radius:6px}
+.volume-summary-item:first-child{grid-column:1/-1;padding:16px!important}
+.volume-summary-label{font-size:14px!important}
+.volume-summary-item strong{font-size:24px!important;gap:3px}
+.volume-summary-item:first-child strong{font-size:52px!important}
+.volume-summary-item strong small{font-size:13px!important}
+.volume-summary-item:not(:first-child) .volume-comparison{display:none}
+.volume-summary-item:first-child .volume-comparison{margin-top:8px;padding-top:10px}
+.growth-card .hint{margin-bottom:8px;font-size:14px}
 </style>
 </head>
 <body>
 <main class="page">
-  <header class="brandbar"><div class="brand"><div class="logo logo-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="38" height="38" fill="#caff37"><rect x="4" y="17" width="5" height="14" rx="1.5"/><rect x="10" y="12" width="7" height="24" rx="2"/><rect x="17" y="22" width="14" height="4" rx="1"/><rect x="31" y="12" width="7" height="24" rx="2"/><rect x="39" y="17" width="5" height="14" rx="1.5"/></svg></div><div class="brand-copy"><div class="brand-kicker">PRESENTED BY YUZURU · EST. 2026</div><h1>筋トレ<span class="brand-accent">ログ</span></h1><div class="subtitle">筋トレ記録アプリ <span class="subtitle-separator">/</span> OWN YOUR PROGRESS.</div></div></div><span class="version">V1.0</span></header>
+  <header class="brandbar"><div class="brand"><div class="logo logo-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="38" height="38" fill="#caff37"><rect x="4" y="17" width="5" height="14" rx="1.5"/><rect x="10" y="12" width="7" height="24" rx="2"/><rect x="17" y="22" width="14" height="4" rx="1"/><rect x="31" y="12" width="7" height="24" rx="2"/><rect x="39" y="17" width="5" height="14" rx="1.5"/></svg></div><div class="brand-copy"><h1>筋トレ<span class="brand-accent">ログ</span></h1></div></div></header>
   <nav class="tabs" aria-label="画面を選択"><button class="tab active" data-tab="record" aria-current="page" type="button"><span class="tab-icon" aria-hidden="true">＋</span>記録する</button><button class="tab" data-tab="history" type="button"><span class="tab-icon" aria-hidden="true">▦</span>履歴</button><button class="tab" data-tab="analysis" type="button"><span class="tab-icon" aria-hidden="true">↗</span>分析</button></nav>
   <section id="record" class="panel active" aria-label="記録する">
     <div class="card">
       <form id="workoutForm">
 
         <div class="fields">
-          <div class="field wide"><div class="date-line"><div class="date-heading"><div class="date-picker"><span id="dateDisplay" aria-hidden="true"></span><label class="calendar-change">▦ 日付を変更 ▾<input id="date" type="date" required aria-label="トレーニング日"></label></div><div class="volt-clock" id="voltClock" role="img" aria-label="日本時間の時計"><svg viewBox="0 0 200 200" aria-hidden="true">
+          <div class="field wide"><div class="date-line"><div class="date-heading"><div class="date-picker"><span id="dateDisplay" aria-hidden="true"></span><label class="calendar-change">日付を変更<input id="date" type="date" required aria-label="トレーニング日"></label></div><div class="volt-clock" id="voltClock" role="img" aria-label="日本時間の時計"><svg viewBox="0 0 200 200" aria-hidden="true">
 <defs><radialGradient id="voltFace" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="#1d2318"/><stop offset="1" stop-color="#0b0d0c"/></radialGradient><filter id="voltGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <circle cx="100" cy="100" r="97" fill="url(#voltFace)" stroke="#2c332b" stroke-width="2"/>
 <g id="voltArcs"></g>
@@ -448,39 +475,39 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 <circle cx="100" cy="100" r="5.5" fill="#d9ff43"/><circle cx="100" cy="100" r="2" fill="#0b0d0c"/>
 </svg></div></div></div></div></div>
           <div id="dayPhotoSection" class="field wide day-photo" hidden><div class="day-photo-head"><span id="dayPhotoHeading" class="part-heading">📸 今日の写真</span></div><div id="dayPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div>
-          <div class="field wide"><span class="part-heading">部位（複数選択OK）</span><div id="partButtons" class="part-buttons" role="group" aria-label="鍛えた部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div></div>
+          <div class="field wide"><span class="part-heading">部位</span><div id="partButtons" class="part-buttons" role="group" aria-label="鍛えた部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div></div>
           <div class="field wide exercise-field"><label for="exercise" class="part-heading exercise-heading">種目</label><input id="exercise" type="text" maxlength="48" placeholder="＋ 種目を入力" aria-label="種目名" autocomplete="off" aria-controls="exerciseSuggestions" aria-expanded="false" required><div id="exerciseSuggestions" class="exercise-suggestions" role="listbox" aria-label="過去の種目候補" hidden></div></div>
           
         </div>
-        <div class="sets-head"><div class="sets-title">セット別の記録</div><div class="sets-count" id="setCount">1 セット</div></div>
+        <div class="sets-head"><div class="sets-title">セット</div><div class="sets-count" id="setCount">1 セット</div></div>
         <div id="setList" class="set-list" aria-live="polite"></div>
-        <button type="button" id="addSet" class="add-set"><span class="plus">＋</span>セットを追加</button><div class="field memo-quick"><label for="memo">メモ（任意）</label><textarea id="memo" maxlength="200" placeholder="例：2セット目は重量を落として追い込んだ"></textarea></div><div class="notice" id="previous" role="status"></div><input id="editingId" type="hidden"><button type="submit" id="submitLabel" class="primary save-exercise">この種目を終了し保存する！</button><button type="button" id="cancelEditing" class="ghost tiny" hidden>編集キャンセル</button>
+        <button type="button" id="addSet" class="add-set"><span class="plus">＋</span>セットを追加</button><div class="field memo-quick"><label for="memo">メモ</label><textarea id="memo" maxlength="200" placeholder=""></textarea></div><div class="notice" id="previous" role="status"></div><input id="editingId" type="hidden"><button type="submit" id="submitLabel" class="primary save-exercise">この種目を保存</button><button type="button" id="cancelEditing" class="ghost tiny" hidden>編集キャンセル</button>
         
       </form>
     </div>
     <div class="card"><div class="topline"><h3 id="selectedDateRecordHeading">今日の記録</h3><span class="tag" id="todayTag">0件</span></div><div id="todayList" class="list"></div></div>
   </section>
   <section id="history" class="panel" aria-label="履歴">
-    <div class="card"><h3>トレーニング履歴</h3><p class="hint">各セットの記録、総重量、推定1RMを確認できるよ。</p><div class="btnrow history-month"><button type="button" id="historyPrev" class="ghost tiny">◀ 前月</button><strong id="historyMonth"></strong><button type="button" id="historyNext" class="ghost tiny">翌月 ▶</button></div><div id="historyCalendar" class="cal-grid" aria-label="日付を選んで記録を見る"></div><div id="historyKey" class="cal-key" aria-label="色の説明"></div><h3 id="historyDayTitle">選択日の記録</h3><div id="historyList" class="list"></div><div class="history-total">その日の総重量 <strong id="historyTotal">0 kg</strong></div><div id="historyPhotoSection" class="history-photos" hidden><h3 class="history-photo-title">📸 この日の写真</h3><div id="historyPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div></div>
-    <div class="card"><h3>バックアップ</h3><p class="hint">記録はこの端末の中に保存されます。機種変更やアプリの削除に備えて、ときどきバックアップを取ってね。これまでの写真と、自分で追加した項目もいっしょに保存されるよ。</p><div class="btnrow"><button type="button" id="exportCsv" class="secondary">CSV出力</button><button type="button" id="exportJson" class="ghost">バックアップ保存</button><button type="button" id="importJson" class="ghost">バックアップ読込</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div>
+    <div class="card"><h3>トレーニング履歴</h3><div class="btnrow history-month"><button type="button" id="historyPrev" class="ghost tiny">◀ 前月</button><strong id="historyMonth"></strong><button type="button" id="historyNext" class="ghost tiny">翌月 ▶</button></div><div id="historyCalendar" class="cal-grid" aria-label="日付を選んで記録を見る"></div><div id="historyKey" class="cal-key" aria-label="色の説明"></div><h3 id="historyDayTitle">選択日の記録</h3><div id="historyList" class="list"></div><div class="history-total">その日の総重量 <strong id="historyTotal">0 kg</strong></div><div id="historyPhotoSection" class="history-photos" hidden><h3 class="history-photo-title">写真</h3><div id="historyPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div></div>
+    <div class="card"><h3>バックアップ</h3><p class="hint">機種変更やアプリの削除で記録は消えます。ときどき保存してね。</p><div class="btnrow"><button type="button" id="exportJson" class="secondary">保存</button><button type="button" id="importJson" class="ghost">読み込み</button><button type="button" id="exportCsv" class="ghost">CSV</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div>
   </section>
   <section id="analysis" class="panel" aria-label="分析">
     
 
-    <div class="card"><h3>種目別成長グラフ</h3><p class="hint">実施頻度が高い上位5種目の、日付ごとの最高推定1RM</p><div id="topProgressCharts" class="growth-charts"></div></div><div class="card"><h3>種目を選んで成長を見る</h3><p class="hint">過去に行った種目を選択できます。</p><select id="progressSelect" class="growth-select" aria-label="種目を選ぶ"></select><div id="progressBars" class="growth-charts"></div><p id="progressCaption" class="hint"></p></div>
+    <div class="card"><h3>成長グラフ</h3><p class="hint">推定1RM（1回だけ挙げられる重さの目安）</p><select id="progressSelect" class="growth-select" aria-label="種目を選ぶ"></select><div id="progressBars" class="growth-charts"></div><p id="progressCaption" class="hint"></p></div><div class="card"><details class="paint-tools top-five"><summary>よくやる5種目を並べて見る</summary><div id="topProgressCharts" class="growth-charts"></div></details></div>
   </section>
 
   <div id="record-extras">
-  <div class="card"><h3>📅 部位カレンダー</h3><p class="hint" style="margin:4px 0 12px">記録を保存すると自動で色がつくよ。手動で塗ることもできるよ。</p><div class="btnrow" style="margin-bottom:10px"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div id="calKey" class="cal-key" aria-label="色の説明"></div><p class="cal-help">手動で塗るとき：下の部位を選んでから日付をタップ🎨（選んだ色に置きかわるよ）。記録した日は、その日に鍛えた部位の色に自動でなるよ。手で塗った色を消すときは「リセット」を選んで日付をタップ。</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><form id="customPartForm" class="custom-part-form"><div class="custom-form-title">＋ カレンダーの項目を追加</div><div class="custom-form-fields"><label class="custom-name-label">名前<input id="customPartName" type="text" maxlength="50" required placeholder="例：スタジオ・ヨガ" aria-label="追加する項目の名前"></label><label class="custom-color-label">色を選ぶ<input id="customPartColor" type="color" value="#95613d" aria-label="追加する項目の色"></label></div><button class="custom-save-button" type="submit">＋ この名前と色を保存</button><p class="custom-form-note">保存すると上にボタンが増えるよ。選んでカレンダーの日付を押してね。</p></form><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>← リセットを選んで日付を押すと、<strong>手で塗った色が消えます</strong>（記録した部位の色は、記録を消さない限り残ります）</span></div></div>
+  <div class="card"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div id="calKey" class="cal-key" aria-label="色の説明"></div><details id="paintTools" class="paint-tools"><summary>手で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><form id="customPartForm" class="custom-part-form"><div class="custom-form-title">項目を追加</div><div class="custom-form-fields"><label class="custom-name-label">名前<input id="customPartName" type="text" maxlength="50" required placeholder="例：スタジオ・ヨガ" aria-label="追加する項目の名前"></label><label class="custom-color-label">色を選ぶ<input id="customPartColor" type="color" value="#95613d" aria-label="追加する項目の色"></label></div><button class="custom-save-button" type="submit">追加</button></form><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
   <div class="card volume-summary-card">
-      <div class="volume-summary">
-        <div class="volume-summary-item"><div class="volume-summary-label" id="todayVolumeLabel">TODAY / 今日の総重量</div><strong id="todayVolumeTotal">0 <small>kg</small></strong><div id="todayVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
-        <div class="volume-summary-item"><div class="volume-summary-label" id="monthVolumeLabel">THIS MONTH / 今月の総重量</div><strong id="monthVolumeTotal">0 <small>kg</small></strong><div id="monthVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
-        <div class="volume-summary-item"><div class="volume-summary-label" id="yearVolumeLabel">THIS YEAR / 今年の総重量</div><strong id="yearVolumeTotal">0 <small>kg</small></strong><div id="yearVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
-        <div class="volume-summary-item"><div class="volume-summary-label">LIFETIME / これまでの総重量</div><strong id="lifetimeVolumeTotal">0 <small>kg</small></strong><div id="lifetimeVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
+      <h3>総重量</h3><div class="volume-summary">
+        <div class="volume-summary-item"><div class="volume-summary-label" id="todayVolumeLabel">今日</div><strong id="todayVolumeTotal">0 <small>kg</small></strong><div id="todayVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
+        <div class="volume-summary-item"><div class="volume-summary-label" id="monthVolumeLabel">今月</div><strong id="monthVolumeTotal">0 <small>kg</small></strong><div id="monthVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
+        <div class="volume-summary-item"><div class="volume-summary-label" id="yearVolumeLabel">今年</div><strong id="yearVolumeTotal">0 <small>kg</small></strong><div id="yearVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
+        <div class="volume-summary-item"><div class="volume-summary-label">累計</div><strong id="lifetimeVolumeTotal">0 <small>kg</small></strong><div id="lifetimeVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
       </div>
     </div>
-  <p class="footer">筋トレログ Ver.1.0（presented by YUZURU）｜記録はこの端末の中だけに保存され、ほかの端末とは同期しません。大切な記録はバックアップしてください。<br>推定1RMは参考値であり、実際の最大挙上重量を保証するものではありません。</p>
+  <p class="footer">記録はこの端末の中だけに保存されます。<br>推定1RMは参考値です。<br>Ver.1.0 presented by YUZURU</p>
 
 </div>
 <div id="photoViewer" class="photo-viewer" hidden role="dialog" aria-modal="true" aria-label="写真"><img id="photoViewerImg" alt=""><div class="photo-viewer-bar"><button type="button" id="photoDelete" class="photo-viewer-btn danger">削除</button><button type="button" id="photoClose" class="photo-viewer-btn">閉じる</button></div></div>
@@ -584,7 +611,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
   function addSetRow(weight='',reps=''){
     if(setList.children.length>=MAX_SETS){notify(`最大${MAX_SETS}セットまで追加できるよ`);return;}
     const row=document.createElement('div');row.className='set-row';row.dataset.rowId=String(++setId);
-    row.innerHTML=`<div class="set-top"><span class="set-number"><span class="dot"></span><span class="number-label">1セット目</span></span><label class="done-toggle"><input class="donebox" type="checkbox"><span>完了</span></label><button type="button" class="remove-set" aria-label="このセットを削除">✕ 削除</button></div><div class="set-inputs"><div class="set-field set-field-weight"><div class="weight-label-row"><label for="weight-${setId}">重量 (kg)</label><button type="button" class="bw-btn" aria-label="自重にする">🙋 自重</button></div><div class="weight-control"><button type="button" class="step-btn" data-weight-step="-1" aria-label="重量を2.5kg減らす">−</button><input id="weight-${setId}" class="set-weight" type="text" inputmode="decimal" role="spinbutton" aria-valuemin="0" aria-valuemax="1000" placeholder="60 / 自重" required><button type="button" class="step-btn" data-weight-step="1" aria-label="重量を2.5kg増やす">＋</button></div></div><div class="set-field set-field-reps"><label for="reps-${setId}">回数</label><input id="reps-${setId}" class="set-reps" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="10" required></div></div><div class="set-foot"><span class="set-volume">総重量：—</span><span class="rm">推定1RM：—</span></div>`;
+    row.innerHTML=`<div class="set-top"><span class="set-number"><span class="dot"></span><span class="number-label">1セット目</span></span><label class="done-toggle"><input class="donebox" type="checkbox"><span>完了</span></label><button type="button" class="remove-set" aria-label="このセットを削除">削除</button></div><div class="set-inputs"><div class="set-field set-field-weight"><div class="weight-label-row"><label for="weight-${setId}">重量 (kg)</label><button type="button" class="bw-btn" aria-label="自重にする">自重</button></div><div class="weight-control"><button type="button" class="step-btn" data-weight-step="-1" aria-label="重量を2.5kg減らす">−</button><input id="weight-${setId}" class="set-weight" type="text" inputmode="decimal" role="spinbutton" aria-valuemin="0" aria-valuemax="1000" placeholder="60" required><button type="button" class="step-btn" data-weight-step="1" aria-label="重量を2.5kg増やす">＋</button></div></div><div class="set-field set-field-reps"><label for="reps-${setId}">回数</label><input id="reps-${setId}" class="set-reps" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="10" required></div></div><div class="set-foot"><span class="set-volume"></span><span class="rm"></span></div>`;
     setList.appendChild(row);
     row.querySelector('.set-weight').value=(weight===0||weight==='0')?BW:weight;syncWeight(row.querySelector('.set-weight'));
     row.querySelector('.set-reps').value=reps;syncReps(row.querySelector('.set-reps'));
@@ -592,7 +619,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
   }
   function renumberSets(){const count=setList.children.length;Array.from(setList.children).forEach((r,i)=>{r.querySelector('.number-label').textContent=`${i+1}セット目`;r.querySelector('.remove-set').disabled=count===1;r.querySelector('.remove-set').setAttribute('aria-label',`${i+1}セット目を削除`);});$('setCount').textContent=`${count} セット`;$('addSet').disabled=count>=MAX_SETS;}
   function setValues(row){const weightInput=row.querySelector('.set-weight');if(weightInput.dataset.composing)return null;const w=weightInput.value,r=row.querySelector('.set-reps').value;if(w===''||r==='')return null;const obj={weight:readWeight(w),reps:readReps(r)};return validSet(obj)?obj:null;}
-  function refreshPreview(){let sum=0,count=0,rms=[];Array.from(setList.children).forEach(row=>{const s=setValues(row),v=s?s.weight*s.reps:null,rm=s?oneRm(s.weight,s.reps):null;if(s){count++;sum+=v;if(rm!==null)rms.push(rm);}row.querySelector('.set-volume').textContent=v===null?'総重量：—':s.weight===0?'総重量：自重':`総重量：${fmt(v)} kg`;row.querySelector('.rm').textContent=rm===null?'推定1RM：—':`推定1RM：${fmt(rm)} kg`;});}
+  function refreshPreview(){let sum=0,count=0,rms=[];Array.from(setList.children).forEach(row=>{const s=setValues(row),v=s?s.weight*s.reps:null,rm=s?oneRm(s.weight,s.reps):null;if(s){count++;sum+=v;if(rm!==null)rms.push(rm);}row.querySelector('.set-volume').textContent=v===null?'':s.weight===0?'総重量：自重':`総重量：${fmt(v)} kg`;row.querySelector('.rm').textContent=rm===null?'':`推定1RM：${fmt(rm)} kg`;});}
   $('addSet').addEventListener('click',()=>{const last=setList.lastElementChild;const w=last?last.querySelector('.set-weight').value:'';const r=last?last.querySelector('.set-reps').value:'';addSetRow(w,r);const field=setList.lastElementChild.querySelector('.set-weight');field.focus();moveSetCaretToEnd(field);});
   // On iPhone and desktop, tapping any set numeric field puts the caret after the units digit.
   setList.addEventListener('focusin',e=>{
@@ -650,7 +677,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
   function dates7(){const a=[];for(let i=6;i>=0;i--){const d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-i);a.push(d.toISOString().slice(0,10));}return a;}
   function renderList(id,list){const box=$(id);box.innerHTML='';if(!list.length){box.innerHTML='<div class="empty">まだ記録はないよ。<br>最初のトレーニングを登録してみよう！</div>';return;}
     let seenSession='';
-    sorted(list).forEach(x=>{if(id==='historyList'&&x.sessionId&&x.sessionId!==seenSession){const group=document.createElement('div');group.className='hint';group.style.margin='6px 0 0';group.textContent='🏋️ 同じトレーニングの記録';box.appendChild(group);seenSession=x.sessionId;}const node=document.createElement('div');node.className='entry';const rm=maxRm(x.setsData);const chips=x.setsData.map((s,i)=>`<span class="set-chip">${x.completed?.[i]?"✅ ":""}${i+1}：${wtext(s.weight)} × ${fmt(s.reps)}回</span>`).join('');node.innerHTML=`<div class="entry-top"><div><div class="exercise">${escape(x.exercise)}</div>${id==='todayList'?(x.bodyParts?.length||x.bodyPart?'<div class="entry-part-tags">'+(x.bodyParts?.length?x.bodyParts:[x.bodyPart]).map(p=>'<span class="entry-part-tag" style="--badge-color:'+(partColors[p]||'#a88bff')+'">'+escape(p)+'</span>').join('')+'</div>':''):''}<div class="meta">${id==='todayList'?'':escape(x.date)+' ・ '+totalSets(x)+'セット'}${id==='todayList'?'':((x.bodyParts?.length||x.bodyPart)?' ・ '+escape((x.bodyParts?.length?x.bodyParts:[x.bodyPart]).join('・')):'')}${x.durationMinutes?' ・ '+x.durationMinutes+'分':''}${x.memo?' ・ '+escape(x.memo):''}</div></div><div class="entry-actions"><button class="ghost tiny" type="button" data-edit="${escape(x.id)}">編集</button><button class="delete" type="button" data-delete="${escape(x.id)}">削除</button></div></div><div class="entry-sets">${chips}</div><div class="entry-bottom">${id==='todayList'?'':`<span class="amount">総重量 ${fmt(volume(x.setsData))} kg</span>`}<span class="rmvalue">推定1RM ${rm?fmt(rm)+' kg':'—'}</span></div>`;box.appendChild(node);});
+    sorted(list).forEach(x=>{if(id==='historyList'&&x.sessionId&&x.sessionId!==seenSession){const group=document.createElement('div');group.className='hint';group.style.margin='6px 0 0';seenSession=x.sessionId;}const node=document.createElement('div');node.className='entry';const rm=maxRm(x.setsData);const chips=x.setsData.map((s,i)=>`<span class="set-chip">${x.completed?.[i]?"✓ ":""}${wtext(s.weight)} × ${fmt(s.reps)}回</span>`).join('');node.innerHTML=`<div class="entry-top"><div><div class="exercise">${escape(x.exercise)}</div>${id==='todayList'?(x.bodyParts?.length||x.bodyPart?'<div class="entry-part-tags">'+(x.bodyParts?.length?x.bodyParts:[x.bodyPart]).map(p=>'<span class="entry-part-tag" style="--badge-color:'+(partColors[p]||'#a88bff')+'">'+escape(p)+'</span>').join('')+'</div>':''):''}<div class="meta">${id==='todayList'?'':totalSets(x)+'セット'}${id==='todayList'?'':((x.bodyParts?.length||x.bodyPart)?' ・ '+escape((x.bodyParts?.length?x.bodyParts:[x.bodyPart]).join('・')):'')}${x.durationMinutes?' ・ '+x.durationMinutes+'分':''}${x.memo?(id==='todayList'?'':' ・ ')+escape(x.memo):''}</div></div><div class="entry-actions"><button class="ghost tiny" type="button" data-edit="${escape(x.id)}">編集</button><button class="delete" type="button" data-delete="${escape(x.id)}">削除</button></div></div><div class="entry-sets">${chips}</div><div class="entry-bottom">${id==='todayList'?'':`<span class="amount">総重量 ${fmt(volume(x.setsData))} kg</span>`}<span class="rmvalue">推定1RM ${rm?fmt(rm)+' kg':'—'}</span></div>`;box.appendChild(node);});
   }
   // 57種類の重量比較。重量は代表的な概算。キャラクター・実在人物・商品名は使わない（販売時の権利リスク回避）。
   const comparisonThings=[["ネコ（大きめ）",6,"匹","🐈","猫の手も借りたい…どころか猫ごと持ち上げた。"],["ボウリングの球",7,"個","🎳","レーンに流したら床が先にストライク。"],["スイカ",8,"玉","🍉","夏祭りのスイカ割り、腕力だけで閉幕。"],["米袋",10,"袋","🍚","炊飯器が労働基準監督署へ駆け込んだ。"],["中型犬",15,"匹","🐕","散歩というより犬の引っ越し。"],["灯油ポリタンク",18,"本","🛢️","冬支度の規模が石油会社。"],["自転車",20,"台","🚲","駐輪場の管理人から指名手配。"],["電子レンジ",20,"台","🍱","温める前に持ち上げてどうする。"],["ビール樽",25,"樽","🍺","居酒屋の地下倉庫で伝説になれる。"],["小学生",30,"人分","🎒","運動会の組体操、発注先が間違ってる。"],["大型犬",40,"匹","🐕","ドッグランが重量挙げ会場に変わった。"],["洗濯機",45,"台","🫧","脱水より先に筋肉が遠心分離。"],["大人1人",65,"人分","🧍","満員電車の乗客をまとめて筋トレに換算。"],["冷蔵庫",94,"台","🧊","引っ越し業者から役員待遇でスカウト。"],["パンダ",120,"頭","🐼","笹より先にパンダを持ち上げてどうする。"],["お相撲さん",150,"人分","🏆","土俵がなくても勝手に千秋楽。"],["ヘビー級格闘家",120,"人分","💪","筋肉が筋肉を持ち上げる無限ループ。"],["ゴリラ",180,"頭","🦍","親戚を何頭持ち上げるつもりだ。"],["トラ",220,"頭","🐅","虎の威を借るどころか、虎を担いでる。"],["グランドピアノ",320,"台","🎹","ショパンも「持つんかい」って言う。"],["自動販売機",400,"台","🥤","飲み物じゃなく自販機ごとお持ち帰り。"],["シロクマ",500,"頭","🐻‍❄️","北極から「それ筋トレ？」と苦情。"],["競走馬",500,"頭","🐎","有馬記念が人力牽引レースに変更。"],["軽自動車",850,"台","🚙","駐車場でベンチプレスは禁止です。"],["キリン",1200,"頭","🦒","首が長くてもこの記録は二度見する。"],["カバ",1500,"頭","🦛","動物園の飼育員も二度見した。"],["ミニバン",2000,"台","🚐","家族旅行、車を担いで出発。"],["サイ",2300,"頭","🦏","角の問題じゃない。全体が重い。"],["アフリカゾウ",5000,"頭","🐘","鼻で笑われる前にこっちがゾウを超えた。"],["ティラノサウルス",7000,"頭","🦖","ジュラ紀のジムなら入会初日に出禁。"],["スクールバス",9000,"台","🚌","遠足の集合場所が筋トレ会場に。"],["モアイ像",12500,"体","🗿","イースター島が「返して」と言っている。"],["大型トラック",20000,"台","🚚","物流会社が土下座で入社を頼む。"],["路面電車",30000,"両","🚃","線路より腕のほうが頑丈説。"],["大型ショベルカー",40000,"台","🏗️","掘る前に持ち上げてどうする。"],["新幹線1両",45000,"両","🚅","次の停車駅はプロテイン売り場。"],["戦艦大和",72800000,"隻","🚢","筋トレが海軍の極秘作戦になった。"],["クジラ",100000,"頭","🐋","海より先にダンベルが干上がる。"],["蒸気機関車",120000,"両","🚂","汽笛より先に雄叫びが鳴った。"],["ジャンボジェット機",180000,"機","✈️","離陸しなくても腕だけが飛行中。"],["自由の女神",204000,"体","🗽","たいまつよりダンベル持たせたい。"],["エアバスA380",575000,"機","🛫","空港職員が全員ヘッドハンティング。"],["小型ロケット",1000000,"基","🚀","発射台がジムの床になった。"],["巨大観覧車",1500000,"基","🎡","回すんじゃない、持ち上げてる。"],["スペースシャトル",2000000,"機","🛰️","NASAから「筋トレの定義を教えて」。"],["潜水艦",3000000,"隻","🌊","潜る前に重量記録が浮上。"],["東京タワー",4000000,"基","🗼","東京の夜景が一瞬揺れた。"],["大型船",10000000,"隻","🛳️","船長も「積載量おかしくない？」。"],["エッフェル塔",10100000,"基","🇫🇷","パリから筋肉に感謝状。"],["高層ビル",20000000,"棟","🏢","エレベーターより先に腕が最上階へ。"],["東京スカイツリー",36000000,"基","🏙️","地上634mから拍手が聞こえる。"],["国会議事堂",109000000,"棟","🏛️","本日の議題「なぜ持ち上がった？」。"],["ピラミッド",6000000000,"基","🔺","ファラオも建設業者も困惑している。"],["富士山",1000000000000000,"座","🗻","登山するな。山ごと持つな。"],["月",7.35e+22,"個","🌙","ウサギが餅つきを中断した。"],["地球",5.97e+24,"個","🌏","ジムの住所が「惑星」になった。"],["太陽",1.99e+30,"個","☀️","もう日焼けでは済まない。宇宙規模。"]];
@@ -687,9 +714,9 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
   document.querySelectorAll('.volume-summary-item').forEach(item=>volumeResizeObserver.observe(item));
   function updateVolumeLabels(date){
     const [y,m,d]=date.split('-').map(Number),[ty,tm]=today.split('-').map(Number);
-    $('todayVolumeLabel').textContent=date===today?'TODAY / 今日の総重量':`DAY / ${m}月${d}日の総重量`;
-    $('monthVolumeLabel').textContent=y===ty&&m===tm?'THIS MONTH / 今月の総重量':`MONTH / ${y}年${m}月の総重量`;
-    $('yearVolumeLabel').textContent=y===ty?'THIS YEAR / 今年の総重量':`YEAR / ${y}年の総重量`;
+    $('todayVolumeLabel').textContent=date===today?'今日':`${m}月${d}日`;
+    $('monthVolumeLabel').textContent=y===ty&&m===tm?'今月':`${m}月`;
+    $('yearVolumeLabel').textContent=y===ty?'今年':`${y}年`;
   }
   function volumeTotals(records,date){
     const totals={today:0,month:0,year:0,lifetime:0};
@@ -749,12 +776,12 @@ updatePrevious();renderExtras();
     const x={id:editId||Date.now().toString(36)+Math.random().toString(36).slice(2,9),createdAt:prior?.createdAt||Date.now(),date,exercise,setsData,memo,durationMinutes,bodyParts:getSelectedParts(),bodyPart:getSelectedParts()[0]||'',completed:setRows.map(z=>z.querySelector('.donebox').checked),sessionId:prior?.sessionId||activeSession||'session-'+Date.now()};
     if(editId)entries=entries.map(z=>z.id===editId?x:z);else entries.push(x);
     if(!save()){entries=old;return;}
-    if(!editId&&bestBefore>0&&Math.max(...setsData.map(z=>z.weight))>bestBefore)setTimeout(()=>{notify('⚡ 自己ベスト更新！おめでとう！');window.torelogStorm?.();},700);$('exercise').value='';hideExerciseSuggestions();updatePrevious();$('memo').value='';setList.innerHTML='';addSetRow();$('editingId').value='';$('submitLabel').textContent='この種目を終了し保存する！';$('cancelEditing').hidden=true;
+    if(!editId&&bestBefore>0&&Math.max(...setsData.map(z=>z.weight))>bestBefore)setTimeout(()=>{notify('⚡ 自己ベスト更新！おめでとう！');window.torelogStorm?.();},700);$('exercise').value='';hideExerciseSuggestions();updatePrevious();$('memo').value='';setList.innerHTML='';addSetRow();$('editingId').value='';$('submitLabel').textContent='この種目を保存';$('cancelEditing').hidden=true;
     // The calendar color comes straight from the saved record; fill in any old records that still have no part.
     scheduleBackfill();
     redraw();notify(editId?'記録を修正したよ！':setsData.length+'セットを保存したよ！');});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(!b)return;const x=entries.find(z=>z.id===b.dataset.edit);if(!x)return;document.querySelector('[data-tab="record"]').click();$('editingId').value=x.id;$('date').value=x.date;updateDateDisplay();$('exercise').value=x.exercise;setSelectedParts(x.bodyParts||x.bodyPart||[]);$('memo').value=x.memo||'';setList.replaceChildren();x.setsData.forEach((z,i)=>{addSetRow(z.weight,z.reps);setList.lastElementChild.querySelector('.donebox').checked=!!x.completed?.[i]});$('submitLabel').textContent='変更を保存する';$('cancelEditing').hidden=false;window.scrollTo(0,0);notify('記録を編集中');});
-  $('cancelEditing').addEventListener('click',()=>{$('editingId').value='';$('submitLabel').textContent='この種目を終了し保存する！';$('cancelEditing').hidden=true;$('exercise').value='';$('memo').value='';setList.replaceChildren();addSetRow();restoreDayParts();updatePrevious();hideExerciseSuggestions();notify('編集をキャンセルしたよ');});
+  $('cancelEditing').addEventListener('click',()=>{$('editingId').value='';$('submitLabel').textContent='この種目を保存';$('cancelEditing').hidden=true;$('exercise').value='';$('memo').value='';setList.replaceChildren();addSetRow();restoreDayParts();updatePrevious();hideExerciseSuggestions();notify('編集をキャンセルしたよ');});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(!confirm('このトレーニング記録を削除しますか？'))return;const old=[...entries];entries=entries.filter(x=>x.id!==b.dataset.delete);if(!save()){entries=old;return;}redraw();notify('記録を削除したよ');});
   document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>{const active=t===b;t.classList.toggle('active',active);if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));document.body.dataset.activeTab=b.dataset.tab;window.scrollTo({top:0,behavior:'instant'});}));
   $('historyPrev').addEventListener('click',()=>{historyMonthOffset--;drawHistory();});$('historyNext').addEventListener('click',()=>{historyMonthOffset++;drawHistory();});
@@ -958,7 +985,7 @@ updatePrevious();renderExtras();
     points.forEach((p,i)=>{const dot=add('circle',{cx:x(i),cy:y(p.rm),r:4.5,fill:'#111314',stroke:'#d9ff43','stroke-width':2}),t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=p.date+' '+fmt(p.rm)+'kg';dot.appendChild(t);});
     [...new Set([0,Math.floor((points.length-1)/2),points.length-1])].forEach(i=>add('text',{x:x(i),y:177,fill:'#9b9ea1','font-size':11,'text-anchor':'middle'},points[i].date.slice(5).replace('-','/')));
     box.appendChild(svg);
-    const details=document.createElement('p');details.className='hint';details.textContent='初回 '+fmt(points[0].rm)+'kg → 最新 '+fmt(points[points.length-1].rm)+'kg / 最高 '+fmt(maximum)+'kg';box.appendChild(details);
+    const details=document.createElement('p');details.className='hint';details.textContent=fmt(points[0].rm)+' → '+fmt(points[points.length-1].rm)+' kg（最高 '+fmt(maximum)+'）';box.appendChild(details);
     return box;
   }
   function renderExtras(){
@@ -972,7 +999,7 @@ updatePrevious();renderExtras();
     if(!names.length){const p=document.createElement('p');p.className='hint';p.textContent='記録が増えると上位5種目が表示されるよ';top.appendChild(p);}
     drawProgress();drawCalendar();
   }
-  function drawProgress(){const area=$('progressBars');area.replaceChildren();const name=$('progressSelect').value;if(!name){$('progressCaption').textContent='まだ種目の記録がないよ';return;}area.appendChild(growthCard(name,entries.filter(e=>e.exercise===name).length));$('progressCaption').textContent='各日で最高の推定1RMを折れ線で表示';}
+  function drawProgress(){const area=$('progressBars');area.replaceChildren();const name=$('progressSelect').value;if(!name){$('progressCaption').textContent='まだ種目の記録がないよ';return;}area.appendChild(growthCard(name,entries.filter(e=>e.exercise===name).length));$('progressCaption').textContent='';}
   $('progressSelect').addEventListener('change',drawProgress);
   function drawHistory(){
     const now=new Date();now.setDate(1);now.setMonth(now.getMonth()+historyMonthOffset);
@@ -992,7 +1019,7 @@ updatePrevious();renderExtras();
     }
     drawCalendarKey('historyKey');
     const list=entries.filter(e=>e.date===historySelectedDate);
-    $('historyDayTitle').textContent=historySelectedDate.replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$1年$2月$3日')+'の記録';
+    $('historyDayTitle').textContent=historySelectedDate.split('-').slice(1).map(Number).join('月')+'日の記録';
     renderList('historyList',list);
     $('historyTotal').textContent=fmt(list.reduce((sum,e)=>sum+volume(e.setsData),0))+' kg';
     window.torelogHistoryPhotos?.(historySelectedDate);
@@ -1060,7 +1087,7 @@ updatePrevious();renderExtras();
       }else if(entries.some(e=>e.date===key)){el.classList.add('trained','part-day','unknown-part');el.style.background=UNKNOWN_PART_COLOR;const label=document.createElement('span');label.className='day-number';label.textContent=day;el.appendChild(label);el.setAttribute('aria-label',key+'：部位未設定');}else{el.textContent=day;}
       el.addEventListener('click',()=>{
         if(calendarResetMode){if(saveDayParts(key,[])){calendarResetMode=false;$('calendarResetMode').setAttribute('aria-pressed','false');drawCalendar();drawHistory();if($('date').value===key)restoreDayParts();notify(partsFromEntries(key).length?'手で塗った色を消したよ（記録の部位の色は残るよ）':'この日の色を消したよ');}return;}
-         if(!calendarSelectedParts.size){notify('先にカレンダー下の部位を選んでね');return;}
+         if(!calendarSelectedParts.size){$('paintTools').open=true;notify('先にカレンダー下の部位を選んでね');return;}
         const chosen=[...partOrder,...customParts.map(x=>x.id)].filter(p=>calendarSelectedParts.has(p));
         if(saveDayParts(key,chosen)){drawCalendar();drawHistory();if($('date').value===key)restoreDayParts();notify(chosen.length+'色で塗ったよ');}
       });
