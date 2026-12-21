@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0c">
+  <meta name="torelog-build" content="20261222-v1.0d">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -409,18 +409,14 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 .field.exercise-field input#exercise::placeholder{color:#caff37;opacity:.75;font-weight:800}
 .field.exercise-field input#exercise:focus{outline:none;border-color:#fff;box-shadow:0 0 0 2px var(--lime),0 0 22px #caff3770}
 .day-photo{margin-top:4px}
+.day-photo[hidden],.history-photos[hidden]{display:none}
 .history-photos{margin-top:16px;padding-top:12px;border-top:1px solid #ffffff1f}
 .history-photo-title{margin:0}
 .day-photo-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.day-photo-add{position:relative;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:2px solid var(--lime,#d9ff43);border-radius:999px;color:var(--lime,#d9ff43);font-weight:900;font-size:14px;cursor:pointer;white-space:nowrap}
-.day-photo-add:active{transform:translateY(2px)}
-.day-photo-add input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .day-photo-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .day-photo-list:empty{display:none}
 .day-photo-thumb{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;background:#14170f;cursor:pointer}
 .day-photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.day-photo-empty{margin:8px 0 0;font-size:12px;color:#8e9491}
-.day-photo-empty[hidden]{display:none}
 .photo-viewer{position:fixed;inset:0;z-index:1000;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 .photo-viewer[hidden]{display:none}
 .photo-viewer img{max-width:100%;max-height:calc(100vh - 120px);border-radius:12px;object-fit:contain}
@@ -451,7 +447,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 <g class="volt-hand volt-sec" id="voltSecond" filter="url(#voltGlow)"><polyline points="100,122 100,98 105,88 96,76 104,62 97,48 102,36 100,20" fill="none" stroke="#d9ff43" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></g>
 <circle cx="100" cy="100" r="5.5" fill="#d9ff43"/><circle cx="100" cy="100" r="2" fill="#0b0d0c"/>
 </svg></div></div></div></div></div>
-          <div class="field wide day-photo"><div class="day-photo-head"><span id="dayPhotoHeading" class="part-heading">📸 今日の写真</span><label class="day-photo-add">＋ 写真を追加<input id="dayPhotoInput" type="file" accept="image/*" multiple></label></div><div id="dayPhotoList" class="day-photo-list" aria-label="この日の写真"></div><p id="dayPhotoEmpty" class="day-photo-empty">体の変化やジムの記念に、写真を残そう</p></div>
+          <div id="dayPhotoSection" class="field wide day-photo" hidden><div class="day-photo-head"><span id="dayPhotoHeading" class="part-heading">📸 今日の写真</span></div><div id="dayPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div>
           <div class="field wide"><span class="part-heading">部位（複数選択OK）</span><div id="partButtons" class="part-buttons" role="group" aria-label="鍛えた部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div></div>
           <div class="field wide exercise-field"><label for="exercise" class="part-heading exercise-heading">種目</label><input id="exercise" type="text" maxlength="48" placeholder="＋ 種目を入力" aria-label="種目名" autocomplete="off" aria-controls="exerciseSuggestions" aria-expanded="false" required><div id="exerciseSuggestions" class="exercise-suggestions" role="listbox" aria-label="過去の種目候補" hidden></div></div>
           
@@ -465,8 +461,8 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
     <div class="card"><div class="topline"><h3 id="selectedDateRecordHeading">今日の記録</h3><span class="tag" id="todayTag">0件</span></div><div id="todayList" class="list"></div></div>
   </section>
   <section id="history" class="panel" aria-label="履歴">
-    <div class="card"><h3>トレーニング履歴</h3><p class="hint">各セットの記録、総重量、推定1RMを確認できるよ。</p><div class="btnrow history-month"><button type="button" id="historyPrev" class="ghost tiny">◀ 前月</button><strong id="historyMonth"></strong><button type="button" id="historyNext" class="ghost tiny">翌月 ▶</button></div><div id="historyCalendar" class="cal-grid" aria-label="日付を選んで記録を見る"></div><div id="historyKey" class="cal-key" aria-label="色の説明"></div><h3 id="historyDayTitle">選択日の記録</h3><div id="historyList" class="list"></div><div class="history-total">その日の総重量 <strong id="historyTotal">0 kg</strong></div><div class="history-photos"><h3 class="history-photo-title">📸 この日の写真</h3><div id="historyPhotoList" class="day-photo-list" aria-label="この日の写真"></div><p id="historyPhotoEmpty" class="day-photo-empty">この日の写真はまだないよ</p></div></div>
-    <div class="card"><h3>バックアップ</h3><p class="hint">記録はこの端末の中に保存されます。機種変更やアプリの削除に備えて、ときどきバックアップを取ってね。写真と、自分で追加した項目もいっしょに保存されるよ。</p><div class="btnrow"><button type="button" id="exportCsv" class="secondary">CSV出力</button><button type="button" id="exportJson" class="ghost">バックアップ保存</button><button type="button" id="importJson" class="ghost">バックアップ読込</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div>
+    <div class="card"><h3>トレーニング履歴</h3><p class="hint">各セットの記録、総重量、推定1RMを確認できるよ。</p><div class="btnrow history-month"><button type="button" id="historyPrev" class="ghost tiny">◀ 前月</button><strong id="historyMonth"></strong><button type="button" id="historyNext" class="ghost tiny">翌月 ▶</button></div><div id="historyCalendar" class="cal-grid" aria-label="日付を選んで記録を見る"></div><div id="historyKey" class="cal-key" aria-label="色の説明"></div><h3 id="historyDayTitle">選択日の記録</h3><div id="historyList" class="list"></div><div class="history-total">その日の総重量 <strong id="historyTotal">0 kg</strong></div><div id="historyPhotoSection" class="history-photos" hidden><h3 class="history-photo-title">📸 この日の写真</h3><div id="historyPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div></div>
+    <div class="card"><h3>バックアップ</h3><p class="hint">記録はこの端末の中に保存されます。機種変更やアプリの削除に備えて、ときどきバックアップを取ってね。これまでの写真と、自分で追加した項目もいっしょに保存されるよ。</p><div class="btnrow"><button type="button" id="exportCsv" class="secondary">CSV出力</button><button type="button" id="exportJson" class="ghost">バックアップ保存</button><button type="button" id="importJson" class="ghost">バックアップ読込</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div>
   </section>
   <section id="analysis" class="panel" aria-label="分析">
     
@@ -893,7 +889,8 @@ updatePrevious();renderExtras();
   function restoreDayParts(){setSelectedParts(partsForDay($('date').value))}
   $('date').addEventListener('change',restoreDayParts);
   $('date').addEventListener('input',restoreDayParts);
-  // ===== Day photos: resized JPEGs kept in IndexedDB on this device, keyed by date. =====
+  // ===== Day photos: JPEGs kept in IndexedDB on this device, keyed by date. =====
+  // New photos can no longer be added; earlier ones stay viewable, deletable, and part of backup and restore.
   const dayPhotos=(()=>{
     let dbp=null;
     const open=()=>dbp||(dbp=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no idb'));const r=indexedDB.open('torelog.photos',1);r.onupgradeneeded=()=>{const st=r.result.createObjectStore('photos',{keyPath:'id'});st.createIndex('date','date')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
@@ -901,38 +898,30 @@ updatePrevious();renderExtras();
     return{
       list:date=>tx('readonly',st=>st.index('date').getAll(date)),
       all:()=>tx('readonly',st=>st.getAll()),
-      add:p=>tx('readwrite',st=>st.put(p)),
       addAll:list=>tx('readwrite',st=>{list.forEach(p=>st.put(p))}),
       remove:id=>tx('readwrite',st=>st.delete(id))
     };
   })();
-  function shrinkImage(file,max=1280){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error('変換失敗')),'image/jpeg',.82)};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('画像を読めません'))};img.src=url})}
   let viewingPhotoId=null;
   const photoUrls={},photoSeq={};
-  // Draw the photos of one date into a thumbnail grid (used on the record screen and in history).
-  async function drawPhotoGrid(listId,emptyId,date){
+  // Draw the photos of one date into a thumbnail grid, and hide the whole section when there are none.
+  async function drawPhotoGrid(listId,sectionId,date){
     const seq=photoSeq[listId]=(photoSeq[listId]||0)+1;
     let photos=[];try{photos=(await dayPhotos.list(date))||[]}catch(e){}
     if(seq!==photoSeq[listId])return;
     (photoUrls[listId]||[]).forEach(u=>URL.revokeObjectURL(u));photoUrls[listId]=[];
     const list=$(listId);list.replaceChildren();
     photos.sort((a,b)=>a.createdAt-b.createdAt).forEach(p=>{const url=URL.createObjectURL(p.blob);photoUrls[listId].push(url);const b=document.createElement('button');b.type='button';b.className='day-photo-thumb';b.setAttribute('aria-label','写真を大きく見る');const img=document.createElement('img');img.src=url;img.alt='';b.appendChild(img);b.addEventListener('click',()=>{viewingPhotoId=p.id;$('photoViewerImg').src=url;$('photoViewer').hidden=false});list.appendChild(b)});
-    $(emptyId).hidden=photos.length>0;
+    $(sectionId).hidden=!photos.length;
   }
   function renderDayPhotos(){
     const date=$('date').value||japanDate();const [,m,d]=date.split('-').map(Number);
     $('dayPhotoHeading').textContent=date===japanDate()?'📸 今日の写真':`📸 ${m}月${d}日の写真`;
-    return drawPhotoGrid('dayPhotoList','dayPhotoEmpty',date);
+    return drawPhotoGrid('dayPhotoList','dayPhotoSection',date);
   }
   let historyPhotoDate=null;
-  window.torelogHistoryPhotos=date=>{historyPhotoDate=date;return drawPhotoGrid('historyPhotoList','historyPhotoEmpty',date)};
+  window.torelogHistoryPhotos=date=>{historyPhotoDate=date;return drawPhotoGrid('historyPhotoList','historyPhotoSection',date)};
   const refreshAllPhotos=()=>{renderDayPhotos();if(historyPhotoDate)window.torelogHistoryPhotos(historyPhotoDate)};
-  $('dayPhotoInput').addEventListener('change',async e=>{
-    const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));e.target.value='';if(!files.length)return;
-    const date=$('date').value||japanDate();let added=0;
-    for(const f of files){try{const blob=await shrinkImage(f);await dayPhotos.add({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),date,blob,createdAt:Date.now()});added++}catch(err){}}
-    notify(added?`📸 写真を${added}枚保存したよ`:'写真を保存できませんでした');refreshAllPhotos();
-  });
   const closePhotoViewer=()=>{$('photoViewer').hidden=true;viewingPhotoId=null};
   $('photoClose').addEventListener('click',closePhotoViewer);
   $('photoViewer').addEventListener('click',e=>{if(e.target===$('photoViewer'))closePhotoViewer()});
