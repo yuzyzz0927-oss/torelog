@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261102-v1.0b">
+  <meta name="torelog-build" content="20261222-v1.0c">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -466,7 +466,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
   </section>
   <section id="history" class="panel" aria-label="履歴">
     <div class="card"><h3>トレーニング履歴</h3><p class="hint">各セットの記録、総重量、推定1RMを確認できるよ。</p><div class="btnrow history-month"><button type="button" id="historyPrev" class="ghost tiny">◀ 前月</button><strong id="historyMonth"></strong><button type="button" id="historyNext" class="ghost tiny">翌月 ▶</button></div><div id="historyCalendar" class="cal-grid" aria-label="日付を選んで記録を見る"></div><div id="historyKey" class="cal-key" aria-label="色の説明"></div><h3 id="historyDayTitle">選択日の記録</h3><div id="historyList" class="list"></div><div class="history-total">その日の総重量 <strong id="historyTotal">0 kg</strong></div><div class="history-photos"><h3 class="history-photo-title">📸 この日の写真</h3><div id="historyPhotoList" class="day-photo-list" aria-label="この日の写真"></div><p id="historyPhotoEmpty" class="day-photo-empty">この日の写真はまだないよ</p></div></div>
-    <div class="card"><h3>バックアップ</h3><p class="hint">記録はこの端末の中に保存されます。機種変更やアプリの削除に備えて、ときどきバックアップを取ってね。</p><div class="btnrow"><button type="button" id="exportCsv" class="secondary">CSV出力</button><button type="button" id="exportJson" class="ghost">バックアップ保存</button><button type="button" id="importJson" class="ghost">バックアップ読込</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div>
+    <div class="card"><h3>バックアップ</h3><p class="hint">記録はこの端末の中に保存されます。機種変更やアプリの削除に備えて、ときどきバックアップを取ってね。写真と、自分で追加した項目もいっしょに保存されるよ。</p><div class="btnrow"><button type="button" id="exportCsv" class="secondary">CSV出力</button><button type="button" id="exportJson" class="ghost">バックアップ保存</button><button type="button" id="importJson" class="ghost">バックアップ読込</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div>
   </section>
   <section id="analysis" class="panel" aria-label="分析">
     
@@ -763,19 +763,90 @@ updatePrevious();renderExtras();
   document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>{const active=t===b;t.classList.toggle('active',active);if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));document.body.dataset.activeTab=b.dataset.tab;window.scrollTo({top:0,behavior:'instant'});}));
   $('historyPrev').addEventListener('click',()=>{historyMonthOffset--;drawHistory();});$('historyNext').addEventListener('click',()=>{historyMonthOffset++;drawHistory();});
   // In the iPhone app a plain download link may do nothing, so offer the share sheet ("ファイルに保存") when available.
-  async function download(filename,content,type){const blob=new Blob(['\ufeff',content],{type});
-    try{const file=new File([blob],filename,{type});if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[file]});return true;}}catch(e){if(e&&e.name==='AbortError')return false;}
+  // Returns true when saved, false when cancelled, and 'blocked' when the share sheet needs a fresh tap (only if retryIfBlocked).
+  async function download(filename,content,type,retryIfBlocked=false){const blob=content instanceof Blob?content:new Blob(['\ufeff',content],{type});
+    try{const file=new File([blob],filename,{type});if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[file]});return true;}}catch(e){if(e&&e.name==='AbortError')return false;if(retryIfBlocked&&e&&e.name==='NotAllowedError')return 'blocked';}
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);return true;}
   $('exportCsv').addEventListener('click',()=>{const cols=['日付','種目','セット番号','重量(kg)','回数','総重量(kg)','推定1RM(kg)','メモ'];const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=sorted(entries).flatMap(x=>x.setsData.map((s,i)=>[x.date,x.exercise,i+1,s.weight,s.reps,s.weight*s.reps,oneRm(s.weight,s.reps)??'',x.memo||''].map(q).join(',')));download('torelog-'+today+'.csv',[cols.map(q).join(','),...rows].join('\r\n'),'text/csv;charset=utf-8').then(ok=>{if(ok)notify('セットごとのCSVを出力したよ')});});
-  $('exportJson').addEventListener('click',()=>{download('torelog-backup-'+today+'.json',JSON.stringify({app:'torelog',version:3,entries,dayParts},null,2),'application/json').then(ok=>{if(ok)notify('バックアップを保存したよ')});});
-  $('importJson').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5_000_000)throw new Error('ファイルが大きすぎます');const obj=JSON.parse(await file.text());if(obj.app!=='torelog'||!Array.isArray(obj.entries)||obj.entries.length>10000)throw new Error('トレログのバックアップではありません');const parsed=obj.entries.map(normalize);if(!parsed.every(validEntry))throw new Error('データ形式が正しくありません');if(!confirm(`バックアップの${parsed.length}件で、現在の${entries.length}件を置き換えますか？`))return;const old=entries,oldParts=dayParts;let importedParts={};if(obj.dayParts!=null){if(!obj.dayParts||typeof obj.dayParts!=='object'||Array.isArray(obj.dayParts))throw new Error('部位情報の形式が正しくありません');for(const [date,parts] of Object.entries(obj.dayParts)){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(parts)||parts.some(p=>!VALID_PARTS.includes(p)))throw new Error('部位情報が正しくありません');importedParts[date]=cleanParts(parts)}}entries=parsed;dayParts=importedParts;if(!save()){entries=old;dayParts=oldParts;return;}try{localStorage.setItem(PARTS_KEY,JSON.stringify(dayParts))}catch(err){entries=old;dayParts=oldParts;save();notify('部位を復元できませんでした');return;}restoreDayParts();redraw();notify('バックアップを復元したよ');}catch(err){alert('読み込みできませんでした：'+err.message);}finally{e.target.value='';}});
+  const MAX_BACKUP_BYTES=300_000_000,MAX_PHOTO_BYTES=200_000_000;
+  const blobToBase64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
+  function base64ToBlob(data,type){const bin=atob(data),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type});}
+  // Backup v4 = records + calendar colors + custom calendar items + photos (base64). Photos are appended piece by piece to keep memory low.
+  async function buildBackup(){
+    const head=JSON.stringify({app:'torelog',version:4,entries,dayParts,customParts});
+    let photos=await dayPhotos.all(),photosSkipped=false;
+    if(photos.reduce((n,p)=>n+p.blob.size*4/3,0)>MAX_PHOTO_BYTES){photos=[];photosSkipped=true;}
+    const pieces=[head.slice(0,-1),',"photos":['];
+    for(let i=0;i<photos.length;i++){const p=photos[i];pieces.push(new Blob([(i?',':'')+JSON.stringify({id:p.id,date:p.date,createdAt:p.createdAt,type:p.blob.type||'image/jpeg',data:await blobToBase64(p.blob)})]));}
+    pieces.push(']}');
+    return {blob:new Blob(pieces,{type:'application/json'}),photoCount:photos.length,photosSkipped};
+  }
+  // Reading many photos can outlast the tap that iOS requires for the share sheet; then the finished file waits for a second tap.
+  let preparedBackup=null;
+  // Leaving the screen may change the records, so a waiting file would be out of date.
+  document.querySelector('.tabs').addEventListener('click',()=>{if(preparedBackup){preparedBackup=null;$('exportJson').textContent='バックアップ保存';}});
+  $('exportJson').addEventListener('click',async()=>{
+    const button=$('exportJson'),retry=preparedBackup;preparedBackup=null;button.disabled=true;
+    try{
+      const backup=retry||await buildBackup();
+      const ok=await download('torelog-backup-'+today+'.json',backup.blob,'application/json',!retry);
+      if(ok==='blocked'){preparedBackup=backup;button.textContent='もう一度タップして保存';notify('バックアップの準備ができたよ。もう一度ボタンを押してね');return;}
+      button.textContent='バックアップ保存';
+      if(ok)notify(backup.photosSkipped?'写真が多すぎるため、写真以外をバックアップしたよ':backup.photoCount?`写真${backup.photoCount}枚もいっしょにバックアップしたよ`:'バックアップを保存したよ');
+    }catch(e){button.textContent='バックアップ保存';notify('バックアップを作れませんでした。もう一度ためしてね');}
+    finally{button.disabled=false;}
+  });
+  // Custom calendar items for a restore: the backup's own items first, then this device's items that do not clash.
+  // Older backups (v3) hold only the ids of custom items, so unknown ids get a placeholder name instead of failing the restore.
+  function customPartsForRestore(obj,usedIds){
+    const result=(Array.isArray(obj.customParts)?obj.customParts:[]).filter(validCustomPart).map(({id,name,color})=>({id,name,color}));
+    customParts.forEach(p=>{if(!result.some(q=>q.id===p.id||(q.name===p.name&&!usedIds.has(p.id))))result.push(p);});
+    let n=0;usedIds.forEach(id=>{if(!result.some(p=>p.id===id))result.push({id,name:'復元した項目'+(++n),color:'#9aa39b'});});
+    return result;
+  }
+  function photosForRestore(list){
+    const photos=[];let failed=0;
+    (Array.isArray(list)?list:[]).forEach(p=>{try{if(!p||typeof p.id!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(p.date)||typeof p.data!=='string'||!p.data||!/^image\/(jpeg|png|webp)$/.test(p.type))throw new Error('photo');photos.push({id:p.id,date:p.date,createdAt:Number(p.createdAt)||0,blob:base64ToBlob(p.data,p.type)});}catch(e){failed++;}});
+    return {photos,failed};
+  }
+  $('importJson').addEventListener('click',()=>$('importFile').click());
+  $('importFile').addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{
+      if(file.size>MAX_BACKUP_BYTES)throw new Error('ファイルが大きすぎます');
+      const obj=JSON.parse(await file.text());
+      if(!obj||obj.app!=='torelog'||!Array.isArray(obj.entries)||obj.entries.length>10000)throw new Error('トレログのバックアップではありません');
+      const parsed=obj.entries.map(normalize);if(!parsed.every(validEntry))throw new Error('データ形式が正しくありません');
+      const rawParts=obj.dayParts??{};if(typeof rawParts!=='object'||Array.isArray(rawParts))throw new Error('部位情報の形式が正しくありません');
+      const usedIds=new Set();
+      for(const [date,parts] of Object.entries(rawParts)){
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(parts))throw new Error('部位情報が正しくありません');
+        for(const p of parts){if(VALID_PARTS.includes(p))continue;if(typeof p!=='string'||!p.startsWith('custom:'))throw new Error('部位情報が正しくありません');usedIds.add(p);}
+      }
+      const {photos,failed}=photosForRestore(obj.photos);
+      if(!confirm(`バックアップの${parsed.length}件で、現在の${entries.length}件を置き換えますか？`+(photos.length?`\n写真${photos.length}枚も復元します。`:'')+'\n（この端末にある写真は消えません）'))return;
+      const old=entries,oldParts=dayParts,oldCustom=customParts;
+      customParts=customPartsForRestore(obj,usedIds);
+      entries=parsed;dayParts=Object.fromEntries(Object.entries(rawParts).map(([date,parts])=>[date,cleanParts(parts)]));
+      let saved=saveCustomParts()&&save();
+      if(saved)try{localStorage.setItem(PARTS_KEY,JSON.stringify(dayParts));}catch(err){saved=false;}
+      if(!saved){entries=old;dayParts=oldParts;customParts=oldCustom;save();saveCustomParts();notify('復元できませんでした。端末の空き容量を確認してね');return;}
+      drawCustomButtons();restoreDayParts();redraw();
+      let photoError=failed>0;
+      if(photos.length)try{await dayPhotos.addAll(photos);}catch(err){photoError=true;}
+      refreshAllPhotos();
+      notify(photoError?'記録は復元したけど、復元できない写真があったよ':'バックアップを復元したよ');
+    }catch(err){alert('読み込みできませんでした：'+err.message);}
+    finally{e.target.value='';}
+  });
 
   // Calendar-only day selections are independent of saved weight/repetition records.
   const PARTS_KEY='torelog.dayParts.v1';
   const VALID_PARTS=['胸','背中','足','肩','お腹','腕'];
   const CUSTOM_KEY='torelog.customParts.v1';
   let customParts=[];
-  try{const raw=JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');if(Array.isArray(raw))customParts=raw.filter(x=>x&&typeof x.id==='string'&&x.id.startsWith('custom:')&&typeof x.name==='string'&&/^#[0-9a-fA-F]{6}$/.test(x.color));}catch(e){}
+  function validCustomPart(x){return !!x&&typeof x.id==='string'&&x.id.startsWith('custom:')&&typeof x.name==='string'&&/^#[0-9a-fA-F]{6}$/.test(x.color)}
+  try{const raw=JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');if(Array.isArray(raw))customParts=raw.filter(validCustomPart);}catch(e){}
   function validCalendarPart(x){return VALID_PARTS.includes(x)||customParts.some(p=>p.id===x)}
   function saveCustomParts(){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(customParts));return true}catch(e){notify('追加項目を保存できなかったよ');return false}}
   function cleanParts(v){return Array.isArray(v)?[...new Set(v.filter(validCalendarPart))]:[]}
@@ -829,7 +900,9 @@ updatePrevious();renderExtras();
     const tx=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('photos',mode);const out=fn(t.objectStore('photos'));t.oncomplete=()=>res(out&&out.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}));
     return{
       list:date=>tx('readonly',st=>st.index('date').getAll(date)),
+      all:()=>tx('readonly',st=>st.getAll()),
       add:p=>tx('readwrite',st=>st.put(p)),
+      addAll:list=>tx('readwrite',st=>{list.forEach(p=>st.put(p))}),
       remove:id=>tx('readwrite',st=>st.delete(id))
     };
   })();
