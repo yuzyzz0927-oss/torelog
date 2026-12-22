@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.1r">
+  <meta name="torelog-build" content="20261222-v1.1s">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -340,8 +340,7 @@ body{background:#0a0b0c!important;color:#f5f5f3;font-family:Impact,"Arial Narrow
 .growth-months button:disabled{opacity:.35}
 .growth-ranges button{flex:1;min-height:44px;padding:0 2px;border:0;border-radius:6px;background:transparent;color:#aeb4b0;font-size:14px;font-weight:700}
 .growth-ranges button[aria-pressed="true"]{background:#363c3e;color:#f5f5f3}
-.growth-title{font-size:16px;font-weight:800;padding-right:40px}
-.growth-rank{position:absolute;right:12px;top:12px;color:var(--lime);font-weight:800}
+.growth-title{font-size:16px;font-weight:800}
 .history-month{align-items:center;justify-content:space-between;margin:12px 0}
 .history-selected{outline:3px solid var(--cyan)!important;outline-offset:-3px}
 .history-total{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:18px 10px;margin-top:14px;border-top:1px solid var(--line);font-size:16px}
@@ -1303,7 +1302,7 @@ updatePrevious();renderExtras();
     // Only exercises with a 1RM to draw: bodyweight-only ones have no graph.
     const names=[...counts.keys()].filter(name=>progressSeries(name).length).sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b,'ja'));
     chartSizes.disconnect();const top=$('topProgressCharts');top.replaceChildren();
-names.slice(0,5).forEach((name,i)=>{const card=growthCard(name);const tag=document.createElement('span');tag.className='growth-rank';tag.textContent=(i+1)+'位';card.prepend(tag);top.appendChild(card);});
+    names.slice(0,5).forEach(name=>top.appendChild(growthCard(name)));
     // Exercises added with + follow the five most frequent ones, until they are taken out again.
     const others=names.slice(5),added=addedCharts().filter(name=>others.includes(name));
     added.forEach(name=>{
