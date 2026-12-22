@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.1s">
+  <meta name="torelog-build" content="20261222-v1.1u">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -340,6 +340,18 @@ body{background:#0a0b0c!important;color:#f5f5f3;font-family:Impact,"Arial Narrow
 .growth-months button:disabled{opacity:.35}
 .growth-ranges button{flex:1;min-height:44px;padding:0 2px;border:0;border-radius:6px;background:transparent;color:#aeb4b0;font-size:14px;font-weight:700}
 .growth-ranges button[aria-pressed="true"]{background:#363c3e;color:#f5f5f3}
+/* The motto above the graphs. Only its own characters are embedded: change the text and the font must be re-cut.
+   Reggae One, Copyright 2020 The Reggae Project Authors (https://github.com/fontworks-fonts/Reggae),
+   SIL Open Font License 1.1 (https://openfontlicense.org) */
+@font-face{font-family:"Torelog Motto";src:url(data:font/woff2;base64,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) format("woff2")}
+.motto{position:relative;width:fit-content;margin:2px auto 24px;padding:15px 18px 13px 20px;font-family:"Torelog Motto",sans-serif;white-space:nowrap}
+.motto span{display:block;transform:skewX(-8deg)}
+.motto span:first-child{font-size:clamp(30px,10vw,42px);line-height:1.15;color:#d9ff43}
+.motto span:last-child{margin-top:5px;font-size:clamp(20px,6.4vw,27px);line-height:1.2;text-align:right;color:#78817f}
+/* 「 and 」, drawn as corners so that they hold both lines */
+.motto::before,.motto::after{content:"";position:absolute;width:30px;height:44px;border:solid #f5f5f3;border-width:5px 0 0 5px}
+.motto::before{left:0;top:0}
+.motto::after{right:0;bottom:0;border-color:#78817f;transform:rotate(180deg)}
 .growth-title{font-size:16px;font-weight:800}
 .history-month{align-items:center;justify-content:space-between;margin:12px 0}
 .history-selected{outline:3px solid var(--cyan)!important;outline-offset:-3px}
@@ -606,7 +618,7 @@ body[data-active-tab="history"] .settings,body[data-active-tab="analysis"] .sett
   <section id="analysis" class="panel" aria-label="分析">
     
 
-    <div class="card"><h3>成長グラフ</h3><p class="hint rm-help"><strong>推定1RM</strong><br>あなたがその種目で、<wbr>全力で一度<wbr>成功できる重さの目安</p><div id="topProgressCharts" class="growth-charts"></div><button type="button" id="addChart" class="add-set add-chart" aria-expanded="false" aria-controls="chartChoices" hidden><span class="plus">＋</span>種目を追加</button><div id="chartChoices" class="exercise-suggestions" role="group" aria-label="グラフに追加する種目" hidden></div></div>
+    <div class="card"><p class="motto"><span>筋力増大＝若さ</span><span>筋肉減少＝老い</span></p><h3>成長グラフ</h3><p class="hint rm-help"><strong>推定1RM</strong><br>あなたがその種目で、<wbr>全力で一度<wbr>成功できる重さの目安</p><div id="topProgressCharts" class="growth-charts"></div><button type="button" id="addChart" class="add-set add-chart" aria-expanded="false" aria-controls="chartChoices" hidden><span class="plus">＋</span>種目を追加</button><div id="chartChoices" class="exercise-suggestions" role="group" aria-label="グラフに追加する種目" hidden></div></div>
   </section>
 
   <div id="record-extras">
