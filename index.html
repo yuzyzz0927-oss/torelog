@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.1d">
+  <meta name="torelog-build" content="20261222-v1.1e">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -513,11 +513,12 @@ body,.card h3{letter-spacing:0}
 #workoutForm.cardio .sets-head,#workoutForm.cardio .set-list,#workoutForm.cardio .add-set{display:none}
 .minutes-field{margin-top:18px}
 .minutes-field[hidden]{display:none}
-.minutes-field input::placeholder{color:#8e9491}
-.minute-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 8px}
-.minute-chips button{min-height:54px;padding:0;border:1px solid #4a4f52;border-radius:6px;background:#252729;color:#f1f3f0;font-size:16px;font-weight:900}
-.minute-chips button[aria-pressed="true"]{border-color:#d9ff43;background:#d9ff43;color:#121212}
-.minutes-field input{width:100%;min-height:56px;padding:10px 14px;border:1px solid #505558;border-radius:4px;background:#0e1011;color:#f5f5f3;font-size:17px;font-weight:800}
+.minutes-field .part-heading{display:block;margin-bottom:6px}
+.minutes-box{position:relative}
+.minutes-box span{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:900;color:#caff37;pointer-events:none}
+.field.minutes-field input#minutes{min-height:62px;padding:16px 52px 16px 16px;font-size:20px;font-weight:900;color:#fff;background:#14170f;border:2px solid var(--lime);border-radius:10px;box-shadow:0 0 0 1px #caff3722,0 0 16px #caff3730}
+.field.minutes-field input#minutes::placeholder{color:#caff37;opacity:.75;font-weight:800}
+.field.minutes-field input#minutes:focus{outline:none;border-color:#fff;box-shadow:0 0 0 2px var(--lime),0 0 22px #caff3770}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .exercise-suggestions{background:#1d2021;border-color:#4a4f52;border-radius:8px}
 .exercise-suggestion{border-bottom-color:#34383a}
@@ -561,7 +562,7 @@ body[data-active-tab="history"] .settings,body[data-active-tab="analysis"] .sett
           
         </div>
         <div id="draftNotice" class="draft-notice" role="status" hidden><span id="draftNoticeText"></span><button type="button" id="draftDiscard" class="ghost tiny">入力を消す</button></div>
-        <div id="minutesField" class="field minutes-field" hidden><span class="part-heading">何分やった？</span><div id="minuteChips" class="minute-chips" role="group" aria-label="時間を選ぶ"><button type="button" data-minutes="10" aria-pressed="false">10分</button><button type="button" data-minutes="20" aria-pressed="false">20分</button><button type="button" data-minutes="30" aria-pressed="false">30分</button><button type="button" data-minutes="45" aria-pressed="false">45分</button><button type="button" data-minutes="60" aria-pressed="false">60分</button></div><input id="minutes" type="text" inputmode="numeric" maxlength="4" placeholder="ほかの分数（なしでもOK）" aria-label="時間（分）" autocomplete="off" disabled></div>
+        <div id="minutesField" class="field minutes-field" hidden><label for="minutes" class="part-heading">時間</label><div class="minutes-box"><input id="minutes" type="text" inputmode="numeric" maxlength="4" placeholder="＋ 時間を入力" aria-label="時間（分）" autocomplete="off" disabled><span aria-hidden="true">分</span></div></div>
         <div class="sets-head"><div class="sets-title">セット</div><div class="sets-count" id="setCount">1 セット</div></div>
         <div id="setList" class="set-list" aria-live="polite"></div>
         <button type="button" id="addSet" class="add-set"><span class="plus">＋</span>セットを追加</button><div class="field memo-quick"><label for="memo">メモ</label><textarea id="memo" maxlength="200" placeholder=""></textarea></div><div class="notice" id="previous" role="status"></div><input id="editingId" type="hidden"><button type="submit" id="submitLabel" class="primary save-exercise">この種目を保存</button><button type="button" id="cancelEditing" class="ghost tiny" hidden>編集キャンセル</button>
@@ -859,7 +860,7 @@ updatePrevious();renderExtras();
     return /レッグレイズ/.test(x.exercise)?['お腹']:/ショルダープレス|リアフライ|リアデルト/.test(x.exercise)?['肩']:known?[known[0]]:own;
   }
   let showSuggestionsForPart=false;
-  function updatePrevious(){fitExercise();const name=getExerciseName().trim();const date=$('date').value;const recent=name&&!$('editingId').value?previousRecord(name,date):null;if(!recent||(recent.noSets?!recent.durationMinutes:cardio)){$('previous').textContent='';return;}const [,m,d]=recent.date.split('-').map(Number);const when=recent.date===date?'今日の記録':`前回（${m}/${d}）`;$('previous').textContent=`${when}：${recent.noSets?recent.durationMinutes+'分':recent.setsData.map(s=>`${wtext(s.weight)}×${fmt(s.reps)}回`).join(' / ')}`;}
+  function updatePrevious(){fitExercise();const name=getExerciseName().trim();const date=$('date').value;const recent=name&&!$('editingId').value?previousRecord(name,date):null;if(!recent||recent.noSets||cardio){$('previous').textContent='';return;}const [,m,d]=recent.date.split('-').map(Number);const when=recent.date===date?'今日の記録':`前回（${m}/${d}）`;$('previous').textContent=`${when}：${recent.setsData.map(s=>`${wtext(s.weight)}×${fmt(s.reps)}回`).join(' / ')}`;}
   function refreshExerciseSuggestions(){
     const selected=getSelectedParts();
     const frequency=new Map();
@@ -1096,11 +1097,19 @@ updatePrevious();renderExtras();
   function selectedCustomPart(){const id=getSelectedParts()[0];return id?.startsWith('custom:')?customParts.find(p=>p.id===id)||null:null}
   // Cardio and studio input: no weight or reps, only an optional time. Typed sets are hidden, not cleared, so switching back keeps them.
   let cardio=false;
-  function syncMinutes(){const value=normalizeWeight($('minutes').value).trim();$('minutes').setCustomValidity(Number.isNaN(readMinutes())?'時間は1〜1440分の整数で入力してね':'');document.querySelectorAll('[data-minutes]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.minutes===value)));}
-  function setMinutes(value){$('minutes').value=value;syncMinutes();}
-  $('minuteChips').addEventListener('click',e=>{const b=e.target.closest('[data-minutes]');if(b)setMinutes(b.getAttribute('aria-pressed')==='true'?'':b.dataset.minutes);});
+  // minutesFilled: the time came from the item's last record, not from the user, so it may be replaced and is not a draft.
+  let minutesFilled=false;
+  function syncMinutes(){$('minutes').setCustomValidity(Number.isNaN(readMinutes())?'時間は1〜1440分の整数で入力してね':'');}
+  function setMinutes(value,filled=false){$('minutes').value=value;minutesFilled=filled;syncMinutes();}
+  // Each item added with + starts from the time it was last recorded with.
+  function fillMinutes(){
+    if($('editingId').value||($('minutes').value!==''&&!minutesFilled))return;
+    const item=cardio&&selectedCustomPart(),last=item&&sorted(entries.filter(x=>x.durationMinutes&&x.date<=$('date').value&&entryParts(x).includes(item.id)))[0];
+    setMinutes(last?String(last.durationMinutes):'',!!last);
+  }
+  $('minutes').addEventListener('focus',()=>{if(minutesFilled)$('minutes').select();});
   const setsTyped=()=>Array.from(setList.children).some(r=>r.querySelector('.set-weight').value!==''||r.querySelector('.set-reps').value!=='');
-  function setCardio(on){cardio=on;syncEntryMode();updatePrevious();}
+  function setCardio(on){cardio=on;fillMinutes();syncEntryMode();updatePrevious();}
   function syncEntryMode(){
     const item=selectedCustomPart(),exercise=$('exercise');
     $('workoutForm').classList.toggle('cardio',cardio);$('minutesField').hidden=!cardio;$('minutes').disabled=!cardio;
@@ -1112,13 +1121,14 @@ updatePrevious();renderExtras();
     exercise.required=!item;exercise.placeholder=item?item.name:cardio?'例：ランニング':'＋ 種目を入力';if(item)exercise.setCustomValidity('');
   }
   function readMinutes(){const text=normalizeWeight($('minutes').value).trim(),n=Number(text);return text===''?null:/^[0-9]+$/.test(text)&&n>=1&&n<=1440?n:NaN;}
-  $('minutes').addEventListener('input',syncMinutes);
+  $('minutes').addEventListener('input',()=>{minutesFilled=false;syncMinutes();});
+  for(const type of ['input','change'])$('date').addEventListener(type,fillMinutes);
   $('cardioToggle').addEventListener('click',()=>{setCardio(!cardio);hideExerciseSuggestions();});
   // Empty the sets and the time, back in the normal weight input.
   function resetSets(){setMinutes('');setList.replaceChildren();cardio=false;syncEntryMode();addSetRow();}
   $('partButtons').addEventListener('click',e=>{const b=e.target.closest('.part-button');if(!b)return;const hadItem=!!selectedCustomPart();setSelectedParts(b.getAttribute('aria-pressed')==='true'?[]:[b.dataset.part]);
     // Added items open the cardio input, unless sets are already typed in.
-    if(selectedCustomPart()){if(!setsTyped())setCardio(true);}else if(hadItem)setCardio(false);
+    if(selectedCustomPart()){if(cardio||!setsTyped())setCardio(true);}else if(hadItem)setCardio(false);
     showSuggestionsForPart=getSelectedParts().length>0&&!(cardio&&selectedCustomPart());refreshExerciseSuggestions();});
   let activeSession=null,startedAt=0,monthOffset=0,historyMonthOffset=0,historySelectedDate=japanDate();
   function autoFillPrevious(){if($('editingId').value)return;const name=$('exercise').value.trim(),date=$('date').value;updatePrevious();if(!name)return;const typed=Array.from(setList.children).some(r=>r.querySelector('.set-weight').value!==''||r.querySelector('.set-reps').value!=='');if(typed)return;const p=previousRecord(name,date);if(!p)return;
@@ -1313,7 +1323,7 @@ updatePrevious();renderExtras();
   // parkedDraft: a new exercise set aside while an older record is being edited.
   let draftId='',draftIsToday=true,parkedDraft=null,draftJson=null,draftBusy=false,draftWarned=false;
   const newDraftId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-  function formInUse(){return !!($('editingId').value||$('exercise').value.trim()||$('memo').value.trim()||$('minutes').value.trim()||Array.from(setList.children).some(r=>r.querySelector('.set-weight').value||r.querySelector('.set-reps').value));}
+  function formInUse(){return !!($('editingId').value||$('exercise').value.trim()||$('memo').value.trim()||($('minutes').value.trim()&&!minutesFilled)||Array.from(setList.children).some(r=>r.querySelector('.set-weight').value||r.querySelector('.set-reps').value));}
   function readDraft(){
     if(!formInUse())return null;
     if(!draftId)draftId=newDraftId();
