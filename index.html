@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.1p">
+  <meta name="torelog-build" content="20261222-v1.1q">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -1193,10 +1193,10 @@ updatePrevious();renderExtras();
     for(let k=Math.floor(low/step+1e-9);k<=Math.ceil(high/step-1e-9);k++)values.push(k*step);
     return {values,step};
   }
-  function growthCard(name,count){
+  function growthCard(name){
     const box=document.createElement('article');box.className='growth-card';
     const make=(tag,cls,text='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;box.appendChild(el);return el;};
-    make('div','growth-title',name+' · '+count+'回');
+    make('div','growth-title',name);
     const all=progressSeries(name),head=make('div','growth-head'),big=document.createElement('p'),note=make('p','growth-note'),ranges=document.createElement('div'),id='growthFade'+(++chartSerial);
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('role','img');svg.setAttribute('tabindex','0');box.insertBefore(svg,null);
     ranges.className='growth-ranges';ranges.setAttribute('role','group');ranges.setAttribute('aria-label','グラフの出し方');
@@ -1303,11 +1303,11 @@ updatePrevious();renderExtras();
     // Only exercises with a 1RM to draw: bodyweight-only ones have no graph.
     const names=[...counts.keys()].filter(name=>progressSeries(name).length).sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b,'ja'));
     chartSizes.disconnect();const top=$('topProgressCharts');top.replaceChildren();
-names.slice(0,5).forEach((name,i)=>{const card=growthCard(name,counts.get(name));const tag=document.createElement('span');tag.className='growth-rank';tag.textContent=(i+1)+'位';card.prepend(tag);top.appendChild(card);});
+names.slice(0,5).forEach((name,i)=>{const card=growthCard(name);const tag=document.createElement('span');tag.className='growth-rank';tag.textContent=(i+1)+'位';card.prepend(tag);top.appendChild(card);});
     // Exercises added with + follow the five most frequent ones, until they are taken out again.
     const others=names.slice(5),added=addedCharts().filter(name=>others.includes(name));
     added.forEach(name=>{
-      const card=growthCard(name,counts.get(name)),remove=document.createElement('button');remove.type='button';remove.className='ghost tiny chart-remove';remove.textContent='外す';remove.setAttribute('aria-label',name+'のグラフを外す');
+      const card=growthCard(name),remove=document.createElement('button');remove.type='button';remove.className='ghost tiny chart-remove';remove.textContent='外す';remove.setAttribute('aria-label',name+'のグラフを外す');
       remove.addEventListener('click',()=>{window.torelogSettings.set('charts',addedCharts().filter(n=>n!==name));renderExtras();});
       card.prepend(remove);top.appendChild(card);
     });
