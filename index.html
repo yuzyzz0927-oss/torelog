@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.1f">
+  <meta name="torelog-build" content="20261222-v1.1h">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -314,7 +314,6 @@ body{background:#0a0b0c!important;color:#f5f5f3;font-family:Impact,"Arial Narrow
 .growth-card svg{width:100%;height:auto;display:block}
 .growth-title{font-size:16px;font-weight:800;padding-right:40px}
 .growth-rank{position:absolute;right:12px;top:12px;color:var(--lime);font-weight:800}
-.growth-select{width:100%;min-height:48px;padding:10px;border-radius:3px;color:#f5f5f3;background:#0e1011;border:1px solid #505558;font-size:16px}
 .history-month{align-items:center;justify-content:space-between;margin:12px 0}
 .history-selected{outline:3px solid var(--cyan)!important;outline-offset:-3px}
 .history-total{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:18px 10px;margin-top:14px;border-top:1px solid var(--line);font-size:16px}
@@ -420,8 +419,6 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 .cal-grid>span{border:0;background:transparent;padding:4px 0;font-size:13px;color:#b9bcb9}
 .paint-tools{margin-top:16px;border-top:1px solid #34383a}
 .paint-tools summary{cursor:pointer;min-height:44px;padding:12px 0 6px;font-weight:800;color:#d9ff43}
-.top-five{margin-top:0;border-top:0}
-.top-five summary{padding:8px 0}
 .volume-summary-card h3{margin-bottom:12px}
 .volume-summary{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
 .volume-summary-item{min-height:0!important;padding:12px 10px!important;gap:4px;border-radius:6px}
@@ -531,6 +528,10 @@ body,.card h3{letter-spacing:0}
 body[data-active-tab="history"] .settings,body[data-active-tab="analysis"] .settings{display:none}
 .rm-help{line-height:1.6;word-break:keep-all}
 .rm-help strong{font-size:15px;color:#d9ff43}
+.add-chart{margin-top:14px}
+.add-chart[hidden]{display:none}
+#chartChoices{max-height:300px;scroll-margin-bottom:110px}
+.chart-remove{float:right;min-height:40px;margin:-6px 0 0 8px}
 </style>
 </head>
 <body>
@@ -578,7 +579,7 @@ body[data-active-tab="history"] .settings,body[data-active-tab="analysis"] .sett
   <section id="analysis" class="panel" aria-label="分析">
     
 
-    <div class="card"><h3>成長グラフ</h3><p class="hint rm-help"><strong>推定1RM</strong><br>あなたがその種目で、<wbr>全力で一度<wbr>成功できる重さの目安</p><select id="progressSelect" class="growth-select" aria-label="種目を選ぶ"></select><div id="progressBars" class="growth-charts"></div><p id="progressCaption" class="hint"></p></div><div class="card"><details class="paint-tools top-five"><summary>よくやる5種目を並べて見る</summary><div id="topProgressCharts" class="growth-charts"></div></details></div>
+    <div class="card"><h3>成長グラフ</h3><p class="hint rm-help"><strong>推定1RM</strong><br>あなたがその種目で、<wbr>全力で一度<wbr>成功できる重さの目安</p><div id="topProgressCharts" class="growth-charts"></div><button type="button" id="addChart" class="add-set add-chart" aria-expanded="false" aria-controls="chartChoices" hidden><span class="plus">＋</span>種目を追加</button><div id="chartChoices" class="exercise-suggestions" role="group" aria-label="グラフに追加する種目" hidden></div></div>
   </section>
 
   <div id="record-extras">
@@ -611,7 +612,7 @@ body[data-active-tab="history"] .settings,body[data-active-tab="analysis"] .sett
 <script>
 /* App settings, kept on this device. Add a default here and a .setting-row in the settings card for each new one. */
 window.torelogSettings=(()=>{
-  const KEY='torelog.settings.v1',DEFAULTS={zap:true};
+  const KEY='torelog.settings.v1',DEFAULTS={zap:true,charts:[]};
   let saved={};
   try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))saved=v;}catch(e){}
   const get=k=>typeof saved[k]===typeof DEFAULTS[k]?saved[k]:DEFAULTS[k];
@@ -1154,7 +1155,6 @@ updatePrevious();renderExtras();
     const box=document.createElement('article');box.className='growth-card';
     const title=document.createElement('div');title.className='growth-title';title.textContent=name+' · '+count+'回';box.appendChild(title);
     const points=progressSeries(name);
-    if(!points.length){const no=document.createElement('p');no.className='hint';no.textContent='推定1RMのデータがありません';box.appendChild(no);return box;}
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 360 190');svg.setAttribute('role','img');svg.setAttribute('aria-label',name+'の推定1RM折れ線グラフ');
     const minimum=Math.min(...points.map(p=>p.rm)),maximum=Math.max(...points.map(p=>p.rm));
     const rawStep=Math.max(maximum-minimum,maximum*.1,1)/3,mag=10**Math.floor(Math.log10(rawStep)),step=[1,2,2.5,5,10].map(f=>f*mag).find(v=>v>=rawStep);
@@ -1169,19 +1169,33 @@ updatePrevious();renderExtras();
     const details=document.createElement('p');details.className='hint';details.textContent=fmt(points[0].rm)+' → '+fmt(points[points.length-1].rm)+' kg（最高 '+fmt(maximum)+'）';box.appendChild(details);
     return box;
   }
+  const addedCharts=()=>{const v=window.torelogSettings.get('charts');return Array.isArray(v)?v.filter(n=>typeof n==='string'):[];};
+  function showChartChoices(open){$('chartChoices').hidden=!open;$('addChart').setAttribute('aria-expanded',String(open));}
+  $('addChart').addEventListener('click',()=>{const open=$('chartChoices').hidden;showChartChoices(open);if(open)$('chartChoices').scrollIntoView({block:'nearest'});});
   function renderExtras(){
-    const select=$('progressSelect'),prev=select.value,counts=new Map();
+    const counts=new Map();
     entries.filter(e=>!e.noSets).forEach(e=>counts.set(e.exercise,(counts.get(e.exercise)||0)+1));
-    const names=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b,'ja'));
-    select.replaceChildren();names.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;select.appendChild(o);});
-    if(counts.has(prev))select.value=prev;
+    // Only exercises with a 1RM to draw: bodyweight-only ones have no graph.
+    const names=[...counts.keys()].filter(name=>progressSeries(name).length).sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b,'ja'));
     const top=$('topProgressCharts');top.replaceChildren();
-    names.slice(0,5).forEach((name,i)=>{const card=growthCard(name,counts.get(name));const tag=document.createElement('span');tag.className='growth-rank';tag.textContent=(i+1)+'位';card.prepend(tag);top.appendChild(card);});
-    if(!names.length){const p=document.createElement('p');p.className='hint';p.textContent='記録が増えると上位5種目が表示されるよ';top.appendChild(p);}
-    drawProgress();drawCalendar();
+names.slice(0,5).forEach((name,i)=>{const card=growthCard(name,counts.get(name));const tag=document.createElement('span');tag.className='growth-rank';tag.textContent=(i+1)+'位';card.prepend(tag);top.appendChild(card);});
+    // Exercises added with + follow the five most frequent ones, until they are taken out again.
+    const others=names.slice(5),added=addedCharts().filter(name=>others.includes(name));
+    added.forEach(name=>{
+      const card=growthCard(name,counts.get(name)),remove=document.createElement('button');remove.type='button';remove.className='ghost tiny chart-remove';remove.textContent='外す';remove.setAttribute('aria-label',name+'のグラフを外す');
+      remove.addEventListener('click',()=>{window.torelogSettings.set('charts',addedCharts().filter(n=>n!==name));renderExtras();});
+      card.prepend(remove);top.appendChild(card);
+    });
+    const choices=others.filter(name=>!added.includes(name)),list=$('chartChoices');list.replaceChildren();showChartChoices(false);
+    $('addChart').hidden=!choices.length;
+    choices.forEach(name=>{
+      const button=document.createElement('button');button.type='button';button.className='exercise-suggestion';button.textContent=name;
+      button.addEventListener('click',()=>{if(!window.torelogSettings.set('charts',[...addedCharts(),name]))notify('保存できないので、次に開くと消えます。端末の空き容量を確認してね');renderExtras();$('topProgressCharts').lastElementChild.scrollIntoView({block:'center'});});
+      list.appendChild(button);
+    });
+    if(!names.length){const p=document.createElement('p');p.className='hint';p.textContent='重量を記録すると、よくやる5種目のグラフが出るよ';top.appendChild(p);}
+    drawCalendar();
   }
-  function drawProgress(){const area=$('progressBars');area.replaceChildren();const name=$('progressSelect').value;if(!name){$('progressCaption').textContent='まだ種目の記録がないよ';return;}area.appendChild(growthCard(name,entries.filter(e=>!e.noSets&&e.exercise===name).length));$('progressCaption').textContent='';}
-  $('progressSelect').addEventListener('change',drawProgress);
   function drawHistory(){
     const now=new Date();now.setDate(1);now.setMonth(now.getMonth()+historyMonthOffset);
     const y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
