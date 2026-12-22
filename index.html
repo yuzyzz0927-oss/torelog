@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0h">
+  <meta name="torelog-build" content="20261222-v1.0i">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -401,7 +401,6 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 @keyframes voltRun{to{stroke-dashoffset:-360}}
 .volt-clock.surge .volt-arc{stroke-dasharray:360 0;animation:voltSurge .9s ease-out}
 @keyframes voltSurge{0%{opacity:1;stroke-width:3.5}25%{opacity:.3}45%{opacity:1}70%{opacity:.5}100%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.volt-arc,.volt-clock.surge .volt-arc{animation:none}.volt-sec{transition:none}}
 @media(max-width:374px){.date-line .date-heading{grid-template-columns:minmax(0,1fr)!important}.volt-clock{justify-self:center;width:min(72vw,230px)}}
 .exercise-field{margin-top:6px}
 .exercise-field .exercise-heading{display:block;font-size:13px;margin-bottom:6px}
@@ -474,6 +473,19 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 .go-record{position:fixed;z-index:29;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:916px;margin:0 auto;min-height:54px;border:0;border-radius:5px;background:#d9ff43;color:#101411;font-weight:900;font-size:17px;box-shadow:0 6px 24px #000a}
 .go-record[hidden]{display:none}
 .toast{bottom:calc(144px + env(safe-area-inset-bottom))}
+.settings{padding:14px 16px;margin-top:22px}
+.settings h3{font-size:15px;color:#b9bcb9}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:16px;font-weight:700;cursor:pointer}
+.setting-row+.setting-row{border-top:1px solid #34383a}
+.switch{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:52px;height:32px;margin:0;border-radius:16px;background:#4a4f52;cursor:pointer;transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch:checked{background:#d9ff43}
+.switch:checked::after{transform:translateX(20px);background:#101411}
+.plain-hand{display:none}
+[data-zap="off"] .plain-hand{display:block}
+[data-zap="off"] #voltArcs,[data-zap="off"] #voltSecond polyline{display:none}
+[data-zap="off"] #voltSecond{filter:none}
+@media(prefers-reduced-motion:reduce){.switch,.switch::after{transition:none}}
 </style>
 </head>
 <body>
@@ -491,7 +503,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 <text x="100" y="149" text-anchor="middle" font-size="6.5" letter-spacing="2" fill="#8e9491" font-weight="700">JST</text>
 <g class="volt-hand" id="voltHour"><path d="M95.5 110 L100 50 L104.5 110 Z" fill="#f5f5f3"/></g>
 <g class="volt-hand" id="voltMinute"><path d="M97.5 112 L100 26 L102.5 112 Z" fill="#dfe3df"/></g>
-<g class="volt-hand volt-sec" id="voltSecond" filter="url(#voltGlow)"><polyline points="100,122 100,98 105,88 96,76 104,62 97,48 102,36 100,20" fill="none" stroke="#d9ff43" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g class="volt-hand volt-sec" id="voltSecond" filter="url(#voltGlow)"><polyline points="100,122 100,98 105,88 96,76 104,62 97,48 102,36 100,20" fill="none" stroke="#d9ff43" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path class="plain-hand" d="M100 122V20" stroke="#d9ff43" stroke-width="2.2" stroke-linecap="round"/></g>
 <circle cx="100" cy="100" r="5.5" fill="#d9ff43"/><circle cx="100" cy="100" r="2" fill="#0b0d0c"/>
 </svg></div></div></div>
     <div class="card main-calendar"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div id="calKey" class="cal-key" aria-label="色の説明"></div><details id="paintTools" class="paint-tools"><summary>自分で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><form id="customPartForm" class="custom-part-form"><div class="custom-form-title">項目を追加</div><div class="custom-form-fields"><label class="custom-name-label">名前<input id="customPartName" type="text" maxlength="50" required placeholder="例：スタジオ・ヨガ" aria-label="追加する項目の名前"></label><label class="custom-color-label">色を選ぶ<input id="customPartColor" type="color" value="#95613d" aria-label="追加する項目の色"></label></div><button class="custom-save-button" type="submit">追加</button></form><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
@@ -535,10 +547,28 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
   <p class="footer">記録はこの端末の中だけに保存されます。<br>推定1RMは参考値です。<br>Ver.1.0 presented by YUZURU</p>
 
 </div>
+<section class="card settings" aria-labelledby="settingsTitle"><h3 id="settingsTitle">設定</h3>
+  <label class="setting-row"><span>電撃エフェクト</span><input id="settingZap" class="switch" type="checkbox" role="switch" checked></label>
+</section>
 <div id="photoViewer" class="photo-viewer" hidden role="dialog" aria-modal="true" aria-label="写真"><img id="photoViewerImg" alt=""><div class="photo-viewer-bar"><button type="button" id="photoDelete" class="photo-viewer-btn danger">削除</button><button type="button" id="photoClose" class="photo-viewer-btn">閉じる</button></div></div>
 
 </main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+/* App settings, kept on this device. Add a default here and a .setting-row in the settings card for each new one. */
+window.torelogSettings=(()=>{
+  const KEY='torelog.settings.v1',DEFAULTS={zap:true};
+  let saved={};
+  try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))saved=v;}catch(e){}
+  const get=k=>typeof saved[k]===typeof DEFAULTS[k]?saved[k]:DEFAULTS[k];
+  const apply=()=>{document.documentElement.dataset.zap=get('zap')?'on':'off';};
+  const set=(k,v)=>{saved={...saved,[k]:v};apply();try{localStorage.setItem(KEY,JSON.stringify(saved));return true;}catch(e){return false;}};
+  apply();
+  const zap=document.getElementById('settingZap');zap.checked=get('zap');
+  zap.addEventListener('change',()=>set('zap',zap.checked));
+  return{get,set};
+})();
+</script>
 <script>
 (function(){
   'use strict';
@@ -1226,7 +1256,7 @@ updatePrevious();renderExtras();
 /* v0.5: lightning effects — part buttons (in the part's colour) and the save button (six-leg strike). */
 (()=>{
   const NS='http://www.w3.org/2000/svg';
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  // Shown to everyone, including people with Reduce Motion on (the owner's choice); the settings card turns it off.
   const layer=document.createElementNS(NS,'svg');
   layer.setAttribute('aria-hidden','true');
   layer.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60;overflow:visible';
@@ -1314,25 +1344,15 @@ updatePrevious();renderExtras();
     },6*step+40);
   }
 
-  // "Reduce Motion" is on: a few still bolts beside the button that fade once. No shake, flash, rings, flicker or travel.
-  function calmZap(el,color,count,reach){
-    const r=el?el.getBoundingClientRect():{left:innerWidth/2,right:innerWidth/2,top:innerHeight/2,bottom:innerHeight/2,width:0,height:0};
-    for(let i=0;i<count;i++){
-      const up=i%2===0,t=count>1?i/(count-1):.5,x=r.left+r.width*(.1+.8*t),y=up?r.top:r.bottom,ang=(up?-1:1)*Math.PI/2+(t-.5)*(up?1:-1)*1.2,len=reach*rand(.7,1);
-      const g=bolt([x,y],[x+Math.cos(ang)*len,y+Math.sin(ang)*len],{color,width:1.4,branches:1});
-      g.animate([{opacity:.9},{opacity:.9,offset:.35},{opacity:0}],{duration:650,easing:'ease-out',fill:'both'}).onfinish=()=>g.remove();
-    }
-  }
-
   document.addEventListener('click',e=>{
-    const calm=reduce.matches;
+    if(!window.torelogSettings.get('zap'))return;
     const part=e.target.closest('#partButtons .part-button,#calendarPartButtons .part-button,#customCalendarParts .part-button');
-    if(part){if(part.getAttribute('aria-pressed')!=='true'){if(calm)calmZap(part,partColor(part),3,46);else partZap(part);}return;}
+    if(part){if(part.getAttribute('aria-pressed')!=='true')partZap(part);return;}
     const save=e.target.closest('.save-exercise');
-    if(save){if(calm)calmZap(save,LIME,6,80);else sixStrike(save);}
+    if(save)sixStrike(save);
   },true);
   // Personal best: an extra burst in the middle of the screen.
-  window.torelogStorm=()=>{if(reduce.matches){calmZap(null,LIME,8,130);return;}const x=innerWidth/2,y=innerHeight/2;for(let i=0;i<14;i++){const a=i/14*Math.PI*2,l=rand(120,240);fade(bolt([x,y],[x+Math.cos(a)*l,y+Math.sin(a)*l],{width:2.4,branches:2,draw:110}),700);}ring(x,y,LIME,Math.max(innerWidth,innerHeight)*.7,800);doFlash(x,y,LIME,.6,700);shake(5,320);};
+  window.torelogStorm=()=>{if(!window.torelogSettings.get('zap'))return;const x=innerWidth/2,y=innerHeight/2;for(let i=0;i<14;i++){const a=i/14*Math.PI*2,l=rand(120,240);fade(bolt([x,y],[x+Math.cos(a)*l,y+Math.sin(a)*l],{width:2.4,branches:2,draw:110}),700);}ring(x,y,LIME,Math.max(innerWidth,innerHeight)*.7,800);doFlash(x,y,LIME,.6,700);shake(5,320);};
 })();
 </script>
 </body>
