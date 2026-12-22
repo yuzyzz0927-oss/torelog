@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0l">
+  <meta name="torelog-build" content="20261222-v1.0m">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -452,13 +452,18 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 /* Record screen order: icon and large date, clock (hidden for now), large calendar, then the form. */
 .app-name{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .date-line{padding:0;margin:0 0 18px;border:0;container-type:normal}
-.date-line .date-heading{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:stretch!important;gap:12px!important}
-.date-heading .logo{width:56px;height:56px;margin:0;align-self:end}
+.date-line .date-heading{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:stretch!important;gap:10px!important}
+.date-heading .logo{width:50px;height:50px;margin:0;align-self:end}
 .date-heading .logo svg{width:80%}
 .date-line .date-picker{position:relative}
 .date-line .date-top-year{font-size:15px;line-height:40px;letter-spacing:.02em}
-.date-line .date-main{font-size:clamp(42px,14vw,80px);line-height:1;margin:4px 0 0}
-.date-week{font-size:.56em;letter-spacing:0;margin-left:.12em}
+.date-line .date-main{font-size:clamp(38px,13vw,80px);font-weight:800;letter-spacing:.015em;line-height:1;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.date-main strong{font-weight:inherit}
+.date-main strong+strong{margin-left:.1em}
+.date-week{font-size:.52em;letter-spacing:0;margin-left:.2em}
+/* Digits and headings were set tight; give them normal spacing everywhere. */
+body,.card h3,.card h3.form-day{letter-spacing:0}
+.main-calendar #calTitle,.history-total strong,.set-row .set-field input{letter-spacing:.01em}
 .date-line .calendar-change{position:absolute;right:0;top:0;min-height:40px;padding:6px 14px}
 #record>.volt-clock{margin:0 auto 18px;width:min(46vw,220px)}
 #record>.volt-clock[hidden]{display:none}
