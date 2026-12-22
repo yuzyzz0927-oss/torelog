@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.2c">
+  <meta name="torelog-build" content="20261222-v1.2d">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -366,7 +366,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;padding:6px max(10px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right));border:0;border-top:1px solid var(--w-l,#3a3f41);border-radius:0!important;background:#111314f2!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);gap:6px}
 .tabs .tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;min-height:54px;font-size:13px;border-radius:8px!important;max-width:220px;margin:0 auto}
 .tab-icon{font-size:18px;line-height:1.1}
-.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);text-align:center;text-wrap:balance}
 .sets-head{margin:10px 0 8px}
 .set-list{gap:8px}
 .set-row{padding:10px 12px;border-radius:4px}
@@ -656,6 +656,8 @@ html[data-look="winter"] .march{display:block;position:absolute;z-index:-1;left:
 .march .bear{left:62%;bottom:5px;width:92px;height:71px}
 html[data-look="winter"] .cheer.on{display:block;position:fixed;z-index:11;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));width:216px;height:172px;margin-left:-108px;overflow:hidden}
 .cheer .bear{position:absolute;left:0;bottom:0;width:216px;height:167px;overflow:visible}
+/* keep the message clear of the bear's barbell */
+.cheer.on~.toast{bottom:calc(72px + env(safe-area-inset-bottom))}
 .graph-fox{pointer-events:none}
 /* falling snow, behind the cards; stops with the effect switch and with Reduce Motion */
 .snow{display:none}
