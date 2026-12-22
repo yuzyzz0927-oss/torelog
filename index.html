@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0m">
+  <meta name="torelog-build" content="20261222-v1.0n">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -449,7 +449,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 .volume-summary-item:not(:first-child) .volume-comparison{display:none}
 .volume-summary-item:first-child .volume-comparison{margin-top:8px;padding-top:10px}
 .growth-card .hint{margin-bottom:8px;font-size:14px}
-/* Record screen order: icon and large date, clock (hidden for now), large calendar, then the form. */
+/* Record screen order: icon and large date, clock (hidden for now), the form, the day's records, then the large calendar. */
 .app-name{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .date-line{padding:0;margin:0 0 18px;border:0;container-type:normal}
 .date-line .date-heading{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:stretch!important;gap:10px!important}
@@ -462,7 +462,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 .date-main strong+strong{margin-left:.1em}
 .date-week{font-size:.52em;letter-spacing:0;margin-left:.2em}
 /* Digits and headings were set tight; give them normal spacing everywhere. */
-body,.card h3,.card h3.form-day{letter-spacing:0}
+body,.card h3{letter-spacing:0}
 .main-calendar #calTitle,.history-total strong,.set-row .set-field input{letter-spacing:.01em}
 .date-line .calendar-change{position:absolute;right:0;top:0;min-height:40px;padding:6px 14px}
 #record>.volt-clock{margin:0 auto 18px;width:min(46vw,220px)}
@@ -479,11 +479,6 @@ body,.card h3,.card h3.form-day{letter-spacing:0}
 .main-calendar .paint-tools summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 12px;border-radius:5px;background:#232628;color:#f5f5f3}
 .main-calendar .paint-tools summary::-webkit-details-marker{display:none}
 .main-calendar .paint-tools summary::before{content:"";width:58px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--part-chest) 0 16.6%,var(--part-back) 0 33.3%,var(--part-leg) 0 50%,var(--part-shoulder) 0 66.6%,var(--part-abdomen) 0 83.3%,var(--part-arm) 0)}
-.form-day{margin-bottom:12px!important}
-#workoutForm{scroll-margin-top:12px}
-.go-record{position:fixed;z-index:29;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:916px;margin:0 auto;min-height:54px;border:0;border-radius:5px;background:#d9ff43;color:#101411;font-weight:900;font-size:17px;box-shadow:0 6px 24px #000a}
-.go-record[hidden]{display:none}
-.toast{bottom:calc(144px + env(safe-area-inset-bottom))}
 .settings{padding:14px 16px;margin-top:22px}
 .settings h3{font-size:15px;color:#b9bcb9}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:16px;font-weight:700;cursor:pointer}
@@ -522,10 +517,8 @@ body,.card h3,.card h3.form-day{letter-spacing:0}
 <g class="volt-hand volt-sec" id="voltSecond" filter="url(#voltGlow)"><polyline points="100,122 100,98 105,88 96,76 104,62 97,48 102,36 100,20" fill="none" stroke="#d9ff43" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path class="plain-hand" d="M100 122V20" stroke="#d9ff43" stroke-width="2.2" stroke-linecap="round"/></g>
 <circle cx="100" cy="100" r="5.5" fill="#d9ff43"/><circle cx="100" cy="100" r="2" fill="#0b0d0c"/>
 </svg></div>
-    <div class="card main-calendar"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div id="calKey" class="cal-key" aria-label="色の説明"></div><details id="paintTools" class="paint-tools"><summary>自分で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><form id="customPartForm" class="custom-part-form"><div class="custom-form-title">項目を追加</div><div class="custom-form-fields"><label class="custom-name-label">名前<input id="customPartName" type="text" maxlength="50" required placeholder="例：スタジオ・ヨガ" aria-label="追加する項目の名前"></label><label class="custom-color-label">色を選ぶ<input id="customPartColor" type="color" value="#95613d" aria-label="追加する項目の色"></label></div><button class="custom-save-button" type="submit">追加</button></form><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
     <div class="card">
       <form id="workoutForm">
-        <h3 id="formDay" class="form-day"></h3>
         <div class="fields">
           <div id="dayPhotoSection" class="field wide day-photo" hidden><div class="day-photo-head"><span id="dayPhotoHeading" class="part-heading">📸 今日の写真</span></div><div id="dayPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div>
           <div class="field wide"><span class="part-heading">部位</span><div id="partButtons" class="part-buttons" role="group" aria-label="鍛えた部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div></div>
@@ -540,7 +533,6 @@ body,.card h3,.card h3.form-day{letter-spacing:0}
       </form>
     </div>
     <div class="card"><div class="topline"><h3 id="selectedDateRecordHeading">今日の記録</h3><span class="tag" id="todayTag">0件</span></div><div id="todayList" class="list"></div></div>
-    <button type="button" id="goRecord" class="go-record"></button>
   </section>
   <section id="history" class="panel" aria-label="履歴">
     <div class="card"><h3>トレーニング履歴</h3><div class="btnrow history-month"><button type="button" id="historyPrev" class="ghost tiny">◀ 前月</button><strong id="historyMonth"></strong><button type="button" id="historyNext" class="ghost tiny">翌月 ▶</button></div><div id="historyCalendar" class="cal-grid" aria-label="日付を選んで記録を見る"></div><div id="historyKey" class="cal-key" aria-label="色の説明"></div><h3 id="historyDayTitle">選択日の記録</h3><div id="historyList" class="list"></div><div class="history-total">その日の総重量 <strong id="historyTotal">0 kg</strong></div><div id="historyPhotoSection" class="history-photos" hidden><h3 class="history-photo-title">写真</h3><div id="historyPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div></div>
@@ -553,6 +545,7 @@ body,.card h3,.card h3.form-day{letter-spacing:0}
   </section>
 
   <div id="record-extras">
+  <div class="card main-calendar"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div id="calKey" class="cal-key" aria-label="色の説明"></div><details id="paintTools" class="paint-tools"><summary>自分で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><form id="customPartForm" class="custom-part-form"><div class="custom-form-title">項目を追加</div><div class="custom-form-fields"><label class="custom-name-label">名前<input id="customPartName" type="text" maxlength="50" required placeholder="例：スタジオ・ヨガ" aria-label="追加する項目の名前"></label><label class="custom-color-label">色を選ぶ<input id="customPartColor" type="color" value="#95613d" aria-label="追加する項目の色"></label></div><button class="custom-save-button" type="submit">追加</button></form><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
   <div class="card volume-summary-card">
       <h3>総重量</h3><div class="volume-summary">
         <div class="volume-summary-item"><div class="volume-summary-label" id="todayVolumeLabel">今日</div><strong id="todayVolumeTotal">0 <small>kg</small></strong><div id="todayVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
@@ -624,11 +617,7 @@ window.torelogSettings=(()=>{
     migrated=newData===null&&localStorage.getItem(OLD_KEY)!==null;
   }catch(e){storageWorks=false;entries=[];}
   $('date').value=today;
-  function updateDateDisplay(){const v=$('date').value;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m){$('dateDisplay').textContent='日付を選択';return;}const d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));const day=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'][d.getDay()];$('dateDisplay').innerHTML='<span class="date-top-year">'+m[1]+'年</span><span class="date-main"><strong>'+Number(m[2])+'</strong>月<strong>'+Number(m[3])+'</strong>日<span class="date-week">('+day[0]+')</span></span>';$('formDay').textContent=Number(m[2])+'月'+Number(m[3])+'日('+day[0]+')の記録';$('goRecord').textContent=(v===japanDate()?'今日':Number(m[2])+'月'+Number(m[3])+'日')+'の記録をつける';}
-  // The record form sits below the clock, date and calendar; this button keeps it one tap away.
-  function toggleGoRecord(){$('goRecord').hidden=$('workoutForm').getBoundingClientRect().top<innerHeight*.7;}
-  $('goRecord').addEventListener('click',()=>$('workoutForm').scrollIntoView({behavior:'smooth',block:'start'}));
-  addEventListener('scroll',toggleGoRecord,{passive:true});addEventListener('resize',toggleGoRecord);
+  function updateDateDisplay(){const v=$('date').value;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m){$('dateDisplay').textContent='日付を選択';return;}const d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));const day=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'][d.getDay()];$('dateDisplay').innerHTML='<span class="date-top-year">'+m[1]+'年</span><span class="date-main"><strong>'+Number(m[2])+'</strong>月<strong>'+Number(m[3])+'</strong>日<span class="date-week">('+day[0]+')</span></span>';}
   $('date').addEventListener('change',()=>{updateDateDisplay();redraw();});
   $('date').addEventListener('input',()=>{updateDateDisplay();redraw();});
   updateDateDisplay();
@@ -863,10 +852,10 @@ updatePrevious();renderExtras();
     // The calendar color comes straight from the saved record; fill in any old records that still have no part.
     scheduleBackfill();
     redraw();notify(editId?'記録を修正したよ！':setsData.length+'セットを保存したよ！');});
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(!b)return;const x=entries.find(z=>z.id===b.dataset.edit);if(!x)return;document.querySelector('[data-tab="record"]').click();$('editingId').value=x.id;$('date').value=x.date;updateDateDisplay();$('exercise').value=x.exercise;setSelectedParts(x.bodyParts||x.bodyPart||[]);$('memo').value=x.memo||'';setList.replaceChildren();x.setsData.forEach((z,i)=>{addSetRow(z.weight,z.reps);setList.lastElementChild.querySelector('.donebox').checked=!!x.completed?.[i]});$('submitLabel').textContent='変更を保存する';$('cancelEditing').hidden=false;$('workoutForm').scrollIntoView({block:'start',behavior:'instant'});notify('記録を編集中');});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(!b)return;const x=entries.find(z=>z.id===b.dataset.edit);if(!x)return;document.querySelector('[data-tab="record"]').click();$('editingId').value=x.id;$('date').value=x.date;updateDateDisplay();$('exercise').value=x.exercise;setSelectedParts(x.bodyParts||x.bodyPart||[]);$('memo').value=x.memo||'';setList.replaceChildren();x.setsData.forEach((z,i)=>{addSetRow(z.weight,z.reps);setList.lastElementChild.querySelector('.donebox').checked=!!x.completed?.[i]});$('submitLabel').textContent='変更を保存する';$('cancelEditing').hidden=false;window.scrollTo(0,0);notify('記録を編集中');});
   $('cancelEditing').addEventListener('click',()=>{$('editingId').value='';$('submitLabel').textContent='この種目を保存';$('cancelEditing').hidden=true;$('exercise').value='';$('memo').value='';setList.replaceChildren();addSetRow();restoreDayParts();updatePrevious();hideExerciseSuggestions();notify('編集をキャンセルしたよ');});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(!confirm('このトレーニング記録を削除しますか？'))return;const old=[...entries];entries=entries.filter(x=>x.id!==b.dataset.delete);if(!save()){entries=old;return;}redraw();notify('記録を削除したよ');});
-  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>{const active=t===b;t.classList.toggle('active',active);if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));document.body.dataset.activeTab=b.dataset.tab;window.scrollTo({top:0,behavior:'instant'});toggleGoRecord();}));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>{const active=t===b;t.classList.toggle('active',active);if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));document.body.dataset.activeTab=b.dataset.tab;window.scrollTo({top:0,behavior:'instant'});}));
   $('historyPrev').addEventListener('click',()=>{historyMonthOffset--;drawHistory();});$('historyNext').addEventListener('click',()=>{historyMonthOffset++;drawHistory();});
   // In the iPhone app a plain download link may do nothing, so offer the share sheet ("ファイルに保存") when available.
   // Returns true when saved, false when cancelled, and 'blocked' when the share sheet needs a fresh tap (only if retryIfBlocked).
