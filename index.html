@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.2e">
+  <meta name="torelog-build" content="20261222-v1.2f">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -523,6 +523,18 @@ body,.card h3{letter-spacing:0}
 .cal-key span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:360px){.key-row .cal-key{column-gap:4px}.key-row .cal-key i{width:9px;height:9px;margin-right:2px}}
 .add-part{flex:none;width:44px;height:44px;padding:0;border:1.5px solid var(--w-ac-t,#d9ff43);border-radius:50%;background:transparent;color:var(--w-ac-t,#d9ff43);font-size:22px;font-weight:800;line-height:1}
+.remove-part-open{display:block;margin:10px 0 0 auto;min-height:44px;padding:0 14px;font-size:14px;font-weight:700}
+.remove-part-open[hidden]{display:none}
+.remove-part-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-bottom:10px;padding:8px 14px;border:1px solid var(--w-l,#505558);border-radius:6px;background:var(--w-in,#0e1011);color:var(--w-ink,#f5f5f3);font-size:18px;font-weight:700;text-align:left}
+.remove-part-row i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c)}
+.remove-part-row span{flex:1;min-width:0;overflow-wrap:anywhere}
+.remove-part-row b{flex:none;color:#ff9dae;font-size:16px}
+#removePartTitle{overflow-wrap:anywhere}
+#removePartNote{margin:0 0 18px;font-size:16px;line-height:1.6}
+#removePartActions{grid-template-columns:1fr}
+#removePartActions.confirming{grid-template-columns:1fr 1fr}
+#removePartOk{border:0;background:#ffb3c0;color:#2a0d13;font-weight:900}
+html[data-look="winter"] #removePartOk,html[data-look="winter"] .remove-part-row{border-radius:12px}
 .part-dialog{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:14vh 16px 16px;background:#000c;overflow-y:auto}
 .part-dialog[hidden]{display:none}
 .part-sheet{width:100%;max-width:400px;padding:20px 18px;border:1px solid var(--w-l,#34383a);border-radius:10px;background:var(--w-c,#161819)}
@@ -766,7 +778,7 @@ html[data-look="winter"][data-zap="off"] .snow{display:none}
   </section>
 
   <div id="record-extras">
-  <div class="card main-calendar"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div class="key-row"><div id="calKey" class="cal-key" aria-label="色の説明"></div><button type="button" id="openPartDialog" class="add-part" aria-label="自分の項目を追加" aria-haspopup="dialog">＋</button></div><details id="paintTools" class="paint-tools"><summary>自分で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
+  <div class="card main-calendar"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div class="key-row"><div id="calKey" class="cal-key" aria-label="色の説明"></div><button type="button" id="openPartDialog" class="add-part" aria-label="自分の項目を追加" aria-haspopup="dialog">＋</button></div><button type="button" id="openRemovePart" class="ghost remove-part-open" aria-haspopup="dialog" hidden>足した項目を消す</button><details id="paintTools" class="paint-tools"><summary>自分で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
   <div class="card volume-summary-card has-peek"><div class="peek p-rabbit" aria-hidden="true"><svg class="head" viewBox="0 0 48 58"><use href="#headRabbit"/></svg><i></i><i></i></div>
       <h3>総重量</h3><div class="volume-summary">
         <div class="volume-summary-item"><div class="volume-summary-label" id="todayVolumeLabel">今日</div><strong id="todayVolumeTotal">0 <small>kg</small></strong><div id="todayVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
@@ -789,6 +801,12 @@ html[data-look="winter"][data-zap="off"] .snow{display:none}
   <p id="customPartError" class="part-error" role="alert"></p>
   <div class="part-actions"><button type="button" id="closePartDialog" class="ghost">やめる</button><button type="submit" class="primary">追加</button></div>
 </form></div>
+<div id="removePartDialog" class="part-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="removePartTitle"><div class="part-sheet">
+  <h3 id="removePartTitle" tabindex="-1">どれを消しますか？</h3>
+  <div id="removePartList"></div>
+  <p id="removePartNote" hidden>前の記録と色は、そのまま残ります。</p>
+  <div id="removePartActions" class="part-actions"><button type="button" id="removePartCancel" class="ghost">やめる</button><button type="button" id="removePartOk" hidden>消す</button></div>
+</div></div>
 <div id="photoViewer" class="photo-viewer" hidden role="dialog" aria-modal="true" aria-label="写真"><img id="photoViewerImg" alt=""><div class="photo-viewer-bar"><button type="button" id="photoDelete" class="photo-viewer-btn danger">削除</button><button type="button" id="photoClose" class="photo-viewer-btn">閉じる</button></div></div>
 
 </main>
@@ -1088,14 +1106,14 @@ updatePrevious();renderExtras();
       item.dates.add(x.date);item.last=Math.max(item.last,Number(x.createdAt)||0);frequency.set(key,item);
     });
     const history=[...frequency.values()].sort((a,b)=>b.dates.size-a.dates.size||b.last-a.last).map(x=>x.name);
-    const itemName=selectedCustomPart()?.name;
+    const itemName=selectedCustomPart()?.name,removedNames=customParts.filter(p=>p.hidden).map(p=>p.name);
     const presets=cardio?[]:selected.flatMap(p=>PRESET_EXERCISES[p]||[]);
     const names=[...presets,...history].filter((n,i,a)=>a.findIndex(m=>m.toLocaleLowerCase('ja')===n.toLocaleLowerCase('ja'))===i);
     const list=$('exerciseSuggestions');
     // Right after a part is tapped, show everything for that part even if another exercise is still typed in.
     const query=showSuggestionsForPart?'':$('exercise').value.trim().toLocaleLowerCase('ja');
     list.replaceChildren();
-    names.filter(name=>name!==itemName&&name.toLocaleLowerCase('ja').includes(query)).slice(0,12).forEach(name=>{
+    names.filter(name=>name!==itemName&&!removedNames.includes(name)&&name.toLocaleLowerCase('ja').includes(query)).slice(0,12).forEach(name=>{
       const button=document.createElement('button');
       button.type='button';button.className='exercise-suggestion';button.setAttribute('role','option');button.textContent=name;
       button.addEventListener('click',()=>{$('exercise').value=name;$('exercise').setCustomValidity('');autoFillPrevious();hideExerciseSuggestions();});
@@ -1171,8 +1189,8 @@ updatePrevious();renderExtras();
   // Custom calendar items for a restore: the backup's own items first, then this device's items that do not clash.
   // Older backups (v3) hold only the ids of custom items, so unknown ids get a placeholder name instead of failing the restore.
   function customPartsForRestore(obj,usedIds){
-    const result=(Array.isArray(obj.customParts)?obj.customParts:[]).filter(validCustomPart).map(({id,name,color})=>({id,name,color}));
-    customParts.forEach(p=>{if(!result.some(q=>q.id===p.id||(q.name===p.name&&!usedIds.has(p.id))))result.push(p);});
+    const result=(Array.isArray(obj.customParts)?obj.customParts:[]).filter(validCustomPart).map(({id,name,color,hidden})=>({id,name,color,...(hidden===true?{hidden:true}:{})}));
+    customParts.forEach(p=>{if(!result.some(q=>q.id===p.id||(q.name===p.name&&!q.hidden&&!usedIds.has(p.id))))result.push(p);});
     let n=0;usedIds.forEach(id=>{if(!result.some(p=>p.id===id))result.push({id,name:'復元した項目'+(++n),color:'#9aa39b'});});
     return result;
   }
@@ -1220,6 +1238,9 @@ updatePrevious();renderExtras();
   let customParts=[];
   function validCustomPart(x){return !!x&&typeof x.id==='string'&&x.id.startsWith('custom:')&&typeof x.name==='string'&&/^#[0-9a-fA-F]{6}$/.test(x.color)}
   try{const raw=JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');if(Array.isArray(raw))customParts=raw.filter(validCustomPart);}catch(e){}
+  // A removed item stays in the list with hidden:true, so earlier records and days keep its name and color. It is only no longer offered.
+  const activeCustomParts=()=>customParts.filter(p=>!p.hidden);
+  const isOfferedPart=id=>VALID_PARTS.includes(id)||activeCustomParts().some(p=>p.id===id);
   function validCalendarPart(x){return VALID_PARTS.includes(x)||customParts.some(p=>p.id===x)}
   function saveCustomParts(){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(customParts));return true}catch(e){notify('追加項目を保存できなかったよ');return false}}
   function cleanParts(v){return Array.isArray(v)?[...new Set(v.filter(validCalendarPart))]:[]}
@@ -1238,7 +1259,7 @@ updatePrevious();renderExtras();
   function guessParts(x){
     const name=String(x.exercise||'').trim();if(!name)return [];
     // 1) The same exercise recorded with a part on another day.
-    const same=sorted(entries.filter(e=>e!==x&&sameName(e.exercise,name)&&entryParts(e).length))[0];
+    const same=sorted(entries.filter(e=>e!==x&&sameName(e.exercise,name)&&entryParts(e).some(isOfferedPart)))[0];
     if(same)return entryParts(same);
     // 2) Common exercise names.
     if(/レッグレイズ/.test(name))return ['お腹'];
@@ -1309,7 +1330,10 @@ updatePrevious();renderExtras();
   renderDayPhotos();
 
   function getSelectedParts(){return [...document.querySelectorAll('#partButtons .part-button[aria-pressed="true"]')].map(b=>b.dataset.part)}
-  function setSelectedParts(v){const p=(Array.isArray(v)?v:[v]).map(x=>x==='背'?'背中':x==='腹'?'お腹':x);document.querySelectorAll('#partButtons .part-button').forEach(b=>b.setAttribute('aria-pressed',String(p.includes(b.dataset.part))));syncEntryMode()}
+  function setSelectedParts(v){const p=(Array.isArray(v)?v:[v]).map(x=>x==='背'?'背中':x==='腹'?'お腹':x);
+    // A removed item gets a button only while a record or draft that uses it is open.
+    customParts.filter(x=>x.hidden).forEach(x=>{const b=[...$('partButtons').children].find(b=>b.dataset.part===x.id);if(!p.includes(x.id))b?.remove();else if(!b)addFormPart(x);});
+    document.querySelectorAll('#partButtons .part-button').forEach(b=>b.setAttribute('aria-pressed',String(p.includes(b.dataset.part))));syncEntryMode()}
   // An item added with + (a studio class, a walk) may have no weight or reps, and its own name stands in for the exercise.
   function selectedCustomPart(){const id=getSelectedParts()[0];return id?.startsWith('custom:')?customParts.find(p=>p.id===id)||null:null}
   // Cardio and studio input: no weight or reps, only an optional time. Typed sets are hidden, not cleared, so switching back keeps them.
@@ -1349,12 +1373,12 @@ updatePrevious();renderExtras();
     showSuggestionsForPart=getSelectedParts().length>0&&!(cardio&&selectedCustomPart());refreshExerciseSuggestions();});
   let activeSession=null,startedAt=0,monthOffset=0,historyMonthOffset=0,historySelectedDate=japanDate();
   function autoFillPrevious(){if($('editingId').value)return;const name=$('exercise').value.trim(),date=$('date').value;updatePrevious();if(!name)return;const typed=Array.from(setList.children).some(r=>r.querySelector('.set-weight').value!==''||r.querySelector('.set-reps').value!=='');if(typed)return;const p=previousRecord(name,date);if(!p)return;
-    if(p.noSets){if(!getSelectedParts().length)setSelectedParts(entryParts(p).slice(0,1));setCardio(true);return;}
+    if(p.noSets){if(!getSelectedParts().length)setSelectedParts(entryParts(p).filter(isOfferedPart).slice(0,1));setCardio(true);return;}
     if(cardio)return;
     // Fill the first row in place: rebuilding it would drop the box that was just tapped and close the keyboard.
     const first=setList.firstElementChild,[v0,...others]=p.setsData,w0=first.querySelector('.set-weight'),r0=first.querySelector('.set-reps');
     while(first.nextSibling)first.nextSibling.remove();w0.value=v0.weight===0?BW:v0.weight;r0.value=v0.reps;syncWeight(w0);syncReps(r0);renumberSets();refreshPreview();others.forEach(v=>addSetRow(v.weight,v.reps));selectFilledUntil=Date.now()+600;autoFilled=true;
-    const parts=partsForExercise(p);if(parts.length&&!selectedCustomPart()&&!parts.includes(getSelectedParts()[0]))setSelectedParts([entryParts(p).find(v=>parts.includes(v))||parts[0]]);notify(p.date===date?'今日の記録を入れたよ':'前回の重量・回数を入れたよ');}
+    const parts=partsForExercise(p).filter(isOfferedPart);if(parts.length&&!selectedCustomPart()&&!parts.includes(getSelectedParts()[0]))setSelectedParts([entryParts(p).find(v=>parts.includes(v))||parts[0]]);notify(p.date===date?'今日の記録を入れたよ':'前回の重量・回数を入れたよ');}
   // Sets filled in for one date must not carry over to another date; only sets typed by hand are kept.
   let autoFilled=false;
   for(const type of ['input','change','click'])setList.addEventListener(type,e=>{if(e.target.closest('input,button'))autoFilled=false;},true);
@@ -1544,16 +1568,17 @@ updatePrevious();renderExtras();
   function drawCustomFormParts(){
     const box=$('partButtons'),selected=getSelectedParts();
     box.querySelectorAll('[data-custom]').forEach(b=>b.remove());
-    customParts.forEach(p=>{
-      const button=document.createElement('button'),label=document.createElement('span');button.type='button';button.className='part-button';button.dataset.part=p.id;button.dataset.custom='';button.title=p.name;label.textContent=p.name;button.appendChild(label);
-      button.style.borderColor=p.color;button.style.setProperty('--c',p.color);button.style.setProperty('--ink',inkOn(p.color));button.setAttribute('aria-pressed','false');box.appendChild(button);
-    });
+    activeCustomParts().forEach(addFormPart);
     setSelectedParts(selected);
+  }
+  function addFormPart(p){
+    const button=document.createElement('button'),label=document.createElement('span');button.type='button';button.className='part-button';button.dataset.part=p.id;button.dataset.custom='';button.title=p.name;label.textContent=p.name;button.appendChild(label);
+    button.style.borderColor=p.color;button.style.setProperty('--c',p.color);button.style.setProperty('--ink',inkOn(p.color));button.setAttribute('aria-pressed','false');$('partButtons').appendChild(button);
   }
   function drawCustomButtons(){
     drawCustomFormParts();
-    const box=$('customCalendarParts');box.replaceChildren();
-    customParts.forEach(p=>{
+    const box=$('customCalendarParts');box.replaceChildren();$('openRemovePart').hidden=!activeCustomParts().length;
+    activeCustomParts().forEach(p=>{
       const button=document.createElement('button');button.type='button';button.className='part-button';button.dataset.part=p.id;button.textContent=p.name;button.title=p.name;button.setAttribute('aria-pressed',String(calendarSelectedParts.has(p.id)));button.style.borderColor=p.color;
       if(calendarSelectedParts.has(p.id)){button.style.background=p.color;button.style.color=inkOn(p.color);}
       box.appendChild(button);
@@ -1569,7 +1594,7 @@ updatePrevious();renderExtras();
     $('customPartName').value='';$('customPartError').textContent='';
     // Start from a color that no item uses yet.
     const swatches=[...document.querySelectorAll('.swatch[data-color]')].map(b=>b.dataset.color);
-    choosePartColor(swatches.find(c=>!customParts.some(p=>p.color.toLowerCase()===c))||swatches[0]);
+    choosePartColor(swatches.find(c=>!activeCustomParts().some(p=>p.color.toLowerCase()===c))||swatches[0]);
     $('partDialog').hidden=false;$('customPartName').focus();
   });
   $('closePartDialog').addEventListener('click',closePartDialog);
@@ -1581,16 +1606,53 @@ updatePrevious();renderExtras();
     if(document.activeElement===edge){e.preventDefault();(e.shiftKey?items[items.length-1]:items[0]).focus();}
   });
   $('customPartColor').addEventListener('input',e=>choosePartColor(e.target.value,true));
+  // Start a removed name from the color its earlier records still show.
+  $('customPartName').addEventListener('input',()=>{const p=customParts.find(p=>p.hidden&&p.name===$('customPartName').value.trim());if(p)choosePartColor(p.color,![...document.querySelectorAll('.swatch[data-color]')].some(b=>b.dataset.color===p.color.toLowerCase()));});
   $('customPartForm').addEventListener('submit',e=>{
     e.preventDefault();const name=$('customPartName').value.trim(),color=$('customPartColor').value,fail=text=>{$('customPartError').textContent=text;$('customPartName').focus();};
     if(!name){fail('名前を入れてね');return;}
-    if(VALID_PARTS.includes(name)||['背','腹'].includes(name)||customParts.some(p=>p.name===name)){fail('その名前はもうあるよ');return;}
-    const item={id:'custom:'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),name,color};
-    customParts.push(item);if(!saveCustomParts()){customParts.pop();fail('保存できませんでした。端末の空き容量を確認してね');return;}
+    if(VALID_PARTS.includes(name)||['背','腹'].includes(name)||activeCustomParts().some(p=>p.name===name)){fail('その名前はもうあるよ');return;}
+    // Adding a removed name again brings that item back, together with its earlier records.
+    const before=customParts,removed=customParts.find(p=>p.hidden&&p.name===name),item={id:removed?.id||'custom:'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),name,color};
+    customParts=[...customParts.filter(p=>p!==removed),item];if(!saveCustomParts()){customParts=before;fail('保存できませんでした。端末の空き容量を確認してね');return;}
     // Ready to paint with the new item straight away.
     calendarResetMode=false;$('calendarResetMode').setAttribute('aria-pressed','false');
     calendarSelectedParts.clear();calendarSelectedParts.add(item.id);document.querySelectorAll('#calendarPartButtons [data-part]').forEach(b=>b.setAttribute('aria-pressed','false'));
     $('paintTools').open=true;drawCustomButtons();drawCalendar();drawHistory();closePartDialog();notify(name+'を追加したよ。日付を押すと塗れるよ');
+  });
+  // Remove an added item: pick it, then confirm.
+  let removingPart=null,removeAskedAt=0;
+  function showRemovePart(item){
+    removingPart=item;removeAskedAt=Date.now();
+    $('removePartTitle').textContent=item?`「${item.name}」を消しますか？`:'どれを消しますか？';
+    $('removePartList').hidden=!!item;$('removePartNote').hidden=$('removePartOk').hidden=!item;$('removePartActions').classList.toggle('confirming',!!item);
+    $('removePartTitle').focus();
+  }
+  function closeRemovePart(){$('removePartDialog').hidden=true;removingPart=null;($('openRemovePart').hidden?$('openPartDialog'):$('openRemovePart')).focus();}
+  $('openRemovePart').addEventListener('click',()=>{
+    $('removePartList').replaceChildren(...activeCustomParts().map(p=>{
+      const row=document.createElement('button'),dot=document.createElement('i'),name=document.createElement('span'),action=document.createElement('b');row.type='button';row.className='remove-part-row';dot.style.setProperty('--c',p.color);name.textContent=p.name;action.textContent='消す';row.append(dot,name,action);
+      row.addEventListener('click',()=>showRemovePart(p));return row;
+    }));
+    $('removePartDialog').hidden=false;showRemovePart(null);
+  });
+  $('removePartCancel').addEventListener('click',closeRemovePart);
+  $('removePartOk').addEventListener('click',()=>{
+    // A double tap on the list must not also confirm.
+    if(!removingPart||Date.now()-removeAskedAt<500)return;
+    const {id,name}=removingPart,before=customParts;customParts=customParts.map(p=>p.id===id?{...p,hidden:true}:p);
+    if(!saveCustomParts()){customParts=before;return;}
+    calendarSelectedParts.delete(id);
+    // Input already typed for this item can still be saved.
+    if(getSelectedParts()[0]===id&&!formInUse()){setSelectedParts([]);setCardio(false);}
+    hideExerciseSuggestions();drawCustomButtons();drawCalendar();drawHistory();closeRemovePart();notify('「'+name+'」を消したよ');
+  });
+  $('removePartDialog').addEventListener('click',e=>{if(e.target===$('removePartDialog'))closeRemovePart();});
+  $('removePartDialog').addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closeRemovePart();return;}
+    if(e.key!=='Tab')return;
+    const items=[...$('removePartDialog').querySelectorAll('button')].filter(b=>b.offsetParent),edge=e.shiftKey?items[0]:items[items.length-1];
+    if(document.activeElement===edge||(e.shiftKey&&document.activeElement===$('removePartTitle'))){e.preventDefault();(e.shiftKey?items[items.length-1]:items[0]).focus();}
   });
   const calendarSelectedParts=new Set();
    let calendarResetMode=false;
@@ -1607,7 +1669,9 @@ updatePrevious();renderExtras();
   }
   function drawCalendarKey(id){
     const box=$(id);if(!box)return;box.replaceChildren();
-    [...partOrder.map(p=>({name:p,color:partColors[p]})),...customParts.map(p=>({name:p.name,color:p.color}))].forEach(({name,color})=>{const item=document.createElement('span');const dot=document.createElement('i');dot.style.setProperty('--c',color);item.append(dot,name);box.appendChild(item);});
+    // A removed item is explained only in the months that still show its color.
+    const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+(id==='calKey'?monthOffset:historyMonthOffset));const month=iso(d).slice(0,8),shown=new Set([...new Set([...entries.map(x=>x.date),...Object.keys(dayParts)])].filter(date=>date.startsWith(month)).flatMap(partsForDay));
+    [...partOrder.map(p=>({name:p,color:partColors[p]})),...customParts.filter(p=>!p.hidden||shown.has(p.id)).map(p=>({name:p.name,color:p.color}))].forEach(({name,color})=>{const item=document.createElement('span');const dot=document.createElement('i');dot.style.setProperty('--c',color);item.append(dot,name);box.appendChild(item);});
     if(entries.some(e=>!partsFromEntries(e.date).length)){const u=document.createElement('span');const ud=document.createElement('i');ud.style.setProperty('--c',UNKNOWN_PART_COLOR);u.append(ud,'部位未設定');box.appendChild(u);}
   }
   function drawCalendar(){
