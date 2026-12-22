@@ -681,6 +681,7 @@ window.torelogSettings=(()=>{
   setList.addEventListener('focusin',e=>{
     if(!e.target.matches('.set-weight,.set-reps'))return;
     const input=e.target;
+    if(Date.now()<selectFilledUntil)moveSetCaretToEnd(input);
     requestAnimationFrame(()=>{if(document.activeElement===input)moveSetCaretToEnd(input);});
   });
   setList.addEventListener('click',e=>{
