@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0g">
+  <meta name="torelog-build" content="20261222-v1.0h">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -1314,15 +1314,25 @@ updatePrevious();renderExtras();
     },6*step+40);
   }
 
+  // "Reduce Motion" is on: a few still bolts beside the button that fade once. No shake, flash, rings, flicker or travel.
+  function calmZap(el,color,count,reach){
+    const r=el?el.getBoundingClientRect():{left:innerWidth/2,right:innerWidth/2,top:innerHeight/2,bottom:innerHeight/2,width:0,height:0};
+    for(let i=0;i<count;i++){
+      const up=i%2===0,t=count>1?i/(count-1):.5,x=r.left+r.width*(.1+.8*t),y=up?r.top:r.bottom,ang=(up?-1:1)*Math.PI/2+(t-.5)*(up?1:-1)*1.2,len=reach*rand(.7,1);
+      const g=bolt([x,y],[x+Math.cos(ang)*len,y+Math.sin(ang)*len],{color,width:1.4,branches:1});
+      g.animate([{opacity:.9},{opacity:.9,offset:.35},{opacity:0}],{duration:650,easing:'ease-out',fill:'both'}).onfinish=()=>g.remove();
+    }
+  }
+
   document.addEventListener('click',e=>{
-    if(reduce.matches)return;
+    const calm=reduce.matches;
     const part=e.target.closest('#partButtons .part-button,#calendarPartButtons .part-button,#customCalendarParts .part-button');
-    if(part){if(part.getAttribute('aria-pressed')!=='true')partZap(part);return;}
+    if(part){if(part.getAttribute('aria-pressed')!=='true'){if(calm)calmZap(part,partColor(part),3,46);else partZap(part);}return;}
     const save=e.target.closest('.save-exercise');
-    if(save)sixStrike(save);
+    if(save){if(calm)calmZap(save,LIME,6,80);else sixStrike(save);}
   },true);
   // Personal best: an extra burst in the middle of the screen.
-  window.torelogStorm=()=>{if(reduce.matches)return;const x=innerWidth/2,y=innerHeight/2;for(let i=0;i<14;i++){const a=i/14*Math.PI*2,l=rand(120,240);fade(bolt([x,y],[x+Math.cos(a)*l,y+Math.sin(a)*l],{width:2.4,branches:2,draw:110}),700);}ring(x,y,LIME,Math.max(innerWidth,innerHeight)*.7,800);doFlash(x,y,LIME,.6,700);shake(5,320);};
+  window.torelogStorm=()=>{if(reduce.matches){calmZap(null,LIME,8,130);return;}const x=innerWidth/2,y=innerHeight/2;for(let i=0;i<14;i++){const a=i/14*Math.PI*2,l=rand(120,240);fade(bolt([x,y],[x+Math.cos(a)*l,y+Math.sin(a)*l],{width:2.4,branches:2,draw:110}),700);}ring(x,y,LIME,Math.max(innerWidth,innerHeight)*.7,800);doFlash(x,y,LIME,.6,700);shake(5,320);};
 })();
 </script>
 </body>
