@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0r">
+  <meta name="torelog-build" content="20261222-v1.0y">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -388,9 +388,9 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 @media(max-width:374px){.date-line .date-heading{grid-template-columns:minmax(0,1fr)!important}.volt-clock{justify-self:center;width:min(72vw,230px)}}
 .exercise-field{margin-top:6px}
 .exercise-field .exercise-heading{display:block;font-size:13px;margin-bottom:6px}
-.field.exercise-field input#exercise{min-height:62px;padding:16px 16px;font-size:20px;font-weight:900;color:#fff;background:#14170f;border:2px solid var(--lime);border-radius:10px;box-shadow:0 0 0 1px #caff3722,0 0 16px #caff3730}
-.field.exercise-field input#exercise::placeholder{color:#caff37;opacity:.75;font-weight:800}
-.field.exercise-field input#exercise:focus{outline:none;border-color:#fff;box-shadow:0 0 0 2px var(--lime),0 0 22px #caff3770}
+.field.exercise-field textarea#exercise{display:block;min-height:62px;height:62px;padding:17px 10px;font-size:17px;line-height:1.4;resize:none;overflow:hidden;overflow-wrap:anywhere;font-weight:900;color:#fff;background:#14170f;border:2px solid var(--lime);border-radius:10px;box-shadow:0 0 0 1px #caff3722,0 0 16px #caff3730}
+.field.exercise-field textarea#exercise::placeholder{color:#caff37;opacity:.75;font-weight:800}
+.field.exercise-field textarea#exercise:focus{outline:none;border-color:#fff;box-shadow:0 0 0 2px var(--lime),0 0 22px #caff3770}
 .day-photo{margin-top:4px}
 .day-photo[hidden],.history-photos[hidden]{display:none}
 .history-photos{margin-top:16px;padding-top:12px;border-top:1px solid #ffffff1f}
@@ -497,6 +497,30 @@ body,.card h3{letter-spacing:0}
 .part-error{min-height:20px;margin:10px 0 6px;font-size:13px;color:#ff9dae}
 .part-actions{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 .part-actions button{padding-inline:8px;white-space:nowrap}
+.part-button[data-custom]{grid-column:span 2;padding:5px 6px;font-size:15px;line-height:1.25}
+.part-button[data-custom] span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.part-button[data-custom][aria-pressed="true"]{background:var(--c);color:var(--ink)}
+.exercise-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exercise-field .exercise-heading{margin-left:calc(50% + 4px)}
+.cardio-toggle{min-height:62px;padding:8px;border:1.5px solid #5a6063;border-radius:10px;background:#252729;color:#f1f3f0;font-size:15px;font-weight:900;line-height:1.35;word-break:keep-all}
+#workoutForm.cardio .cardio-toggle{border-color:#d9ff43;color:#d9ff43}
+#workoutForm.cardio .sets-head,#workoutForm.cardio .set-list,#workoutForm.cardio .add-set{display:none}
+.minutes-field{margin-top:18px}
+.minutes-field[hidden]{display:none}
+.minute-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 8px}
+.minute-chips button{min-height:54px;padding:0;border:1px solid #4a4f52;border-radius:6px;background:#252729;color:#f1f3f0;font-size:16px;font-weight:900}
+.minute-chips button[aria-pressed="true"]{border-color:#d9ff43;background:#d9ff43;color:#121212}
+.minutes-field input{width:100%;min-height:56px;padding:10px 14px;border:1px solid #505558;border-radius:4px;background:#0e1011;color:#f5f5f3;font-size:17px;font-weight:800}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.exercise-suggestions{background:#1d2021;border-color:#4a4f52;border-radius:8px}
+.exercise-suggestion{border-bottom-color:#34383a}
+.exercise-suggestion:active,.exercise-suggestion:focus-visible{background:#33383a}
+.backup-help{margin:8px 0 14px;font-size:14px;line-height:1.75;color:#d5d9d5}
+.backup-help p{margin:0 0 10px}
+.backup-help ul{margin:0;padding-left:1.2em}
+.backup-help li{margin-bottom:6px}
+.backup-help .csv-help{margin-top:12px}
+body[data-active-tab="history"] .settings,body[data-active-tab="analysis"] .settings{display:none}
 </style>
 </head>
 <body>
@@ -524,10 +548,11 @@ body,.card h3{letter-spacing:0}
         <div class="fields">
           <div id="dayPhotoSection" class="field wide day-photo" hidden><div class="day-photo-head"><span id="dayPhotoHeading" class="part-heading">📸 今日の写真</span></div><div id="dayPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div>
           <div class="field wide"><span class="part-heading">部位</span><div id="partButtons" class="part-buttons" role="group" aria-label="鍛えた部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div></div>
-          <div class="field wide exercise-field"><label for="exercise" class="part-heading exercise-heading">種目</label><input id="exercise" type="text" maxlength="48" placeholder="＋ 種目を入力" aria-label="種目名" autocomplete="off" aria-controls="exerciseSuggestions" aria-expanded="false" required><div id="exerciseSuggestions" class="exercise-suggestions" role="listbox" aria-label="過去の種目候補" hidden></div></div>
+          <div class="field wide exercise-field"><label for="exercise" class="part-heading exercise-heading">種目</label><div class="exercise-row"><button type="button" id="cardioToggle" class="cardio-toggle">スタジオ・<wbr>コアの場合</button><textarea id="exercise" rows="1" maxlength="48" placeholder="＋ 種目を入力" aria-label="種目名" autocomplete="off" enterkeyhint="done" aria-controls="exerciseSuggestions" aria-expanded="false" required></textarea></div><div id="exerciseSuggestions" class="exercise-suggestions" role="listbox" aria-label="過去の種目候補" hidden></div></div>
           
         </div>
         <div id="draftNotice" class="draft-notice" role="status" hidden><span id="draftNoticeText"></span><button type="button" id="draftDiscard" class="ghost tiny">入力を消す</button></div>
+        <div id="minutesField" class="field minutes-field" hidden><span class="part-heading">何分やった？</span><div id="minuteChips" class="minute-chips" role="group" aria-label="時間を選ぶ"><button type="button" data-minutes="10" aria-pressed="false">10分</button><button type="button" data-minutes="20" aria-pressed="false">20分</button><button type="button" data-minutes="30" aria-pressed="false">30分</button><button type="button" data-minutes="45" aria-pressed="false">45分</button><button type="button" data-minutes="60" aria-pressed="false">60分</button></div><input id="minutes" type="text" inputmode="numeric" maxlength="4" placeholder="ほかの分数（なしでもOK）" aria-label="時間（分）" autocomplete="off" disabled></div>
         <div class="sets-head"><div class="sets-title">セット</div><div class="sets-count" id="setCount">1 セット</div></div>
         <div id="setList" class="set-list" aria-live="polite"></div>
         <button type="button" id="addSet" class="add-set"><span class="plus">＋</span>セットを追加</button><div class="field memo-quick"><label for="memo">メモ</label><textarea id="memo" maxlength="200" placeholder=""></textarea></div><div class="notice" id="previous" role="status"></div><input id="editingId" type="hidden"><button type="submit" id="submitLabel" class="primary save-exercise">この種目を保存</button><button type="button" id="cancelEditing" class="ghost tiny" hidden>編集キャンセル</button>
@@ -537,8 +562,8 @@ body,.card h3{letter-spacing:0}
     <div class="card"><div class="topline"><h3 id="selectedDateRecordHeading">今日の記録</h3><span class="tag" id="todayTag">0件</span></div><div id="todayList" class="list"></div></div>
   </section>
   <section id="history" class="panel" aria-label="履歴">
-    <div class="card"><h3>トレーニング履歴</h3><div class="btnrow history-month"><button type="button" id="historyPrev" class="ghost tiny">◀ 前月</button><strong id="historyMonth"></strong><button type="button" id="historyNext" class="ghost tiny">翌月 ▶</button></div><div id="historyCalendar" class="cal-grid" aria-label="日付を選んで記録を見る"></div><div id="historyKey" class="cal-key" aria-label="色の説明"></div><h3 id="historyDayTitle">選択日の記録</h3><div id="historyList" class="list"></div><div class="history-total">その日の総重量 <strong id="historyTotal">0 kg</strong></div><div id="historyPhotoSection" class="history-photos" hidden><h3 class="history-photo-title">写真</h3><div id="historyPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div></div>
-    <div class="card"><h3>バックアップ</h3><p class="hint">機種変更やアプリの削除で記録は消えます。ときどき保存してね。</p><div class="btnrow"><button type="button" id="exportJson" class="secondary">保存</button><button type="button" id="importJson" class="ghost">読み込み</button><button type="button" id="exportCsv" class="ghost">CSV</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div>
+    <div class="card"><h3 class="visually-hidden">トレーニング履歴</h3><div class="btnrow history-month"><button type="button" id="historyPrev" class="ghost tiny">◀ 前月</button><strong id="historyMonth"></strong><button type="button" id="historyNext" class="ghost tiny">翌月 ▶</button></div><div id="historyCalendar" class="cal-grid" aria-label="日付を選んで記録を見る"></div><div id="historyKey" class="cal-key" aria-label="色の説明"></div><h3 id="historyDayTitle">選択日の記録</h3><div id="historyList" class="list"></div><div class="history-total">その日の総重量 <strong id="historyTotal">0 kg</strong></div><div id="historyPhotoSection" class="history-photos" hidden><h3 class="history-photo-title">写真</h3><div id="historyPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div></div>
+    <div class="card"><h3>バックアップ</h3><div class="backup-help"><p>記録は、このiPhoneの中だけに保存されています。アプリを削除すると、記録も消えてしまいます。</p><p>「保存」を押すと、記録のコピーをファイルとして残せます。アプリを入れ直したときや機種変更のあとに、「読み込み」でそのファイルを選ぶと、記録を元に戻せます。</p><ul><li>保存先は、「“ファイル”に保存」から「iCloud Drive」を選ぶのがおすすめです。</li><li>コピーに入るのは、保存した時点までの記録です。ときどき保存してください。</li><li>読み込むと、今ある記録は、ファイルの中の記録に置き換わります。</li></ul><p class="csv-help">「CSV」を押すと、記録を表の形のファイルにして書き出せます。ExcelやNumbersなどで開いて、一覧で見たいときに使います。CSVはアプリに読み込めないので、記録を戻すためのコピーは「保存」で残してください。</p></div><div class="btnrow"><button type="button" id="exportJson" class="secondary">保存</button><button type="button" id="importJson" class="ghost">読み込み</button><button type="button" id="exportCsv" class="ghost">CSV</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div>
   </section>
   <section id="analysis" class="panel" aria-label="分析">
     
@@ -681,6 +706,7 @@ window.torelogSettings=(()=>{
     setList.appendChild(row);
     row.querySelector('.set-weight').value=(weight===0||weight==='0')?BW:weight;syncWeight(row.querySelector('.set-weight'));
     row.querySelector('.set-reps').value=reps;syncReps(row.querySelector('.set-reps'));
+    row.querySelectorAll('.set-weight,.set-reps').forEach(input=>{input.disabled=$('workoutForm').classList.contains('cardio');});
     renumberSets();refreshPreview();
   }
   function renumberSets(){const count=setList.children.length;Array.from(setList.children).forEach((r,i)=>{r.querySelector('.number-label').textContent=`${i+1}セット目`;r.querySelector('.remove-set').disabled=count===1;r.querySelector('.remove-set').setAttribute('aria-label',`${i+1}セット目を削除`);});$('setCount').textContent=`${count} セット`;$('addSet').disabled=count>=MAX_SETS;}
@@ -744,7 +770,10 @@ window.torelogSettings=(()=>{
   function dates7(){const a=[];for(let i=6;i>=0;i--){const d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-i);a.push(d.toISOString().slice(0,10));}return a;}
   function renderList(id,list){const box=$(id);box.innerHTML='';if(!list.length){box.innerHTML='<div class="empty">まだ記録はないよ。<br>最初のトレーニングを登録してみよう！</div>';return;}
     let seenSession='';
-    sorted(list).forEach(x=>{if(id==='historyList'&&x.sessionId&&x.sessionId!==seenSession){const group=document.createElement('div');group.className='hint';group.style.margin='6px 0 0';seenSession=x.sessionId;}const node=document.createElement('div');node.className='entry';const rm=maxRm(x.setsData);const chips=x.setsData.map((s,i)=>`<span class="set-chip">${x.completed?.[i]?"✓ ":""}${wtext(s.weight)} × ${fmt(s.reps)}回</span>`).join('');node.innerHTML=`<div class="entry-top"><div><div class="exercise">${escape(x.exercise)}</div>${id==='todayList'?(x.bodyParts?.length||x.bodyPart?'<div class="entry-part-tags">'+(x.bodyParts?.length?x.bodyParts:[x.bodyPart]).map(p=>'<span class="entry-part-tag" style="--badge-color:'+(partColors[p]||'#a88bff')+'">'+escape(p)+'</span>').join('')+'</div>':''):''}<div class="meta">${id==='todayList'?'':totalSets(x)+'セット'}${id==='todayList'?'':((x.bodyParts?.length||x.bodyPart)?' ・ '+escape((x.bodyParts?.length?x.bodyParts:[x.bodyPart]).join('・')):'')}${x.durationMinutes?' ・ '+x.durationMinutes+'分':''}${x.memo?(id==='todayList'?'':' ・ ')+escape(x.memo):''}</div></div><div class="entry-actions"><button class="ghost tiny" type="button" data-edit="${escape(x.id)}">編集</button><button class="delete" type="button" data-delete="${escape(x.id)}">削除</button></div></div><div class="entry-sets">${chips}</div><div class="entry-bottom">${id==='todayList'?'':`<span class="amount">総重量 ${fmt(volume(x.setsData))} kg</span>`}<span class="rmvalue">推定1RM ${rm?fmt(rm)+' kg':'—'}</span></div>`;box.appendChild(node);});
+    sorted(list).forEach(x=>{if(id==='historyList'&&x.sessionId&&x.sessionId!==seenSession){const group=document.createElement('div');group.className='hint';group.style.margin='6px 0 0';seenSession=x.sessionId;}const node=document.createElement('div');node.className='entry';
+      const partText=(x.bodyParts?.length?x.bodyParts:[x.bodyPart||'']).map(partName).filter(n=>n&&n!==x.exercise).join('・');
+      const details=[...(id==='todayList'?[]:[x.noSets?'':totalSets(x)+'セット',partText]),x.durationMinutes?x.durationMinutes+'分':'',x.memo].filter(Boolean);
+      const rm=maxRm(x.setsData);const chips=x.noSets?'':x.setsData.map((s,i)=>`<span class="set-chip">${x.completed?.[i]?"✓ ":""}${wtext(s.weight)} × ${fmt(s.reps)}回</span>`).join('');node.innerHTML=`<div class="entry-top"><div><div class="exercise">${escape(x.exercise)}</div>${id==='todayList'?(x.bodyParts?.length||x.bodyPart?'<div class="entry-part-tags">'+(x.bodyParts?.length?x.bodyParts:[x.bodyPart]).map(p=>partName(p)?'<span class="entry-part-tag" style="--badge-color:'+partColorOf(p)+'">'+escape(partName(p))+'</span>':'').join('')+'</div>':''):''}<div class="meta">${details.map(escape).join(' ・ ')}</div></div><div class="entry-actions"><button class="ghost tiny" type="button" data-edit="${escape(x.id)}">編集</button><button class="delete" type="button" data-delete="${escape(x.id)}">削除</button></div></div>${x.noSets?'':`<div class="entry-sets">${chips}</div><div class="entry-bottom">${id==='todayList'?'':`<span class="amount">総重量 ${fmt(volume(x.setsData))} kg</span>`}<span class="rmvalue">推定1RM ${rm?fmt(rm)+' kg':'—'}</span></div>`}`;box.appendChild(node);});
   }
   // 57種類の重量比較。重量は代表的な概算。キャラクター・実在人物・商品名は使わない（販売時の権利リスク回避）。
   const comparisonThings=[["ネコ（大きめ）",6,"匹","🐈","猫の手も借りたい…どころか猫ごと持ち上げた。"],["ボウリングの球",7,"個","🎳","レーンに流したら床が先にストライク。"],["スイカ",8,"玉","🍉","夏祭りのスイカ割り、腕力だけで閉幕。"],["米袋",10,"袋","🍚","炊飯器が労働基準監督署へ駆け込んだ。"],["中型犬",15,"匹","🐕","散歩というより犬の引っ越し。"],["灯油ポリタンク",18,"本","🛢️","冬支度の規模が石油会社。"],["自転車",20,"台","🚲","駐輪場の管理人から指名手配。"],["電子レンジ",20,"台","🍱","温める前に持ち上げてどうする。"],["ビール樽",25,"樽","🍺","居酒屋の地下倉庫で伝説になれる。"],["小学生",30,"人分","🎒","運動会の組体操、発注先が間違ってる。"],["大型犬",40,"匹","🐕","ドッグランが重量挙げ会場に変わった。"],["洗濯機",45,"台","🫧","脱水より先に筋肉が遠心分離。"],["大人1人",65,"人分","🧍","満員電車の乗客をまとめて筋トレに換算。"],["冷蔵庫",94,"台","🧊","引っ越し業者から役員待遇でスカウト。"],["パンダ",120,"頭","🐼","笹より先にパンダを持ち上げてどうする。"],["お相撲さん",150,"人分","🏆","土俵がなくても勝手に千秋楽。"],["ヘビー級格闘家",120,"人分","💪","筋肉が筋肉を持ち上げる無限ループ。"],["ゴリラ",180,"頭","🦍","親戚を何頭持ち上げるつもりだ。"],["トラ",220,"頭","🐅","虎の威を借るどころか、虎を担いでる。"],["グランドピアノ",320,"台","🎹","ショパンも「持つんかい」って言う。"],["自動販売機",400,"台","🥤","飲み物じゃなく自販機ごとお持ち帰り。"],["シロクマ",500,"頭","🐻‍❄️","北極から「それ筋トレ？」と苦情。"],["競走馬",500,"頭","🐎","有馬記念が人力牽引レースに変更。"],["軽自動車",850,"台","🚙","駐車場でベンチプレスは禁止です。"],["キリン",1200,"頭","🦒","首が長くてもこの記録は二度見する。"],["カバ",1500,"頭","🦛","動物園の飼育員も二度見した。"],["ミニバン",2000,"台","🚐","家族旅行、車を担いで出発。"],["サイ",2300,"頭","🦏","角の問題じゃない。全体が重い。"],["アフリカゾウ",5000,"頭","🐘","鼻で笑われる前にこっちがゾウを超えた。"],["ティラノサウルス",7000,"頭","🦖","ジュラ紀のジムなら入会初日に出禁。"],["スクールバス",9000,"台","🚌","遠足の集合場所が筋トレ会場に。"],["モアイ像",12500,"体","🗿","イースター島が「返して」と言っている。"],["大型トラック",20000,"台","🚚","物流会社が土下座で入社を頼む。"],["路面電車",30000,"両","🚃","線路より腕のほうが頑丈説。"],["大型ショベルカー",40000,"台","🏗️","掘る前に持ち上げてどうする。"],["新幹線1両",45000,"両","🚅","次の停車駅はプロテイン売り場。"],["戦艦大和",72800000,"隻","🚢","筋トレが海軍の極秘作戦になった。"],["クジラ",100000,"頭","🐋","海より先にダンベルが干上がる。"],["蒸気機関車",120000,"両","🚂","汽笛より先に雄叫びが鳴った。"],["ジャンボジェット機",180000,"機","✈️","離陸しなくても腕だけが飛行中。"],["自由の女神",204000,"体","🗽","たいまつよりダンベル持たせたい。"],["エアバスA380",575000,"機","🛫","空港職員が全員ヘッドハンティング。"],["小型ロケット",1000000,"基","🚀","発射台がジムの床になった。"],["巨大観覧車",1500000,"基","🎡","回すんじゃない、持ち上げてる。"],["スペースシャトル",2000000,"機","🛰️","NASAから「筋トレの定義を教えて」。"],["潜水艦",3000000,"隻","🌊","潜る前に重量記録が浮上。"],["東京タワー",4000000,"基","🗼","東京の夜景が一瞬揺れた。"],["大型船",10000000,"隻","🛳️","船長も「積載量おかしくない？」。"],["エッフェル塔",10100000,"基","🇫🇷","パリから筋肉に感謝状。"],["高層ビル",20000000,"棟","🏢","エレベーターより先に腕が最上階へ。"],["東京スカイツリー",36000000,"基","🏙️","地上634mから拍手が聞こえる。"],["国会議事堂",109000000,"棟","🏛️","本日の議題「なぜ持ち上がった？」。"],["ピラミッド",6000000000,"基","🔺","ファラオも建設業者も困惑している。"],["富士山",1000000000000000,"座","🗻","登山するな。山ごと持つな。"],["月",7.35e+22,"個","🌙","ウサギが餅つきを中断した。"],["地球",5.97e+24,"個","🌏","ジムの住所が「惑星」になった。"],["太陽",1.99e+30,"個","☀️","もう日焼けでは済まない。宇宙規模。"]];
@@ -821,24 +850,25 @@ updatePrevious();renderExtras();
     return /レッグレイズ/.test(x.exercise)?['お腹']:/ショルダープレス|リアフライ|リアデルト/.test(x.exercise)?['肩']:known?[known[0]]:own;
   }
   let showSuggestionsForPart=false;
-  function updatePrevious(){const name=getExerciseName().trim();const date=$('date').value;const recent=name&&!$('editingId').value?previousRecord(name,date):null;if(!recent){$('previous').textContent='';return;}const [,m,d]=recent.date.split('-').map(Number);const when=recent.date===date?'今日の記録':`前回（${m}/${d}）`;$('previous').textContent=`${when}：${recent.setsData.map(s=>`${wtext(s.weight)}×${fmt(s.reps)}回`).join(' / ')}`;}
+  function updatePrevious(){fitExercise();const name=getExerciseName().trim();const date=$('date').value;const recent=name&&!$('editingId').value?previousRecord(name,date):null;if(!recent||(recent.noSets?!recent.durationMinutes:cardio)){$('previous').textContent='';return;}const [,m,d]=recent.date.split('-').map(Number);const when=recent.date===date?'今日の記録':`前回（${m}/${d}）`;$('previous').textContent=`${when}：${recent.noSets?recent.durationMinutes+'分':recent.setsData.map(s=>`${wtext(s.weight)}×${fmt(s.reps)}回`).join(' / ')}`;}
   function refreshExerciseSuggestions(){
     const selected=getSelectedParts();
     const frequency=new Map();
-    const pool=selected.length?entries.filter(x=>partsForExercise(x).some(p=>selected.includes(p))):entries;
+    const pool=entries.filter(x=>(!cardio||x.noSets)&&(!selected.length||partsForExercise(x).some(p=>selected.includes(p))));
     pool.forEach(x=>{
       const name=x.exercise.trim(),key=name.toLocaleLowerCase('ja');if(!name)return;
       const item=frequency.get(key)||{name,dates:new Set(),last:0};
       item.dates.add(x.date);item.last=Math.max(item.last,Number(x.createdAt)||0);frequency.set(key,item);
     });
     const history=[...frequency.values()].sort((a,b)=>b.dates.size-a.dates.size||b.last-a.last).map(x=>x.name);
-    const presets=selected.flatMap(p=>PRESET_EXERCISES[p]||[]);
+    const itemName=selectedCustomPart()?.name;
+    const presets=cardio?[]:selected.flatMap(p=>PRESET_EXERCISES[p]||[]);
     const names=[...presets,...history].filter((n,i,a)=>a.findIndex(m=>m.toLocaleLowerCase('ja')===n.toLocaleLowerCase('ja'))===i);
     const list=$('exerciseSuggestions');
     // Right after a part is tapped, show everything for that part even if another exercise is still typed in.
     const query=showSuggestionsForPart?'':$('exercise').value.trim().toLocaleLowerCase('ja');
     list.replaceChildren();
-    names.filter(name=>name.toLocaleLowerCase('ja').includes(query)).slice(0,12).forEach(name=>{
+    names.filter(name=>name!==itemName&&name.toLocaleLowerCase('ja').includes(query)).slice(0,12).forEach(name=>{
       const button=document.createElement('button');
       button.type='button';button.className='exercise-suggestion';button.setAttribute('role','option');button.textContent=name;
       button.addEventListener('click',()=>{$('exercise').value=name;$('exercise').setCustomValidity('');autoFillPrevious();hideExerciseSuggestions();});
@@ -849,23 +879,30 @@ updatePrevious();renderExtras();
   }
   function hideExerciseSuggestions(){$('exerciseSuggestions').hidden=true;$('exercise').setAttribute('aria-expanded','false');}
   $('exercise').addEventListener('focus',refreshExerciseSuggestions);
-  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#exerciseSuggestions')&&e.target!==$('exercise'))hideExerciseSuggestions();});
-  function getExerciseName(){return $('exercise').value;}
-  $('exercise').addEventListener('invalid',e=>{e.preventDefault();$('exercise').setCustomValidity('種目名を入力してください');$('exercise').reportValidity();});
+  // Close the list only after the tap has landed: closing it on touch-down moves the page up, and the tap would miss its button.
+  document.addEventListener('pointerup',e=>{if(!e.target.closest('#exerciseSuggestions,#exercise,#partButtons'))setTimeout(()=>{if(document.activeElement!==$('exercise'))hideExerciseSuggestions();},80);});
+  function getExerciseName(){return $('exercise').value.replace(/\s*\n\s*/g,' ');}
+  // The name field grows with a long name. Enter saves, as in a one-line field.
+  function fitExercise(){const el=$('exercise');el.style.height='';if(el.scrollHeight>el.clientHeight)el.style.height=el.scrollHeight+el.offsetHeight-el.clientHeight+'px';}
+  $('exercise').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('workoutForm').requestSubmit();}});
+  $('exercise').addEventListener('invalid',()=>{$('exercise').setCustomValidity('種目名を入力してください');});
   $('exercise').addEventListener('input',()=>{$('exercise').setCustomValidity('');updatePrevious();refreshExerciseSuggestions();});
   $('exercise').addEventListener('change',autoFillPrevious);
-  $('workoutForm').addEventListener('submit',e=>{e.preventDefault();const exercise=getExerciseName().trim(),date=$('date').value,memo=$('memo').value.trim(),setRows=Array.from(setList.children);const setsData=setRows.map(setValues);const durationMinutes=null;if(!exercise||exercise.length>48||!/^\d{4}-\d{2}-\d{2}$/.test(date)||setsData.some(s=>!s)){notify('各セットの重量・回数を正しく入力してね');return;}
+  $('workoutForm').addEventListener('submit',e=>{e.preventDefault();const item=selectedCustomPart(),exercise=getExerciseName().trim()||(item?item.name.trim().slice(0,48):''),date=$('date').value,memo=$('memo').value.trim(),setRows=Array.from(setList.children);
+    // Without sets the record still holds one empty bodyweight set (0 kg), so earlier versions of the app can read it instead of dropping it.
+    const noSets=cardio;
+    const setsData=noSets?[{weight:0,reps:1}]:setRows.map(setValues);const minutes=cardio?readMinutes():null;if(Number.isNaN(minutes)){notify('時間は1〜1440分の整数で入力してね');return;}if(!exercise||exercise.length>48||!/^\d{4}-\d{2}-\d{2}$/.test(date)||setsData.some(s=>!s)){notify('各セットの重量・回数を正しく入力してね');return;}
     const editId=$('editingId').value,old=[...entries],prior=entries.find(z=>z.id===editId);
     const bestBefore=Math.max(0,...entries.filter(z=>z.exercise===exercise&&z.id!==editId).flatMap(z=>z.setsData.map(v=>v.weight)));
-    const x={id:editId||draftId||Date.now().toString(36)+Math.random().toString(36).slice(2,9),createdAt:prior?.createdAt||Date.now(),date,exercise,setsData,memo,durationMinutes,bodyParts:getSelectedParts(),bodyPart:getSelectedParts()[0]||'',completed:setRows.map(z=>z.querySelector('.donebox').checked),sessionId:prior?.sessionId||activeSession||'session-'+Date.now()};
+    const x={id:editId||draftId||Date.now().toString(36)+Math.random().toString(36).slice(2,9),createdAt:prior?.createdAt||Date.now(),date,exercise,setsData,memo,durationMinutes:cardio?minutes:prior?.durationMinutes??null,bodyParts:getSelectedParts(),bodyPart:getSelectedParts()[0]||'',completed:noSets?[false]:setRows.map(z=>z.querySelector('.donebox').checked),...(noSets?{noSets:true}:{}),sessionId:prior?.sessionId||activeSession||'session-'+Date.now()};
     if(editId)entries=entries.map(z=>z.id===editId?x:z);else entries.push(x);
     if(!save()){entries=old;return;}
-    if(!editId&&bestBefore>0&&Math.max(...setsData.map(z=>z.weight))>bestBefore)setTimeout(()=>{notify('⚡ 自己ベスト更新！おめでとう！');window.torelogStorm?.();},700);$('exercise').value='';setSelectedParts(getSelectedParts().slice(0,1));hideExerciseSuggestions();updatePrevious();$('memo').value='';setList.innerHTML='';addSetRow();$('editingId').value='';$('submitLabel').textContent='この種目を保存';$('cancelEditing').hidden=true;
+    if(!editId&&bestBefore>0&&Math.max(...setsData.map(z=>z.weight))>bestBefore)setTimeout(()=>{notify('⚡ 自己ベスト更新！おめでとう！');window.torelogStorm?.();},700);$('exercise').value='';setSelectedParts(item?[]:getSelectedParts().slice(0,1));hideExerciseSuggestions();updatePrevious();$('memo').value='';resetSets();$('editingId').value='';$('submitLabel').textContent='この種目を保存';$('cancelEditing').hidden=true;
     // The calendar color comes straight from the saved record; fill in any old records that still have no part.
     scheduleBackfill();
-    redraw();notify(editId?'記録を修正したよ！':setsData.length+'セットを保存したよ！');});
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(!b)return;const x=entries.find(z=>z.id===b.dataset.edit);if(!x)return;document.querySelector('[data-tab="record"]').click();$('editingId').value=x.id;$('date').value=x.date;updateDateDisplay();$('exercise').value=x.exercise;setSelectedParts(x.bodyParts||x.bodyPart||[]);$('memo').value=x.memo||'';setList.replaceChildren();x.setsData.forEach((z,i)=>{addSetRow(z.weight,z.reps);setList.lastElementChild.querySelector('.donebox').checked=!!x.completed?.[i]});$('submitLabel').textContent='変更を保存する';$('cancelEditing').hidden=false;window.scrollTo(0,0);notify('記録を編集中');});
-  $('cancelEditing').addEventListener('click',()=>{$('editingId').value='';$('submitLabel').textContent='この種目を保存';$('cancelEditing').hidden=true;$('exercise').value='';$('memo').value='';setList.replaceChildren();addSetRow();restoreDayParts();updatePrevious();hideExerciseSuggestions();notify('編集をキャンセルしたよ');});
+    redraw();notify(editId?'記録を修正したよ！':noSets?exercise+'を記録したよ！':setsData.length+'セットを保存したよ！');});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(!b)return;const x=entries.find(z=>z.id===b.dataset.edit);if(!x)return;document.querySelector('[data-tab="record"]').click();$('editingId').value=x.id;$('date').value=x.date;updateDateDisplay();$('exercise').value=x.exercise;setSelectedParts(x.bodyParts||x.bodyPart||[]);$('memo').value=x.memo||'';resetSets();if(x.noSets){setCardio(true);setMinutes(x.durationMinutes||'');}else setList.replaceChildren(),x.setsData.forEach((z,i)=>{addSetRow(z.weight,z.reps);setList.lastElementChild.querySelector('.donebox').checked=!!x.completed?.[i]});$('submitLabel').textContent='変更を保存する';$('cancelEditing').hidden=false;updatePrevious();window.scrollTo(0,0);notify('記録を編集中');});
+  $('cancelEditing').addEventListener('click',()=>{$('editingId').value='';$('submitLabel').textContent='この種目を保存';$('cancelEditing').hidden=true;$('exercise').value='';$('memo').value='';resetSets();restoreDayParts();updatePrevious();hideExerciseSuggestions();notify('編集をキャンセルしたよ');});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(!confirm('このトレーニング記録を削除しますか？'))return;const old=[...entries];entries=entries.filter(x=>x.id!==b.dataset.delete);if(!save()){entries=old;return;}redraw();notify('記録を削除したよ');});
   document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>{const active=t===b;t.classList.toggle('active',active);if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));document.body.dataset.activeTab=b.dataset.tab;window.scrollTo({top:0,behavior:'instant'});}));
   $('historyPrev').addEventListener('click',()=>{historyMonthOffset--;drawHistory();});$('historyNext').addEventListener('click',()=>{historyMonthOffset++;drawHistory();});
@@ -874,7 +911,7 @@ updatePrevious();renderExtras();
   async function download(filename,content,type,retryIfBlocked=false){const blob=content instanceof Blob?content:new Blob(['\ufeff',content],{type});
     try{const file=new File([blob],filename,{type});if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[file]});return true;}}catch(e){if(e&&e.name==='AbortError')return false;if(retryIfBlocked&&e&&e.name==='NotAllowedError')return 'blocked';}
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);return true;}
-  $('exportCsv').addEventListener('click',()=>{const cols=['日付','種目','セット番号','重量(kg)','回数','総重量(kg)','推定1RM(kg)','メモ'];const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=sorted(entries).flatMap(x=>x.setsData.map((s,i)=>[x.date,x.exercise,i+1,s.weight,s.reps,s.weight*s.reps,oneRm(s.weight,s.reps)??'',x.memo||''].map(q).join(',')));download('torelog-'+today+'.csv',[cols.map(q).join(','),...rows].join('\r\n'),'text/csv;charset=utf-8').then(ok=>{if(ok)notify('セットごとのCSVを出力したよ')});});
+  $('exportCsv').addEventListener('click',()=>{const cols=['日付','種目','セット番号','重量(kg)','回数','総重量(kg)','推定1RM(kg)','メモ','時間(分)'];const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=sorted(entries).flatMap(x=>x.setsData.map((s,i)=>[x.date,x.exercise,...(x.noSets?['','','','','']:[i+1,s.weight,s.reps,s.weight*s.reps,oneRm(s.weight,s.reps)??'']),x.memo||'',x.durationMinutes||''].map(q).join(',')));download('torelog-'+today+'.csv',[cols.map(q).join(','),...rows].join('\r\n'),'text/csv;charset=utf-8').then(ok=>{if(ok)notify('セットごとのCSVを出力したよ')});});
   const MAX_BACKUP_BYTES=300_000_000,MAX_PHOTO_BYTES=200_000_000;
   const blobToBase64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
   function base64ToBlob(data,type){const bin=atob(data),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type});}
@@ -891,16 +928,16 @@ updatePrevious();renderExtras();
   // Reading many photos can outlast the tap that iOS requires for the share sheet; then the finished file waits for a second tap.
   let preparedBackup=null;
   // Leaving the screen may change the records, so a waiting file would be out of date.
-  document.querySelector('.tabs').addEventListener('click',()=>{if(preparedBackup){preparedBackup=null;$('exportJson').textContent='バックアップ保存';}});
+  document.querySelector('.tabs').addEventListener('click',()=>{if(preparedBackup){preparedBackup=null;$('exportJson').textContent='保存';}});
   $('exportJson').addEventListener('click',async()=>{
     const button=$('exportJson'),retry=preparedBackup;preparedBackup=null;button.disabled=true;
     try{
       const backup=retry||await buildBackup();
       const ok=await download('torelog-backup-'+today+'.json',backup.blob,'application/json',!retry);
       if(ok==='blocked'){preparedBackup=backup;button.textContent='もう一度タップして保存';notify('バックアップの準備ができたよ。もう一度ボタンを押してね');return;}
-      button.textContent='バックアップ保存';
+      button.textContent='保存';
       if(ok)notify(backup.photosSkipped?'写真が多すぎるため、写真以外をバックアップしたよ':backup.photoCount?`写真${backup.photoCount}枚もいっしょにバックアップしたよ`:'バックアップを保存したよ');
-    }catch(e){button.textContent='バックアップ保存';notify('バックアップを作れませんでした。もう一度ためしてね');}
+    }catch(e){button.textContent='保存';notify('バックアップを作れませんでした。もう一度ためしてね');}
     finally{button.disabled=false;}
   });
   // Custom calendar items for a restore: the backup's own items first, then this device's items that do not clash.
@@ -930,6 +967,7 @@ updatePrevious();renderExtras();
         if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(parts))throw new Error('部位情報が正しくありません');
         for(const p of parts){if(VALID_PARTS.includes(p))continue;if(typeof p!=='string'||!p.startsWith('custom:'))throw new Error('部位情報が正しくありません');usedIds.add(p);}
       }
+      parsed.forEach(x=>[...(Array.isArray(x.bodyParts)?x.bodyParts:[]),x.bodyPart].forEach(p=>{if(typeof p==='string'&&p.startsWith('custom:'))usedIds.add(p);}));
       const {photos,failed}=photosForRestore(obj.photos);
       if(!confirm(`バックアップの${parsed.length}件で、現在の${entries.length}件を置き換えますか？`+(photos.length?`\n写真${photos.length}枚も復元します。`:'')+'\n（この端末にある写真は消えません）'))return;
       const old=entries,oldParts=dayParts,oldCustom=customParts;
@@ -1043,14 +1081,46 @@ updatePrevious();renderExtras();
   renderDayPhotos();
 
   function getSelectedParts(){return [...document.querySelectorAll('#partButtons .part-button[aria-pressed="true"]')].map(b=>b.dataset.part)}
-  function setSelectedParts(v){const p=(Array.isArray(v)?v:[v]).map(x=>x==='背'?'背中':x==='腹'?'お腹':x);document.querySelectorAll('#partButtons .part-button').forEach(b=>b.setAttribute('aria-pressed',String(p.includes(b.dataset.part))))}
-  $('partButtons').addEventListener('click',e=>{const b=e.target.closest('.part-button');if(!b)return;setSelectedParts(b.getAttribute('aria-pressed')==='true'?[]:[b.dataset.part]);showSuggestionsForPart=getSelectedParts().length>0;refreshExerciseSuggestions();});
+  function setSelectedParts(v){const p=(Array.isArray(v)?v:[v]).map(x=>x==='背'?'背中':x==='腹'?'お腹':x);document.querySelectorAll('#partButtons .part-button').forEach(b=>b.setAttribute('aria-pressed',String(p.includes(b.dataset.part))));syncEntryMode()}
+  // An item added with + (a studio class, a walk) may have no weight or reps, and its own name stands in for the exercise.
+  function selectedCustomPart(){const id=getSelectedParts()[0];return id?.startsWith('custom:')?customParts.find(p=>p.id===id)||null:null}
+  // Cardio and studio input: no weight or reps, only an optional time. Typed sets are hidden, not cleared, so switching back keeps them.
+  let cardio=false;
+  function syncMinutes(){const value=normalizeWeight($('minutes').value).trim();$('minutes').setCustomValidity(Number.isNaN(readMinutes())?'時間は1〜1440分の整数で入力してね':'');document.querySelectorAll('[data-minutes]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.minutes===value)));}
+  function setMinutes(value){$('minutes').value=value;syncMinutes();}
+  $('minuteChips').addEventListener('click',e=>{const b=e.target.closest('[data-minutes]');if(b)setMinutes(b.getAttribute('aria-pressed')==='true'?'':b.dataset.minutes);});
+  const setsTyped=()=>Array.from(setList.children).some(r=>r.querySelector('.set-weight').value!==''||r.querySelector('.set-reps').value!=='');
+  function setCardio(on){cardio=on;syncEntryMode();updatePrevious();}
+  function syncEntryMode(){
+    const item=selectedCustomPart(),exercise=$('exercise');
+    $('workoutForm').classList.toggle('cardio',cardio);$('minutesField').hidden=!cardio;$('minutes').disabled=!cardio;
+    $('cardioToggle').textContent=cardio?'筋トレに戻す':'スタジオ・\u200bコアの場合';
+    // Disabled fields are left out of the form check, so hidden ones never block saving.
+    setList.querySelectorAll('.set-weight,.set-reps').forEach(input=>{input.disabled=cardio;});
+    exercise.required=!item;exercise.placeholder=item?item.name:cardio?'例：ランニング':'＋ 種目を入力';if(item)exercise.setCustomValidity('');
+  }
+  function readMinutes(){const text=normalizeWeight($('minutes').value).trim(),n=Number(text);return text===''?null:/^[0-9]+$/.test(text)&&n>=1&&n<=1440?n:NaN;}
+  $('minutes').addEventListener('input',syncMinutes);
+  $('cardioToggle').addEventListener('click',()=>{setCardio(!cardio);hideExerciseSuggestions();});
+  // Empty the sets and the time, back in the normal weight input.
+  function resetSets(){setMinutes('');setList.replaceChildren();cardio=false;syncEntryMode();addSetRow();}
+  $('partButtons').addEventListener('click',e=>{const b=e.target.closest('.part-button');if(!b)return;const hadItem=!!selectedCustomPart();setSelectedParts(b.getAttribute('aria-pressed')==='true'?[]:[b.dataset.part]);
+    // Added items open the cardio input, unless sets are already typed in.
+    if(selectedCustomPart()){if(!setsTyped())setCardio(true);}else if(hadItem)setCardio(false);
+    showSuggestionsForPart=getSelectedParts().length>0;refreshExerciseSuggestions();});
   let activeSession=null,startedAt=0,monthOffset=0,historyMonthOffset=0,historySelectedDate=japanDate();
   function autoFillPrevious(){if($('editingId').value)return;const name=$('exercise').value.trim(),date=$('date').value;updatePrevious();if(!name)return;const typed=Array.from(setList.children).some(r=>r.querySelector('.set-weight').value!==''||r.querySelector('.set-reps').value!=='');if(typed)return;const p=previousRecord(name,date);if(!p)return;
+    if(p.noSets){if(!getSelectedParts().length)setSelectedParts(entryParts(p).slice(0,1));setCardio(true);return;}
+    if(cardio)return;
     // Fill the first row in place: rebuilding it would drop the box that was just tapped and close the keyboard.
     const first=setList.firstElementChild,[v0,...others]=p.setsData,w0=first.querySelector('.set-weight'),r0=first.querySelector('.set-reps');
-    while(first.nextSibling)first.nextSibling.remove();w0.value=v0.weight===0?BW:v0.weight;r0.value=v0.reps;syncWeight(w0);syncReps(r0);renumberSets();refreshPreview();others.forEach(v=>addSetRow(v.weight,v.reps));selectFilledUntil=Date.now()+600;
-    const parts=partsForExercise(p);if(parts.length&&!parts.includes(getSelectedParts()[0]))setSelectedParts([entryParts(p).find(v=>parts.includes(v))||parts[0]]);notify(p.date===date?'今日の記録を入れたよ':'前回の重量・回数を入れたよ');}
+    while(first.nextSibling)first.nextSibling.remove();w0.value=v0.weight===0?BW:v0.weight;r0.value=v0.reps;syncWeight(w0);syncReps(r0);renumberSets();refreshPreview();others.forEach(v=>addSetRow(v.weight,v.reps));selectFilledUntil=Date.now()+600;autoFilled=true;
+    const parts=partsForExercise(p);if(parts.length&&!selectedCustomPart()&&!parts.includes(getSelectedParts()[0]))setSelectedParts([entryParts(p).find(v=>parts.includes(v))||parts[0]]);notify(p.date===date?'今日の記録を入れたよ':'前回の重量・回数を入れたよ');}
+  // Sets filled in for one date must not carry over to another date; only sets typed by hand are kept.
+  let autoFilled=false;
+  for(const type of ['input','change','click'])setList.addEventListener(type,e=>{if(e.target.closest('input,button'))autoFilled=false;},true);
+  function refillForDate(){if($('editingId').value)return;if(autoFilled){autoFilled=false;setList.replaceChildren();addSetRow();}autoFillPrevious();}
+  $('date').addEventListener('change',refillForDate);$('date').addEventListener('input',refillForDate);
   setList.addEventListener('input',e=>{if(e.target.matches('.set-weight,.set-reps')&&!startedAt){startedAt=Date.now();activeSession=activeSession||'session-'+Date.now()}});
 
   function progressSeries(name){
@@ -1079,7 +1149,7 @@ updatePrevious();renderExtras();
   }
   function renderExtras(){
     const select=$('progressSelect'),prev=select.value,counts=new Map();
-    entries.forEach(e=>counts.set(e.exercise,(counts.get(e.exercise)||0)+1));
+    entries.filter(e=>!e.noSets).forEach(e=>counts.set(e.exercise,(counts.get(e.exercise)||0)+1));
     const names=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b,'ja'));
     select.replaceChildren();names.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;select.appendChild(o);});
     if(counts.has(prev))select.value=prev;
@@ -1088,7 +1158,7 @@ updatePrevious();renderExtras();
     if(!names.length){const p=document.createElement('p');p.className='hint';p.textContent='記録が増えると上位5種目が表示されるよ';top.appendChild(p);}
     drawProgress();drawCalendar();
   }
-  function drawProgress(){const area=$('progressBars');area.replaceChildren();const name=$('progressSelect').value;if(!name){$('progressCaption').textContent='まだ種目の記録がないよ';return;}area.appendChild(growthCard(name,entries.filter(e=>e.exercise===name).length));$('progressCaption').textContent='';}
+  function drawProgress(){const area=$('progressBars');area.replaceChildren();const name=$('progressSelect').value;if(!name){$('progressCaption').textContent='まだ種目の記録がないよ';return;}area.appendChild(growthCard(name,entries.filter(e=>!e.noSets&&e.exercise===name).length));$('progressCaption').textContent='';}
   $('progressSelect').addEventListener('change',drawProgress);
   function drawHistory(){
     const now=new Date();now.setDate(1);now.setMonth(now.getMonth()+historyMonthOffset);
@@ -1117,11 +1187,26 @@ updatePrevious();renderExtras();
   const partColors=Object.fromEntries(Object.entries({'胸':'--part-chest','背中':'--part-back','足':'--part-leg','肩':'--part-shoulder','お腹':'--part-abdomen','腕':'--part-arm'}).map(([part,variable])=>[part,partStyles.getPropertyValue(variable).trim()]));
   const partOrder=['胸','背中','足','肩','お腹','腕'];
   const UNKNOWN_PART_COLOR='#9aa0a6';
+  const partName=id=>customParts.find(p=>p.id===id)?.name||(id.startsWith('custom:')?'':id);
+  const partColorOf=id=>partColors[id]||customParts.find(p=>p.id===id)?.color||'#a88bff';
+  // Black or white text, whichever reads better on the item's own color.
+  const inkOn=color=>{const [r,g,b]=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));return r*.299+g*.587+b*.114>120?'#121212':'#fff';};
+  // Items added with + are also offered as parts in the record form.
+  function drawCustomFormParts(){
+    const box=$('partButtons'),selected=getSelectedParts();
+    box.querySelectorAll('[data-custom]').forEach(b=>b.remove());
+    customParts.forEach(p=>{
+      const button=document.createElement('button'),label=document.createElement('span');button.type='button';button.className='part-button';button.dataset.part=p.id;button.dataset.custom='';button.title=p.name;label.textContent=p.name;button.appendChild(label);
+      button.style.borderColor=p.color;button.style.setProperty('--c',p.color);button.style.setProperty('--ink',inkOn(p.color));button.setAttribute('aria-pressed','false');box.appendChild(button);
+    });
+    setSelectedParts(selected);
+  }
   function drawCustomButtons(){
+    drawCustomFormParts();
     const box=$('customCalendarParts');box.replaceChildren();
     customParts.forEach(p=>{
       const button=document.createElement('button');button.type='button';button.className='part-button';button.dataset.part=p.id;button.textContent=p.name;button.title=p.name;button.setAttribute('aria-pressed',String(calendarSelectedParts.has(p.id)));button.style.borderColor=p.color;
-      if(calendarSelectedParts.has(p.id)){button.style.background=p.color;button.style.color='#121212';}
+      if(calendarSelectedParts.has(p.id)){button.style.background=p.color;button.style.color=inkOn(p.color);}
       box.appendChild(button);
     });
   }
@@ -1216,11 +1301,11 @@ updatePrevious();renderExtras();
   // parkedDraft: a new exercise set aside while an older record is being edited.
   let draftId='',draftIsToday=true,parkedDraft=null,draftJson=null,draftBusy=false,draftWarned=false;
   const newDraftId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-  function formInUse(){return !!($('editingId').value||$('exercise').value.trim()||$('memo').value.trim()||Array.from(setList.children).some(r=>r.querySelector('.set-weight').value||r.querySelector('.set-reps').value));}
+  function formInUse(){return !!($('editingId').value||$('exercise').value.trim()||$('memo').value.trim()||$('minutes').value.trim()||Array.from(setList.children).some(r=>r.querySelector('.set-weight').value||r.querySelector('.set-reps').value));}
   function readDraft(){
     if(!formInUse())return null;
     if(!draftId)draftId=newDraftId();
-    return {id:draftId,editingId:$('editingId').value,date:$('date').value,isToday:draftIsToday,exercise:$('exercise').value,memo:$('memo').value,parts:getSelectedParts(),session:activeSession,sets:Array.from(setList.children).map(r=>[r.querySelector('.set-weight').value,r.querySelector('.set-reps').value,r.querySelector('.donebox').checked])};
+    return {id:draftId,editingId:$('editingId').value,date:$('date').value,isToday:draftIsToday,exercise:$('exercise').value,memo:$('memo').value,cardio,minutes:$('minutes').value,parts:getSelectedParts(),session:activeSession,sets:Array.from(setList.children).map(r=>[r.querySelector('.set-weight').value,r.querySelector('.set-reps').value,r.querySelector('.donebox').checked])};
   }
   function saveDraft(){
     if(draftBusy)return;
@@ -1234,7 +1319,7 @@ updatePrevious();renderExtras();
     if(!d||typeof d!=='object'||typeof d.id!=='string'||!d.id||!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||!Array.isArray(d.sets)||!d.sets.length||d.sets.length>MAX_SETS||!d.sets.every(Array.isArray))return null;
     if(entries.some(x=>x.id===d.id))return null; // Already saved as a record.
     const text=v=>typeof v==='string'?v:'';
-    return {...d,exercise:text(d.exercise).slice(0,48),memo:text(d.memo).slice(0,200),parts:cleanParts(d.parts),session:text(d.session)||null,sets:d.sets.map(([w,r,done])=>[text(w),text(r),done===true]),editingId:entries.some(x=>x.id===d.editingId)?d.editingId:''};
+    return {...d,exercise:text(d.exercise).slice(0,48),memo:text(d.memo).slice(0,200),cardio:d.cardio===true,minutes:text(d.minutes).slice(0,4),parts:cleanParts(d.parts),session:text(d.session)||null,sets:d.sets.map(([w,r,done])=>[text(w),text(r),done===true]),editingId:entries.some(x=>x.id===d.editingId)?d.editingId:''};
   }
   function changeDate(date){$('date').value=date;$('date').dispatchEvent(new Event('change',{bubbles:true}));}
   function showDraftNotice(){
@@ -1248,13 +1333,13 @@ updatePrevious();renderExtras();
       if($('date').value!==d.date)changeDate(d.date);
       draftId=d.id;draftIsToday=d.isToday===true;activeSession=d.session||activeSession;
       $('editingId').value=d.editingId;$('cancelEditing').hidden=!d.editingId;if(d.editingId)$('submitLabel').textContent='変更を保存する';
-      $('exercise').value=d.exercise;$('memo').value=d.memo;setSelectedParts(d.parts);
+      $('exercise').value=d.exercise;$('memo').value=d.memo;setSelectedParts(d.parts);setCardio(d.cardio);setMinutes(d.minutes);
       setList.replaceChildren();d.sets.forEach(([w,r,done])=>{addSetRow(w,r);setList.lastElementChild.querySelector('.donebox').checked=done;});
       updatePrevious();showDraftNotice();
     }finally{draftBusy=false;}
   }
   function clearForm(){
-    draftId='';$('exercise').value='';$('memo').value='';setList.replaceChildren();addSetRow();updatePrevious();hideExerciseSuggestions();
+    draftId='';$('exercise').value='';$('memo').value='';resetSets();updatePrevious();hideExerciseSuggestions();
   }
   // After saving, cancelling or discarding: bring back the exercise set aside, or return to today if midnight has passed.
   function nextDraft(){
@@ -1288,7 +1373,7 @@ updatePrevious();renderExtras();
   window.addEventListener('pagehide',saveDraft);
   // Refresh open pages at Japanese midnight, including month/year boundaries.
   let dayRefreshTimer;
-  function refreshOnNewDay(){const newDay=japanDate();if(today===newDay)return;const wasOnToday=$('date').value===today;today=newDay;if(wasOnToday&&!$('editingId').value&&formInUse())showDraftNotice();else if(wasOnToday&&!$('editingId').value){$('date').value=newDay;updateDateDisplay();$('exercise').value='';$('memo').value='';setList.replaceChildren();addSetRow();restoreDayParts();hideExerciseSuggestions();}redraw();}
+  function refreshOnNewDay(){const newDay=japanDate();if(today===newDay)return;const wasOnToday=$('date').value===today;today=newDay;if(wasOnToday&&!$('editingId').value&&formInUse())showDraftNotice();else if(wasOnToday&&!$('editingId').value){$('date').value=newDay;updateDateDisplay();$('exercise').value='';$('memo').value='';resetSets();restoreDayParts();hideExerciseSuggestions();}redraw();}
   function scheduleDayRefresh(){
     clearTimeout(dayRefreshTimer);
     const nextMidnight=Date.parse(japanDate()+'T00:00:00+09:00')+86400000;
