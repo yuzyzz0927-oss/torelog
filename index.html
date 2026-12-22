@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0g">
+  <meta name="torelog-build" content="20261222-v1.0h">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -474,6 +474,9 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 .go-record{position:fixed;z-index:29;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:916px;margin:0 auto;min-height:54px;border:0;border-radius:5px;background:#d9ff43;color:#101411;font-weight:900;font-size:17px;box-shadow:0 6px 24px #000a}
 .go-record[hidden]{display:none}
 .toast{bottom:calc(144px + env(safe-area-inset-bottom))}
+.draft-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid #caff37;border-radius:8px;font-size:13px;color:#e9ece9}
+.draft-notice[hidden]{display:none}
+.draft-notice button{flex:none}
 </style>
 </head>
 <body>
@@ -504,6 +507,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
           <div class="field wide exercise-field"><label for="exercise" class="part-heading exercise-heading">種目</label><input id="exercise" type="text" maxlength="48" placeholder="＋ 種目を入力" aria-label="種目名" autocomplete="off" aria-controls="exerciseSuggestions" aria-expanded="false" required><div id="exerciseSuggestions" class="exercise-suggestions" role="listbox" aria-label="過去の種目候補" hidden></div></div>
           
         </div>
+        <div id="draftNotice" class="draft-notice" role="status" hidden><span id="draftNoticeText"></span><button type="button" id="draftDiscard" class="ghost tiny">入力を消す</button></div>
         <div class="sets-head"><div class="sets-title">セット</div><div class="sets-count" id="setCount">1 セット</div></div>
         <div id="setList" class="set-list" aria-live="polite"></div>
         <button type="button" id="addSet" class="add-set"><span class="plus">＋</span>セットを追加</button><div class="field memo-quick"><label for="memo">メモ</label><textarea id="memo" maxlength="200" placeholder=""></textarea></div><div class="notice" id="previous" role="status"></div><input id="editingId" type="hidden"><button type="submit" id="submitLabel" class="primary save-exercise">この種目を保存</button><button type="button" id="cancelEditing" class="ghost tiny" hidden>編集キャンセル</button>
@@ -819,7 +823,7 @@ updatePrevious();renderExtras();
   $('workoutForm').addEventListener('submit',e=>{e.preventDefault();const exercise=getExerciseName().trim(),date=$('date').value,memo=$('memo').value.trim(),setRows=Array.from(setList.children);const setsData=setRows.map(setValues);const durationMinutes=null;if(!exercise||exercise.length>48||!/^\d{4}-\d{2}-\d{2}$/.test(date)||setsData.some(s=>!s)){notify('各セットの重量・回数を正しく入力してね');return;}
     const editId=$('editingId').value,old=[...entries],prior=entries.find(z=>z.id===editId);
     const bestBefore=Math.max(0,...entries.filter(z=>z.exercise===exercise&&z.id!==editId).flatMap(z=>z.setsData.map(v=>v.weight)));
-    const x={id:editId||Date.now().toString(36)+Math.random().toString(36).slice(2,9),createdAt:prior?.createdAt||Date.now(),date,exercise,setsData,memo,durationMinutes,bodyParts:getSelectedParts(),bodyPart:getSelectedParts()[0]||'',completed:setRows.map(z=>z.querySelector('.donebox').checked),sessionId:prior?.sessionId||activeSession||'session-'+Date.now()};
+    const x={id:editId||draftId||Date.now().toString(36)+Math.random().toString(36).slice(2,9),createdAt:prior?.createdAt||Date.now(),date,exercise,setsData,memo,durationMinutes,bodyParts:getSelectedParts(),bodyPart:getSelectedParts()[0]||'',completed:setRows.map(z=>z.querySelector('.donebox').checked),sessionId:prior?.sessionId||activeSession||'session-'+Date.now()};
     if(editId)entries=entries.map(z=>z.id===editId?x:z);else entries.push(x);
     if(!save()){entries=old;return;}
     if(!editId&&bestBefore>0&&Math.max(...setsData.map(z=>z.weight))>bestBefore)setTimeout(()=>{notify('⚡ 自己ベスト更新！おめでとう！');window.torelogStorm?.();},700);$('exercise').value='';setSelectedParts(getSelectedParts().slice(0,1));hideExerciseSuggestions();updatePrevious();$('memo').value='';setList.innerHTML='';addSetRow();$('editingId').value='';$('submitLabel').textContent='この種目を保存';$('cancelEditing').hidden=true;
@@ -1143,9 +1147,86 @@ updatePrevious();renderExtras();
   }
   $('calPrev').addEventListener('click',()=>{monthOffset--;drawCalendar()});
   $('calNext').addEventListener('click',()=>{monthOffset++;drawCalendar()});
+  // ===== Unsaved input: kept on this device after every change, so it survives a reload, the app being closed, or midnight. =====
+  const DRAFT_KEY='torelog.draft.v1';
+  // draftId becomes the id of the saved record, so the same input can never be saved twice.
+  // draftIsToday: the input was started for "today" rather than for a date picked by hand.
+  // parkedDraft: a new exercise set aside while an older record is being edited.
+  let draftId='',draftIsToday=true,parkedDraft=null,draftJson=null,draftBusy=false,draftWarned=false;
+  const newDraftId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+  function formInUse(){return !!($('editingId').value||$('exercise').value.trim()||$('memo').value.trim()||Array.from(setList.children).some(r=>r.querySelector('.set-weight').value||r.querySelector('.set-reps').value));}
+  function readDraft(){
+    if(!formInUse())return null;
+    if(!draftId)draftId=newDraftId();
+    return {id:draftId,editingId:$('editingId').value,date:$('date').value,isToday:draftIsToday,exercise:$('exercise').value,memo:$('memo').value,parts:getSelectedParts(),session:activeSession,sets:Array.from(setList.children).map(r=>[r.querySelector('.set-weight').value,r.querySelector('.set-reps').value,r.querySelector('.donebox').checked])};
+  }
+  function saveDraft(){
+    if(draftBusy)return;
+    const current=readDraft();if(!current)draftId='';
+    const json=current||parkedDraft?JSON.stringify({current,parked:parkedDraft}):null;
+    if(json===draftJson)return; // Unchanged here: do not overwrite what another tab may have written.
+    try{if(json===null)localStorage.removeItem(DRAFT_KEY);else localStorage.setItem(DRAFT_KEY,json);draftJson=json;draftWarned=false;}
+    catch(e){if(!draftWarned){draftWarned=true;notify('入力途中の内容を自動で残せません。端末の空き容量を確認してね');}}
+  }
+  function cleanDraft(d){
+    if(!d||typeof d!=='object'||typeof d.id!=='string'||!d.id||!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||!Array.isArray(d.sets)||!d.sets.length||d.sets.length>MAX_SETS||!d.sets.every(Array.isArray))return null;
+    if(entries.some(x=>x.id===d.id))return null; // Already saved as a record.
+    const text=v=>typeof v==='string'?v:'';
+    return {...d,exercise:text(d.exercise).slice(0,48),memo:text(d.memo).slice(0,200),parts:cleanParts(d.parts),session:text(d.session)||null,sets:d.sets.map(([w,r,done])=>[text(w),text(r),done===true]),editingId:entries.some(x=>x.id===d.editingId)?d.editingId:''};
+  }
+  function changeDate(date){$('date').value=date;$('date').dispatchEvent(new Event('change',{bubbles:true}));}
+  function showDraftNotice(){
+    const [,m,d]=$('date').value.split('-').map(Number);
+    $('draftNoticeText').textContent=($('date').value===japanDate()?'':`${m}月${d}日の`)+'入力途中の内容が残っているよ';
+    $('draftNotice').hidden=false;
+  }
+  function applyDraft(d){
+    draftBusy=true;
+    try{
+      if($('date').value!==d.date)changeDate(d.date);
+      draftId=d.id;draftIsToday=d.isToday===true;activeSession=d.session||activeSession;
+      $('editingId').value=d.editingId;$('cancelEditing').hidden=!d.editingId;if(d.editingId)$('submitLabel').textContent='変更を保存する';
+      $('exercise').value=d.exercise;$('memo').value=d.memo;setSelectedParts(d.parts);
+      setList.replaceChildren();d.sets.forEach(([w,r,done])=>{addSetRow(w,r);setList.lastElementChild.querySelector('.donebox').checked=done;});
+      updatePrevious();showDraftNotice();
+    }finally{draftBusy=false;}
+  }
+  function clearForm(){
+    draftId='';$('exercise').value='';$('memo').value='';setList.replaceChildren();addSetRow();updatePrevious();hideExerciseSuggestions();
+  }
+  // After saving, cancelling or discarding: bring back the exercise set aside, or return to today if midnight has passed.
+  function nextDraft(){
+    draftId='';$('draftNotice').hidden=true;
+    const parked=cleanDraft(parkedDraft);parkedDraft=null;
+    if(parked)applyDraft(parked);
+    else if(draftIsToday&&$('date').value<japanDate())changeDate(japanDate());
+    saveDraft();
+  }
+  function restoreDraft(){
+    try{
+      draftJson=localStorage.getItem(DRAFT_KEY);if(draftJson===null)return;
+      const saved=JSON.parse(draftJson);parkedDraft=cleanDraft(saved?.parked);
+      const current=cleanDraft(saved?.current);
+      if(current)applyDraft(current);else nextDraft();
+    }catch(e){}
+  }
+  for(const type of ['input','change'])$('date').addEventListener(type,()=>{draftIsToday=$('date').value===japanDate();if(!$('draftNotice').hidden)showDraftNotice();});
+  // Before the edit button replaces the form (capture runs first), set the unsaved new exercise aside.
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(!b||!entries.some(x=>x.id===b.dataset.edit))return;if(!$('editingId').value)parkedDraft=readDraft();draftId='';draftIsToday=false;$('draftNotice').hidden=true;},true);
+  $('cancelEditing').addEventListener('click',nextDraft);
+  $('workoutForm').addEventListener('submit',()=>{if(!formInUse())nextDraft();});
+  $('draftDiscard').addEventListener('click',()=>{
+    if($('editingId').value){$('cancelEditing').click();return;}
+    if(!confirm('入力途中の内容を消しますか？（保存した記録は消えません）'))return;
+    clearForm();nextDraft();
+  });
+  // Registered last, so these run after the handlers above have updated the form.
+  for(const type of ['input','change','click','submit'])document.addEventListener(type,saveDraft);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft();});
+  window.addEventListener('pagehide',saveDraft);
   // Refresh open pages at Japanese midnight, including month/year boundaries.
   let dayRefreshTimer;
-  function refreshOnNewDay(){const newDay=japanDate();if(today===newDay)return;const wasOnToday=$('date').value===today;today=newDay;if(wasOnToday&&!$('editingId').value){$('date').value=newDay;updateDateDisplay();$('exercise').value='';$('memo').value='';setList.replaceChildren();addSetRow();restoreDayParts();hideExerciseSuggestions();}redraw();}
+  function refreshOnNewDay(){const newDay=japanDate();if(today===newDay)return;const wasOnToday=$('date').value===today;today=newDay;if(wasOnToday&&!$('editingId').value&&formInUse())showDraftNotice();else if(wasOnToday&&!$('editingId').value){$('date').value=newDay;updateDateDisplay();$('exercise').value='';$('memo').value='';setList.replaceChildren();addSetRow();restoreDayParts();hideExerciseSuggestions();}redraw();}
   function scheduleDayRefresh(){
     clearTimeout(dayRefreshTimer);
     const nextMidnight=Date.parse(japanDate()+'T00:00:00+09:00')+86400000;
@@ -1153,7 +1234,7 @@ updatePrevious();renderExtras();
   }
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshOnNewDay();scheduleDayRefresh();}});
   scheduleDayRefresh();
-  drawCustomButtons();restoreDayParts();redraw();scheduleBackfill();if(!storageWorks)notify('この端末では記録の保存が制限されている可能性があります');
+  drawCustomButtons();restoreDayParts();restoreDraft();redraw();scheduleBackfill();if(!storageWorks)notify('この端末では記録の保存が制限されている可能性があります');
 })();
 </script>
 
