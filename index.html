@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.1m">
+  <meta name="torelog-build" content="20261222-v1.1o">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -317,11 +317,21 @@ body{background:#0a0b0c!important;color:#f5f5f3;font-family:Impact,"Arial Narrow
 .growth-card svg text{font-size:12px;fill:#aeb4b0;font-variant-numeric:tabular-nums}
 .growth-card svg text.day{fill:#e3e6e3}
 .growth-card svg text.best{font-size:13px;font-weight:800;fill:#f5f5f3}
-.growth-now{margin:4px 0 0;font-size:42px;line-height:1.15;font-weight:800;color:#f5f5f3}
+.growth-head{display:flex;align-items:center;gap:12px;margin-top:4px}
+.growth-now{margin:0;white-space:nowrap;font-size:clamp(34px,10.8vw,42px);line-height:1.15;font-weight:800;color:#f5f5f3}
+.growth-start{margin:0;text-align:right;white-space:nowrap}
+.growth-start span{display:block;font-size:12px;line-height:1.35;color:#aeb4b0}
+.growth-start strong{font-size:22px;line-height:1.2;color:#d5d9d5}
+.growth-start small{margin-left:3px;font-size:14px}
+.growth-arrow{position:relative;flex:1;min-width:18px;height:3px;border-radius:2px;background:#6b7376}
+.growth-arrow::before{content:"";position:absolute;left:1px;top:50%;width:10px;height:10px;border:solid #6b7376;border-width:0 0 3px 3px;transform:translateY(-50%) rotate(45deg)}
+.grown .growth-arrow{background:linear-gradient(90deg,#d9ff43,#d9ff4355)}
+.grown .growth-arrow::before{border-color:#d9ff43}
+.growth-note b.up{font-size:17px;color:#d9ff43}
 .growth-now small{margin-left:5px;font-size:18px}
 .growth-note{min-height:22px;margin:2px 0 4px;font-size:14px;color:#aeb4b0}
 .growth-note b{color:#f5f5f3}
-@media(max-width:360px){.growth-note{font-size:13px;letter-spacing:-.02em}}
+@media(max-width:360px){.growth-head{gap:7px}.growth-now{font-size:31px}.growth-now small{margin-left:3px;font-size:15px}.growth-start strong{font-size:19px}.growth-note{font-size:13px;letter-spacing:-.02em}}
 .growth-ranges{display:flex;gap:4px;margin:10px 0 6px;padding:4px;border-radius:9px;background:#15181a}
 .growth-months{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
 .growth-months[hidden],.growth-ranges[hidden]{display:none}
@@ -1187,13 +1197,21 @@ updatePrevious();renderExtras();
     const box=document.createElement('article');box.className='growth-card';
     const make=(tag,cls,text='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;box.appendChild(el);return el;};
     make('div','growth-title',name+' · '+count+'回');
-    const all=progressSeries(name),big=make('p','growth-now'),note=make('p','growth-note'),ranges=document.createElement('div'),id='growthFade'+(++chartSerial);
+    const all=progressSeries(name),head=make('div','growth-head'),big=document.createElement('p'),note=make('p','growth-note'),ranges=document.createElement('div'),id='growthFade'+(++chartSerial);
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('role','img');svg.setAttribute('tabindex','0');box.insertBefore(svg,null);
     ranges.className='growth-ranges';ranges.setAttribute('role','group');ranges.setAttribute('aria-label','グラフの出し方');
     const months=document.createElement('div');months.className='growth-months';box.append(months,ranges);
+    big.className='growth-now';head.appendChild(big);
     const signed=n=>(Math.round(n*10)>0?'+':Math.round(n*10)<0?'−':'±')+fmt(Math.abs(n));
     const parts=t=>{const d=new Date(t);return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:'日月火水木金土'[d.getUTCDay()]};};
     const thisYear=Number(today.slice(0,4)),shortDate=t=>{const d=parts(t);return (d.y===thisYear?'':d.y+'/')+d.m+'/'+d.d;};
+    const withUnit=(el,text)=>{const unit=document.createElement('small');unit.textContent='kg';el.replaceChildren(text,unit);};
+    // The very first record stays beside the current value, whichever month is shown.
+    if(all.length>1){
+      const start=document.createElement('p'),label=document.createElement('span'),value=document.createElement('strong');start.className='growth-start';
+      const date=document.createElement('span');label.textContent='スタート時';date.textContent=shortDate(all[0].t);withUnit(value,fmt(all[0].rm));start.append(label,value,date);
+      head.insertAdjacentHTML('beforeend','<span class="growth-arrow" aria-hidden="true"></span>');head.appendChild(start);
+    }
     let points=[],xs=[],pick=null;
     const monthOf=date=>Number(date.slice(0,4))*12+Number(date.slice(5,7))-1;
     const view=()=>chartViews.get(name)||{mode:'month',month:null};
@@ -1251,12 +1269,14 @@ updatePrevious();renderExtras();
         const p=at[pick];node('line',{x1:p[0],x2:p[0],y1:T-16,y2:B,stroke:'#f5f5f3',opacity:.75});node('circle',{cx:p[0],cy:p[1],r:6.5,fill:'#d9ff43',stroke:'#1e2123','stroke-width':2});
       }
       svg.innerHTML=h;
-      if(!many){big.replaceChildren('—');note.textContent=monthNumber+'月の記録はないよ';svg.setAttribute('aria-label',name+'の'+monthName.textContent+'の記録はありません');return;}
-      const unit=document.createElement('small');unit.textContent='kg';big.replaceChildren(fmt(shown.rm),unit);
-      const strong=document.createElement('b'),diff=shown.rm-first.rm;
+      if(!many){big.replaceChildren('—');head.classList.remove('grown');note.textContent=monthNumber+'月の記録はないよ';svg.setAttribute('aria-label',name+'の'+monthName.textContent+'の記録はありません');return;}
+      withUnit(big,fmt(shown.rm));
+      // Cheer only when there is something to cheer about; otherwise just the number.
+      const strong=document.createElement('b'),diff=shown.rm-all[0].rm,grown=Math.round(diff*10)>0;head.classList.toggle('grown',grown);
       if(pick!==null){const d=parts(shown.t);strong.textContent=`${d.y===thisYear?'':d.y+'年'}${d.m}月${d.d}日(${d.w})`;note.replaceChildren(strong,`　${fmt(shown.weight)}kg × ${shown.reps}回`);}
-      else if(many>1){strong.textContent=`${signed(diff)} kg（${signed(diff/first.rm*100)}%）`;note.replaceChildren(shortDate(first.t)+'から ',strong);}
-      else note.textContent=shortDate(first.t)+'の記録';
+      else if(shown===all[0])note.textContent=shortDate(first.t)+'の記録';
+      else if(grown){strong.className='up';strong.textContent=signed(diff)+' kg';note.replaceChildren(strong,' こんなに伸びたよ！');}
+      else note.textContent='スタートから '+signed(diff)+' kg';
       svg.setAttribute('aria-label',`${name}の推定1RM。${many}日分の記録。${shortDate(first.t)}は${fmt(first.rm)}kg、${shortDate(last.t)}は${fmt(last.rm)}kg、最高${fmt(best.rm)}kg`);
     }
     const control=(parent,text,act)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',act);parent.appendChild(b);return b;};
