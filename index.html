@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0j">
+  <meta name="torelog-build" content="20261222-v1.0k">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -449,14 +449,19 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 .volume-summary-item:not(:first-child) .volume-comparison{display:none}
 .volume-summary-item:first-child .volume-comparison{margin-top:8px;padding-top:10px}
 .growth-card .hint{margin-bottom:8px;font-size:14px}
-/* Record screen order: clock, large date, large calendar, then the form. */
+/* Record screen order: icon and large date, clock (hidden for now), large calendar, then the form. */
+.app-name{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .date-line{padding:0;margin:0 0 18px;border:0;container-type:normal}
-.date-line .date-heading{display:flex!important;flex-direction:column;align-items:stretch!important;gap:12px!important}
-.volt-clock{order:-1;align-self:center;width:min(46vw,220px)}
+.date-line .date-heading{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:stretch!important;gap:12px!important}
+.date-heading .logo{width:56px;height:56px;margin:0;align-self:end}
+.date-heading .logo svg{width:80%}
 .date-line .date-picker{position:relative}
-.date-line .date-top-year{font-size:16px;line-height:40px}
-.date-line .date-main{font-size:clamp(58px,18.5vw,84px);line-height:1.05;margin:6px 0 0}
-.date-line .calendar-change{position:absolute;right:0;top:0;min-height:40px}
+.date-line .date-top-year{font-size:15px;line-height:40px;letter-spacing:.02em}
+.date-line .date-main{font-size:clamp(46px,16.2vw,84px);line-height:1;margin:4px 0 0}
+.date-line .calendar-change{position:absolute;right:0;top:0;min-height:40px;padding:6px 14px}
+#record>.volt-clock{margin:0 auto 18px;width:min(46vw,220px)}
+#record>.volt-clock[hidden]{display:none}
+@media(max-width:359px){.date-line .date-heading{gap:9px!important}.date-heading .logo{width:44px;height:44px}.date-line .date-top-year{font-size:13px}.date-line .calendar-change{padding:6px 10px;font-size:12px}}
 .main-calendar h3{display:none}
 .main-calendar .history-month{margin:0 0 12px;flex-wrap:nowrap}
 .main-calendar .history-month .ghost{min-height:44px}
@@ -493,10 +498,12 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 </head>
 <body>
 <main class="page">
-  <header class="brandbar"><div class="brand"><div class="logo logo-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="38" height="38" fill="#caff37"><rect x="4" y="17" width="5" height="14" rx="1.5"/><rect x="10" y="12" width="7" height="24" rx="2"/><rect x="17" y="22" width="14" height="4" rx="1"/><rect x="31" y="12" width="7" height="24" rx="2"/><rect x="39" y="17" width="5" height="14" rx="1.5"/></svg></div><div class="brand-copy"><h1>筋トレ<span class="brand-accent">ログ</span></h1></div></div></header>
+  <h1 class="app-name">筋トレログ</h1>
   <nav class="tabs" aria-label="画面を選択"><button class="tab active" data-tab="record" aria-current="page" type="button"><span class="tab-icon" aria-hidden="true">＋</span>記録する</button><button class="tab" data-tab="history" type="button"><span class="tab-icon" aria-hidden="true">▦</span>履歴</button><button class="tab" data-tab="analysis" type="button"><span class="tab-icon" aria-hidden="true">↗</span>分析</button></nav>
   <section id="record" class="panel active" aria-label="記録する">
-    <div class="date-line"><div class="date-heading"><div class="date-picker"><span id="dateDisplay" aria-hidden="true"></span><label class="calendar-change">日付を変更<input id="date" type="date" required aria-label="トレーニング日"></label></div><div class="volt-clock" id="voltClock" role="img" aria-label="日本時間の時計"><svg viewBox="0 0 200 200" aria-hidden="true">
+    <div class="date-line"><div class="date-heading"><div class="logo logo-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="38" height="38" fill="#caff37"><rect x="4" y="17" width="5" height="14" rx="1.5"/><rect x="10" y="12" width="7" height="24" rx="2"/><rect x="17" y="22" width="14" height="4" rx="1"/><rect x="31" y="12" width="7" height="24" rx="2"/><rect x="39" y="17" width="5" height="14" rx="1.5"/></svg></div><div class="date-picker"><span id="dateDisplay" aria-hidden="true"></span><label class="calendar-change">日付を変更<input id="date" type="date" required aria-label="トレーニング日"></label></div></div></div>
+    <!-- The lightning clock is only hidden: remove "hidden" to bring it back. -->
+    <div hidden class="volt-clock" id="voltClock" role="img" aria-label="日本時間の時計"><svg viewBox="0 0 200 200" aria-hidden="true">
 <defs><radialGradient id="voltFace" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="#1d2318"/><stop offset="1" stop-color="#0b0d0c"/></radialGradient><filter id="voltGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <circle cx="100" cy="100" r="97" fill="url(#voltFace)" stroke="#2c332b" stroke-width="2"/>
 <g id="voltArcs"></g>
@@ -508,7 +515,7 @@ body[data-active-tab="history"] #record-extras,body[data-active-tab="analysis"] 
 <g class="volt-hand" id="voltMinute"><path d="M97.5 112 L100 26 L102.5 112 Z" fill="#dfe3df"/></g>
 <g class="volt-hand volt-sec" id="voltSecond" filter="url(#voltGlow)"><polyline points="100,122 100,98 105,88 96,76 104,62 97,48 102,36 100,20" fill="none" stroke="#d9ff43" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path class="plain-hand" d="M100 122V20" stroke="#d9ff43" stroke-width="2.2" stroke-linecap="round"/></g>
 <circle cx="100" cy="100" r="5.5" fill="#d9ff43"/><circle cx="100" cy="100" r="2" fill="#0b0d0c"/>
-</svg></div></div></div>
+</svg></div>
     <div class="card main-calendar"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div id="calKey" class="cal-key" aria-label="色の説明"></div><details id="paintTools" class="paint-tools"><summary>自分で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><form id="customPartForm" class="custom-part-form"><div class="custom-form-title">項目を追加</div><div class="custom-form-fields"><label class="custom-name-label">名前<input id="customPartName" type="text" maxlength="50" required placeholder="例：スタジオ・ヨガ" aria-label="追加する項目の名前"></label><label class="custom-color-label">色を選ぶ<input id="customPartColor" type="color" value="#95613d" aria-label="追加する項目の色"></label></div><button class="custom-save-button" type="submit">追加</button></form><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
     <div class="card">
       <form id="workoutForm">
@@ -611,16 +618,6 @@ window.torelogSettings=(()=>{
     migrated=newData===null&&localStorage.getItem(OLD_KEY)!==null;
   }catch(e){storageWorks=false;entries=[];}
   $('date').value=today;
-  function fitDateHeading(){
-    const line=document.querySelector('.date-line'),heading=line.querySelector('.date-heading');
-    if(!line.clientWidth)return;
-    heading.style.setProperty('--heading-scale','1');
-    const naturalWidth=heading.getBoundingClientRect().width;
-    if(naturalWidth>line.clientWidth)heading.style.setProperty('--heading-scale',String((line.clientWidth-1)/naturalWidth));
-  }
-  const dateHeadingResizeObserver=new ResizeObserver(fitDateHeading);
-  dateHeadingResizeObserver.observe(document.querySelector('.date-line'));
-  document.fonts.ready.then(fitDateHeading);
   function updateDateDisplay(){const v=$('date').value;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m){$('dateDisplay').textContent='日付を選択';return;}const d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));const day=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'][d.getDay()];$('dateDisplay').innerHTML='<span class="date-top-year">'+m[1]+'年<span class="date-sep">/</span>'+day+'</span><span class="date-main"><strong>'+Number(m[2])+'</strong>月<strong>'+Number(m[3])+'</strong>日</span>';$('formDay').textContent=Number(m[2])+'月'+Number(m[3])+'日の記録';$('goRecord').textContent=(v===japanDate()?'今日':Number(m[2])+'月'+Number(m[3])+'日')+'の記録をつける';}
   // The record form sits below the clock, date and calendar; this button keeps it one tap away.
   function toggleGoRecord(){$('goRecord').hidden=$('workoutForm').getBoundingClientRect().top<innerHeight*.7;}
