@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.1o">
+  <meta name="torelog-build" content="20261222-v1.1p">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -1271,11 +1271,11 @@ updatePrevious();renderExtras();
       svg.innerHTML=h;
       if(!many){big.replaceChildren('—');head.classList.remove('grown');note.textContent=monthNumber+'月の記録はないよ';svg.setAttribute('aria-label',name+'の'+monthName.textContent+'の記録はありません');return;}
       withUnit(big,fmt(shown.rm));
-      // Cheer only when there is something to cheer about; otherwise just the number.
+      // Growth since the first record is highlighted; a drop is shown as a plain number.
       const strong=document.createElement('b'),diff=shown.rm-all[0].rm,grown=Math.round(diff*10)>0;head.classList.toggle('grown',grown);
       if(pick!==null){const d=parts(shown.t);strong.textContent=`${d.y===thisYear?'':d.y+'年'}${d.m}月${d.d}日(${d.w})`;note.replaceChildren(strong,`　${fmt(shown.weight)}kg × ${shown.reps}回`);}
       else if(shown===all[0])note.textContent=shortDate(first.t)+'の記録';
-      else if(grown){strong.className='up';strong.textContent=signed(diff)+' kg';note.replaceChildren(strong,' こんなに伸びたよ！');}
+      else if(grown){strong.className='up';strong.textContent=signed(diff)+' kg';note.replaceChildren(strong);}
       else note.textContent='スタートから '+signed(diff)+' kg';
       svg.setAttribute('aria-label',`${name}の推定1RM。${many}日分の記録。${shortDate(first.t)}は${fmt(first.rm)}kg、${shortDate(last.t)}は${fmt(last.rm)}kg、最高${fmt(best.rm)}kg`);
     }
