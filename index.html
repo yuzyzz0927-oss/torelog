@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.1w">
+  <meta name="torelog-build" content="20261222-v1.1x">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -570,7 +570,7 @@ body,.card h3{letter-spacing:0}
 .backup-help .csv-help{margin-top:12px}
 body[data-active-tab="history"] .settings,body[data-active-tab="analysis"] .settings{display:none}
 .rm-help{line-height:1.6;word-break:keep-all}
-.rm-help strong{font-size:15px;color:#d9ff43}
+.rm-help+.rm-help{margin-top:-6px}
 .add-chart{margin-top:14px}
 .add-chart[hidden]{display:none}
 #chartChoices{max-height:300px;scroll-margin-bottom:110px}
@@ -622,7 +622,7 @@ body[data-active-tab="history"] .settings,body[data-active-tab="analysis"] .sett
   <section id="analysis" class="panel" aria-label="分析">
     
 
-    <div class="card"><p class="motto"><span>筋力増大＝若さ<i aria-hidden="true">筋力増大＝若さ</i></span><span>筋肉減少＝老い</span></p><h3>成長グラフ</h3><p class="hint rm-help"><strong>推定1RM</strong><br>あなたがその種目で、<wbr>全力で一度<wbr>成功できる重さの目安</p><div id="topProgressCharts" class="growth-charts"></div><button type="button" id="addChart" class="add-set add-chart" aria-expanded="false" aria-controls="chartChoices" hidden><span class="plus">＋</span>種目を追加</button><div id="chartChoices" class="exercise-suggestions" role="group" aria-label="グラフに追加する種目" hidden></div></div>
+    <div class="card"><p class="motto"><span>筋力増大＝若さ<i aria-hidden="true">筋力増大＝若さ</i></span><span>筋肉減少＝老い</span></p><h3>成長グラフ</h3><p class="hint rm-help">推定1RMを、<wbr>これまでの<wbr>トレーニングで<wbr>自動計算</p><p class="hint rm-help">1RMとは、<wbr>あなたがその種目で、<wbr>全力で一度成功できる重さの目安</p><div id="topProgressCharts" class="growth-charts"></div><button type="button" id="addChart" class="add-set add-chart" aria-expanded="false" aria-controls="chartChoices" hidden><span class="plus">＋</span>種目を追加</button><div id="chartChoices" class="exercise-suggestions" role="group" aria-label="グラフに追加する種目" hidden></div></div>
   </section>
 
   <div id="record-extras">
