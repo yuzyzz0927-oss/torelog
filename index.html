@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.1h">
+  <meta name="torelog-build" content="20261222-v1.1m">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -311,7 +311,25 @@ body{background:#0a0b0c!important;color:#f5f5f3;font-family:Impact,"Arial Narrow
 }
 .growth-charts{display:grid;gap:15px;margin:14px 0}
 .growth-card{position:relative;border:1px solid #41474a;border-radius:4px;padding:16px 12px 8px;background:#1e2123;min-width:0}
-.growth-card svg{width:100%;height:auto;display:block}
+.growth-card svg{width:100%;height:254px;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.growth-card svg:focus{outline:none}
+.growth-card svg:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.growth-card svg text{font-size:12px;fill:#aeb4b0;font-variant-numeric:tabular-nums}
+.growth-card svg text.day{fill:#e3e6e3}
+.growth-card svg text.best{font-size:13px;font-weight:800;fill:#f5f5f3}
+.growth-now{margin:4px 0 0;font-size:42px;line-height:1.15;font-weight:800;color:#f5f5f3}
+.growth-now small{margin-left:5px;font-size:18px}
+.growth-note{min-height:22px;margin:2px 0 4px;font-size:14px;color:#aeb4b0}
+.growth-note b{color:#f5f5f3}
+@media(max-width:360px){.growth-note{font-size:13px;letter-spacing:-.02em}}
+.growth-ranges{display:flex;gap:4px;margin:10px 0 6px;padding:4px;border-radius:9px;background:#15181a}
+.growth-months{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.growth-months[hidden],.growth-ranges[hidden]{display:none}
+.growth-months strong{font-size:15px;white-space:nowrap}
+.growth-months button{min-height:44px;padding:0 clamp(7px,2.6vw,12px);white-space:nowrap;border:1px solid #4a4f52;border-radius:6px;background:#252729;color:#f5f5f3;font-size:14px;font-weight:700}
+.growth-months button:disabled{opacity:.35}
+.growth-ranges button{flex:1;min-height:44px;padding:0 2px;border:0;border-radius:6px;background:transparent;color:#aeb4b0;font-size:14px;font-weight:700}
+.growth-ranges button[aria-pressed="true"]{background:#363c3e;color:#f5f5f3}
 .growth-title{font-size:16px;font-weight:800;padding-right:40px}
 .growth-rank{position:absolute;right:12px;top:12px;color:var(--lime);font-weight:800}
 .history-month{align-items:center;justify-content:space-between;margin:12px 0}
@@ -1146,29 +1164,116 @@ updatePrevious();renderExtras();
   $('date').addEventListener('change',refillForDate);$('date').addEventListener('input',refillForDate);
   setList.addEventListener('input',e=>{if(e.target.matches('.set-weight,.set-reps')&&!startedAt){startedAt=Date.now();activeSession=activeSession||'session-'+Date.now()}});
 
+  // One point per day: that day's best estimated 1RM, with the set it came from.
   function progressSeries(name){
     const perDay=new Map();
-    entries.filter(e=>e.exercise===name).forEach(e=>{const rm=maxRm(e.setsData);if(rm>0)perDay.set(e.date,Math.max(perDay.get(e.date)||0,rm));});
-    return [...perDay].sort((a,b)=>a[0].localeCompare(b[0])).map(([date,rm])=>({date,rm}));
+    for(const e of entries)if(e.exercise===name&&!e.noSets)for(const set of e.setsData){
+      const rm=oneRm(set.weight,set.reps)||0;
+      if(rm>(perDay.get(e.date)?.rm||0))perDay.set(e.date,{date:e.date,t:Date.parse(e.date),rm,weight:set.weight,reps:set.reps});
+    }
+    return [...perDay.values()].sort((a,b)=>a.t-b.t);
+  }
+  // ===== Growth chart: a large current value over a detailed line; sliding a finger along it reads each record. =====
+  // Every training day goes in one chart until the upright dates no longer fit; from then on it can be switched:
+  // "month" lays one calendar month out by day; "all" sets every training day side by side. Kept per exercise until the page closes.
+  const CHART_MODES=[['month','月ごと'],['all','全部']],chartViews=new Map(),CHART_DATE_WIDTH=14;
+  let chartSerial=0;
+  function chartTicks(low,high,count){
+    const raw=(high-low)/count,mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(f=>f*mag).find(v=>v>=raw*.999),values=[];
+    for(let k=Math.floor(low/step+1e-9);k<=Math.ceil(high/step-1e-9);k++)values.push(k*step);
+    return {values,step};
   }
   function growthCard(name,count){
     const box=document.createElement('article');box.className='growth-card';
-    const title=document.createElement('div');title.className='growth-title';title.textContent=name+' · '+count+'回';box.appendChild(title);
-    const points=progressSeries(name);
-    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 360 190');svg.setAttribute('role','img');svg.setAttribute('aria-label',name+'の推定1RM折れ線グラフ');
-    const minimum=Math.min(...points.map(p=>p.rm)),maximum=Math.max(...points.map(p=>p.rm));
-    const rawStep=Math.max(maximum-minimum,maximum*.1,1)/3,mag=10**Math.floor(Math.log10(rawStep)),step=[1,2,2.5,5,10].map(f=>f*mag).find(v=>v>=rawStep);
-    const lo=Math.max(0,Math.floor(minimum/step)*step-(minimum%step===0?step:0)),hi=Math.max(lo+step*3,Math.ceil(maximum/step)*step+(maximum%step===0?step:0));
-    const x=i=>48+294*(points.length===1?.5:i/(points.length-1)),y=v=>148-(v-lo)/(hi-lo)*120;
-    const add=(tag,attributes,value)=>{const node=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attributes).forEach(([key,val])=>node.setAttribute(key,val));if(value!==undefined)node.textContent=value;svg.appendChild(node);return node;};
-    for(let value=lo;value<=hi+step/2;value+=step){const yy=y(value);add('line',{x1:48,x2:342,y1:yy,y2:yy,stroke:'#3a3f41','stroke-dasharray':'4 5'});add('text',{x:2,y:yy+4,fill:'#9b9ea1','font-size':11},fmt(value));}
-    add('polyline',{points:points.map((p,i)=>x(i)+','+y(p.rm)).join(' '),fill:'none',stroke:'#d9ff43','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});
-    points.forEach((p,i)=>{const dot=add('circle',{cx:x(i),cy:y(p.rm),r:4.5,fill:'#111314',stroke:'#d9ff43','stroke-width':2}),t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=p.date+' '+fmt(p.rm)+'kg';dot.appendChild(t);});
-    [...new Set([0,Math.floor((points.length-1)/2),points.length-1])].forEach(i=>add('text',{x:x(i),y:177,fill:'#9b9ea1','font-size':11,'text-anchor':'middle'},points[i].date.slice(5).replace('-','/')));
-    box.appendChild(svg);
-    const details=document.createElement('p');details.className='hint';details.textContent=fmt(points[0].rm)+' → '+fmt(points[points.length-1].rm)+' kg（最高 '+fmt(maximum)+'）';box.appendChild(details);
+    const make=(tag,cls,text='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;box.appendChild(el);return el;};
+    make('div','growth-title',name+' · '+count+'回');
+    const all=progressSeries(name),big=make('p','growth-now'),note=make('p','growth-note'),ranges=document.createElement('div'),id='growthFade'+(++chartSerial);
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('role','img');svg.setAttribute('tabindex','0');box.insertBefore(svg,null);
+    ranges.className='growth-ranges';ranges.setAttribute('role','group');ranges.setAttribute('aria-label','グラフの出し方');
+    const months=document.createElement('div');months.className='growth-months';box.append(months,ranges);
+    const signed=n=>(Math.round(n*10)>0?'+':Math.round(n*10)<0?'−':'±')+fmt(Math.abs(n));
+    const parts=t=>{const d=new Date(t);return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:'日月火水木金土'[d.getUTCDay()]};};
+    const thisYear=Number(today.slice(0,4)),shortDate=t=>{const d=parts(t);return (d.y===thisYear?'':d.y+'/')+d.m+'/'+d.d;};
+    let points=[],xs=[],pick=null;
+    const monthOf=date=>Number(date.slice(0,4))*12+Number(date.slice(5,7))-1;
+    const view=()=>chartViews.get(name)||{mode:'month',month:null};
+    const shownMonth=()=>view().month??monthOf(all[all.length-1].date);
+    const setView=change=>{chartViews.set(name,{...view(),...change});pick=null;draw();};
+    function draw(){
+      const W=svg.clientWidth;if(!W||!all.length)return;
+      const fits=(all.length-1)*CHART_DATE_WIDTH<=W-62,monthly=!fits&&view().mode==='month',month=shownMonth(),monthNumber=month%12+1,monthDays=new Date(Date.UTC(Math.floor(month/12),month%12+1,0)).getUTCDate();
+      points=monthly?all.filter(p=>monthOf(p.date)===month):all;
+      [...ranges.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===view().mode)));
+      ranges.hidden=fits;months.hidden=!monthly;monthName.textContent=Math.floor(month/12)+'年'+monthNumber+'月';
+      previousMonth.disabled=month<=monthOf(all[0].date);nextMonth.disabled=month>=Math.max(monthOf(today),monthOf(all[all.length-1].date));
+      const many=points.length,last=points[many-1],first=points[0],shown=pick===null?last:points[pick],best=many?points.reduce((a,p)=>p.rm>=a.rm?p:a):null;
+      const L=2,R=W-42,T=30,inset=9,values=(many?points:all).map(p=>p.rm),low=Math.min(...values),high=Math.max(...values),pad=Math.max((high-low)*.06,1);
+      const {values:ticks,step}=chartTicks(Math.max(0,low-pad),high+pad,6),bottom=ticks[0],top=ticks[ticks.length-1];
+      // Training days stand side by side in order, without gaps for days off, so the line grows to the right with every record.
+      const years=points.map(p=>parts(p.t).y),manyYears=!monthly&&years[0]!==years[many-1],B=210,H=B+(manyYears?62:44),gap=many>1?Math.min(44,(R-L-2*inset)/(many-1)):0,y=v=>B-(v-bottom)/(top-bottom)*(B-T);
+      svg.style.height=H+'px';
+      const dayX=d=>L+inset+(d-1)*(R-L-2*inset)/(monthDays-1);
+      xs=points.map((p,i)=>monthly?dayX(parts(p.t).d):L+inset+i*gap);const at=points.map((p,i)=>[xs[i],y(p.rm)]),line=at.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+      let h='';const node=(tag,attrs,text='')=>{h+='<'+tag+Object.entries(attrs).map(([k,v])=>` ${k}="${v}"`).join('')+'>'+text+'</'+tag+'>';};
+      h+=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ff43" stop-opacity=".32"/><stop offset="1" stop-color="#d9ff43" stop-opacity="0"/></linearGradient></defs>`;
+      for(let k=0;k<ticks.length-1;k++)node('line',{x1:L,x2:R,y1:y(ticks[k]+step/2),y2:y(ticks[k]+step/2),stroke:'#262a2c'});
+      ticks.forEach(v=>{node('line',{x1:L,x2:R,y1:y(v),y2:y(v),stroke:'#363c3e'});node('text',{x:W-1,y:y(v)+4,'text-anchor':'end'},fmt(v));});
+      // Upright dates fit under almost every point; they are thinned out, counting back from the last record, only when they would touch.
+      const upright=(X,text,bright)=>node('text',{x:0,y:0,'text-anchor':'end',class:bright?'day':'',transform:`translate(${X+4} ${B+8}) rotate(-90)`},text);
+      if(monthly){
+        // Every day has a tick. Training days are named first; quiet days fill in where there is room.
+        const taken=[],put=(d,bright)=>{const X=dayX(d);if(taken.some(v=>Math.abs(v-X)<13))return;taken.push(X);if(!bright)node('line',{x1:X,x2:X,y1:T,y2:B,stroke:'#282c2e'});upright(X,d+'日',bright);};
+        for(let d=1;d<=monthDays;d++)node('line',{x1:dayX(d),x2:dayX(d),y1:B,y2:B+4,stroke:'#4a5154'});
+        points.forEach((p,i)=>node('line',{x1:xs[i],x2:xs[i],y1:T,y2:B+4,stroke:'#3a4144'}));
+        [...points].reverse().forEach(p=>put(parts(p.t).d,true));[1,monthDays,5,10,15,20,25].forEach(d=>put(d,false));
+      }
+      const every=many>1?Math.ceil(CHART_DATE_WIDTH/gap-1e-9):1;
+      if(!monthly)points.forEach((p,i)=>{
+        const newYear=manyYears&&(i===0||years[i]!==years[i-1]),X=xs[i],d=parts(p.t);
+        if((many-1-i)%every===0){node('line',{x1:X,x2:X,y1:T,y2:B+4,stroke:'#2c3133'});upright(X,d.m+'/'+d.d,true);}
+        // The year goes in a row of its own, unless the next year starts right beside it.
+        if(newYear){const next=years.findIndex((v,k)=>k>i&&v!==years[i]);if(next<0||(next-i)*gap>44)node('text',{x:Math.min(X-4,R-36),y:H-4},d.y+'年');if(i)node('line',{x1:X-gap/2,x2:X-gap/2,y1:T,y2:H-2,stroke:'#5a6266'});}
+      });
+      if(many>1){
+        node('path',{d:`${line}L${at[many-1][0]} ${B}L${at[0][0]} ${B}Z`,fill:`url(#${id})`});
+        node('line',{x1:L,x2:R,y1:y(first.rm),y2:y(first.rm),stroke:'#aeb4b0','stroke-width':1.5,'stroke-dasharray':'2 5',opacity:.75});
+        node('path',{d:line,fill:'none',stroke:'#d9ff43','stroke-width':many>80?1.6:2,'stroke-linejoin':'round','stroke-linecap':'round'});
+      }
+      // A dot for every record, unless they would run into each other.
+      const room=monthly?44:many>1?gap:44,size=room>14?3.4:room>7?2.6:1.7;
+      if(room>3)at.forEach(p=>node('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:size,fill:'#1e2123',stroke:'#d9ff43','stroke-width':size>2.5?1.8:1.3}));
+      if(many&&pick===null){
+        const b=at[points.indexOf(best)],e=at[many-1],text=(monthly?monthNumber+'月の最高 ':'最高 ')+fmt(best.rm),w=[...text].reduce((n,c)=>n+(c>'\u3000'?13:8),16),left=Math.min(Math.max(b[0]-w/2,1),R-w+6);
+        node('circle',{cx:e[0],cy:e[1],r:10,fill:'#d9ff43',opacity:.22});node('circle',{cx:e[0],cy:e[1],r:4.5,fill:'#d9ff43'});
+        node('path',{d:`M${b[0]} ${b[1]-6}l6 6l-6 6l-6 -6Z`,fill:'#fff',stroke:'#1e2123','stroke-width':1.5});
+        node('rect',{x:left,y:b[1]-33,width:w,height:22,rx:6,fill:'#343a3c'});node('text',{x:left+w/2,y:b[1]-17.5,'text-anchor':'middle',class:'best'},text);
+      }else if(many){
+        const p=at[pick];node('line',{x1:p[0],x2:p[0],y1:T-16,y2:B,stroke:'#f5f5f3',opacity:.75});node('circle',{cx:p[0],cy:p[1],r:6.5,fill:'#d9ff43',stroke:'#1e2123','stroke-width':2});
+      }
+      svg.innerHTML=h;
+      if(!many){big.replaceChildren('—');note.textContent=monthNumber+'月の記録はないよ';svg.setAttribute('aria-label',name+'の'+monthName.textContent+'の記録はありません');return;}
+      const unit=document.createElement('small');unit.textContent='kg';big.replaceChildren(fmt(shown.rm),unit);
+      const strong=document.createElement('b'),diff=shown.rm-first.rm;
+      if(pick!==null){const d=parts(shown.t);strong.textContent=`${d.y===thisYear?'':d.y+'年'}${d.m}月${d.d}日(${d.w})`;note.replaceChildren(strong,`　${fmt(shown.weight)}kg × ${shown.reps}回`);}
+      else if(many>1){strong.textContent=`${signed(diff)} kg（${signed(diff/first.rm*100)}%）`;note.replaceChildren(shortDate(first.t)+'から ',strong);}
+      else note.textContent=shortDate(first.t)+'の記録';
+      svg.setAttribute('aria-label',`${name}の推定1RM。${many}日分の記録。${shortDate(first.t)}は${fmt(first.rm)}kg、${shortDate(last.t)}は${fmt(last.rm)}kg、最高${fmt(best.rm)}kg`);
+    }
+    const control=(parent,text,act)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',act);parent.appendChild(b);return b;};
+    const previousMonth=control(months,'◀ 前月',()=>setView({month:shownMonth()-1})),monthName=document.createElement('strong');months.appendChild(monthName);
+    const nextMonth=control(months,'翌月 ▶',()=>setView({month:shownMonth()+1}));
+    CHART_MODES.forEach(([mode,label])=>{control(ranges,label,()=>setView({mode})).dataset.mode=mode;});
+    const choose=i=>{if(i!==pick){pick=i;draw();}};
+    const follow=e=>{const at=e.clientX-svg.getBoundingClientRect().left;let near=0;xs.forEach((v,i)=>{if(Math.abs(v-at)<Math.abs(xs[near]-at))near=i;});if(xs.length)choose(near);};
+    svg.addEventListener('pointerdown',follow);
+    svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)follow(e);});
+    for(const type of ['pointerup','pointercancel','pointerleave','blur'])svg.addEventListener(type,()=>choose(null));
+    svg.addEventListener('keydown',e=>{const move={ArrowLeft:-1,ArrowRight:1}[e.key];if(!move)return;e.preventDefault();choose(Math.min(Math.max((pick??points.length-1)+move,0),points.length-1));});
+    // Drawn when it gets a width, so charts on a hidden screen cost nothing.
+    svg.torelogDraw=draw;chartSizes.observe(svg);
     return box;
   }
+  const chartSizes=new ResizeObserver(list=>list.forEach(e=>e.target.torelogDraw()));
   const addedCharts=()=>{const v=window.torelogSettings.get('charts');return Array.isArray(v)?v.filter(n=>typeof n==='string'):[];};
   function showChartChoices(open){$('chartChoices').hidden=!open;$('addChart').setAttribute('aria-expanded',String(open));}
   $('addChart').addEventListener('click',()=>{const open=$('chartChoices').hidden;showChartChoices(open);if(open)$('chartChoices').scrollIntoView({block:'nearest'});});
@@ -1177,7 +1282,7 @@ updatePrevious();renderExtras();
     entries.filter(e=>!e.noSets).forEach(e=>counts.set(e.exercise,(counts.get(e.exercise)||0)+1));
     // Only exercises with a 1RM to draw: bodyweight-only ones have no graph.
     const names=[...counts.keys()].filter(name=>progressSeries(name).length).sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b,'ja'));
-    const top=$('topProgressCharts');top.replaceChildren();
+    chartSizes.disconnect();const top=$('topProgressCharts');top.replaceChildren();
 names.slice(0,5).forEach((name,i)=>{const card=growthCard(name,counts.get(name));const tag=document.createElement('span');tag.className='growth-rank';tag.textContent=(i+1)+'位';card.prepend(tag);top.appendChild(card);});
     // Exercises added with + follow the five most frequent ones, until they are taken out again.
     const others=names.slice(5),added=addedCharts().filter(name=>others.includes(name));
