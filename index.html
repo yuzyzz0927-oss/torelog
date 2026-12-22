@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0n">
+  <meta name="torelog-build" content="20261222-v1.0o">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -645,10 +645,12 @@ window.torelogSettings=(()=>{
     const reps=readReps(value);
     input.setCustomValidity(value!==''&&(!Number.isInteger(reps)||reps<1||reps>1000)?'回数は1〜1000の整数で入力してね':'');
   }
+  let selectFilledUntil=0;
   function moveSetCaretToEnd(input){
     if(input.dataset.composing)return;
     const end=input.value.length;
-    input.setSelectionRange(end,end);
+    // Last time's numbers were just filled in under the finger: select them so typing replaces them.
+    input.setSelectionRange(Date.now()<selectFilledUntil?0:end,end);
   }
   function clearSetInput(input){
     if(input.value==='')return;
@@ -1034,7 +1036,11 @@ updatePrevious();renderExtras();
   function setSelectedParts(v){const p=(Array.isArray(v)?v:[v]).map(x=>x==='背'?'背中':x==='腹'?'お腹':x);document.querySelectorAll('#partButtons .part-button').forEach(b=>b.setAttribute('aria-pressed',String(p.includes(b.dataset.part))))}
   $('partButtons').addEventListener('click',e=>{const b=e.target.closest('.part-button');if(!b)return;setSelectedParts(b.getAttribute('aria-pressed')==='true'?[]:[b.dataset.part]);showSuggestionsForPart=getSelectedParts().length>0;refreshExerciseSuggestions();});
   let activeSession=null,startedAt=0,monthOffset=0,historyMonthOffset=0,historySelectedDate=japanDate();
-  function autoFillPrevious(){if($('editingId').value)return;const name=$('exercise').value.trim(),date=$('date').value;updatePrevious();if(!name)return;const typed=Array.from(setList.children).some(r=>r.querySelector('.set-weight').value!==''||r.querySelector('.set-reps').value!=='');if(typed)return;const p=previousRecord(name,date);if(!p)return;setList.replaceChildren();p.setsData.forEach(v=>addSetRow(v.weight,v.reps));const parts=partsForExercise(p);if(parts.length&&!parts.includes(getSelectedParts()[0]))setSelectedParts([entryParts(p).find(v=>parts.includes(v))||parts[0]]);notify(p.date===date?'今日の記録を入れたよ':'前回の重量・回数を入れたよ');}
+  function autoFillPrevious(){if($('editingId').value)return;const name=$('exercise').value.trim(),date=$('date').value;updatePrevious();if(!name)return;const typed=Array.from(setList.children).some(r=>r.querySelector('.set-weight').value!==''||r.querySelector('.set-reps').value!=='');if(typed)return;const p=previousRecord(name,date);if(!p)return;
+    // Fill the first row in place: rebuilding it would drop the box that was just tapped and close the keyboard.
+    const first=setList.firstElementChild,[v0,...others]=p.setsData,w0=first.querySelector('.set-weight'),r0=first.querySelector('.set-reps');
+    while(first.nextSibling)first.nextSibling.remove();w0.value=v0.weight===0?BW:v0.weight;r0.value=v0.reps;syncWeight(w0);syncReps(r0);renumberSets();refreshPreview();others.forEach(v=>addSetRow(v.weight,v.reps));selectFilledUntil=Date.now()+600;
+    const parts=partsForExercise(p);if(parts.length&&!parts.includes(getSelectedParts()[0]))setSelectedParts([entryParts(p).find(v=>parts.includes(v))||parts[0]]);notify(p.date===date?'今日の記録を入れたよ':'前回の重量・回数を入れたよ');}
   setList.addEventListener('input',e=>{if(e.target.matches('.set-weight,.set-reps')&&!startedAt){startedAt=Date.now();activeSession=activeSession||'session-'+Date.now()}});
 
   function progressSeries(name){
