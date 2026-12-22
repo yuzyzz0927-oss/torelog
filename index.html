@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0p">
+  <meta name="torelog-build" content="20261222-v1.0r">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -173,10 +173,6 @@ body{background:radial-gradient(ellipse at 12% 8%,#ff2bbd9c 0%,transparent 30%),
 .cal-help{color:#d5caef;font-size:12px;margin:12px 0 8px}
 .custom-calendar-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:10px}
 .custom-calendar-parts .part-button{width:100%;padding:8px;min-height:50px;height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.4;font-size:13px}
-.custom-part-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px;border:1px dashed #919b80;border-radius:8px}
-.custom-part-form input[type=text]{min-width:155px;flex:1;padding:10px;border-radius:6px;background:#18201b;color:white;border:1px solid #9ba696;font-size:16px}
-.custom-part-form label{display:flex;align-items:center;gap:5px}
-.custom-part-form button{padding:10px;border-radius:6px;background:#d9ff43;color:#111;border:0;font-weight:bold}
 .calendar-parts .part-button{min-height:55px;border-width:2px}
 .calendar-reset-row{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:12px}
 .calendar-reset-row button{border:2px solid #bbb;border-radius:7px;padding:11px 15px;background:#303335;color:#fff;font-weight:800;cursor:pointer}
@@ -274,20 +270,9 @@ body{background:#0a0b0c!important;color:#f5f5f3;font-family:Impact,"Arial Narrow
 .calendar-reset-row span{flex:1 1 170px}
 .custom-calendar-parts{width:100%}
 #customCalendarParts{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:12px}
-#customPartForm.custom-part-form{display:flex;flex-direction:column;align-items:stretch;gap:11px;padding:16px;margin-top:16px;border:1px solid #69786a;border-radius:12px;background:#1b2520}
-.custom-form-title{font-size:16px;font-weight:900;color:#f2f9ef}
-.custom-form-fields{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:12px;align-items:end;width:100%}
-.custom-form-fields label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;color:#dde9dc;min-width:0}
-#customPartName{width:100%;min-width:0;min-height:46px;box-sizing:border-box;padding:10px;font-size:16px}
-#customPartColor{display:block;width:100%;height:46px;min-width:0;padding:3px;background:#101812;border:1px solid #8d9d8e;border-radius:7px}
-#customPartForm .custom-save-button{display:block;width:100%;min-height:46px;border-radius:8px;background:#d9ff43;color:#131912;font-size:15px;font-weight:900}
-.custom-form-note{font-size:12px;line-height:1.5;color:#cbd9c7;margin:0}
 .calendar-reset-row{display:flex!important;align-items:center;gap:12px;flex-wrap:wrap;width:100%;padding:12px;margin-top:18px;border:1px solid #6b736f;border-radius:10px;background:#202522}
 .calendar-reset-row button{min-height:44px;flex:none}
 .calendar-reset-row span{flex:1 1 165px;line-height:1.5}
-@media(max-width:360px){
-  .custom-form-fields{grid-template-columns:minmax(0,1fr) 90px;gap:8px}
-}
 .date-line,.date-heading{width:100%;display:block}
 .date-line .date-heading{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(74px,.9fr) minmax(82px,1.05fr);align-items:center;gap:9px}
 .date-line .date-picker{width:100%!important;max-width:none!important;height:auto!important;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;display:flex!important;flex-direction:column;align-items:stretch;overflow:visible}
@@ -473,7 +458,6 @@ body,.card h3{letter-spacing:0}
 .main-calendar #calTitle{order:-1;margin-right:auto;font-size:28px;font-weight:800;line-height:1.1}
 .cal-year{font-size:14px;font-weight:600;color:#b9bcb9;margin-right:6px}
 .main-calendar .cal-grid button{min-height:50px;font-size:17px}
-.main-calendar .cal-key{justify-content:space-between;gap:6px 8px}
 .main-calendar .paint-tools{margin-top:12px;border:0}
 .main-calendar .paint-tools summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 12px;border-radius:5px;background:#232628;color:#f5f5f3}
 .main-calendar .paint-tools summary::-webkit-details-marker{display:none}
@@ -494,6 +478,25 @@ body,.card h3{letter-spacing:0}
 .draft-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid #caff37;border-radius:8px;font-size:13px;color:#e9ece9}
 .draft-notice[hidden]{display:none}
 .draft-notice button{flex:none}
+.key-row{display:flex;align-items:flex-end;gap:8px;margin-top:10px}
+.key-row .cal-key{flex:1;min-width:0;min-height:44px;margin:0;align-content:center;gap:8px clamp(5px,2.4vw,12px)}
+.cal-key span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:360px){.key-row .cal-key{column-gap:4px}.key-row .cal-key i{width:9px;height:9px;margin-right:2px}}
+.add-part{flex:none;width:44px;height:44px;padding:0;border:1.5px solid #d9ff43;border-radius:50%;background:transparent;color:#d9ff43;font-size:22px;font-weight:800;line-height:1}
+.part-dialog{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:14vh 16px 16px;background:#000c;overflow-y:auto}
+.part-dialog[hidden]{display:none}
+.part-sheet{width:100%;max-width:400px;padding:20px 18px;border:1px solid #34383a;border-radius:10px;background:#161819}
+.part-sheet h3{margin:0 0 14px;font-size:20px;font-weight:900}
+.part-sheet #customPartName{width:100%;min-height:52px;padding:12px 14px;border:1px solid #505558;border-radius:6px;background:#0e1011;color:#f5f5f3;font-size:18px;font-weight:700}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:10px;margin:16px 0 4px;justify-items:center}
+.swatch{position:relative;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--c);cursor:pointer}
+.swatch[aria-pressed="true"],.other-color.chosen{outline:3px solid #fff;outline-offset:3px}
+.other-color{display:grid;place-items:center;background:conic-gradient(#ff5a4d,#ffd60a,#2ee6a6,#39cfff,#b700ff,#ff5a4d);color:#101411;font-size:12px;font-weight:900}
+.other-color.chosen{background:var(--c)}
+.other-color input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.part-error{min-height:20px;margin:10px 0 6px;font-size:13px;color:#ff9dae}
+.part-actions{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.part-actions button{padding-inline:8px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -544,7 +547,7 @@ body,.card h3{letter-spacing:0}
   </section>
 
   <div id="record-extras">
-  <div class="card main-calendar"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div id="calKey" class="cal-key" aria-label="色の説明"></div><details id="paintTools" class="paint-tools"><summary>自分で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><form id="customPartForm" class="custom-part-form"><div class="custom-form-title">項目を追加</div><div class="custom-form-fields"><label class="custom-name-label">名前<input id="customPartName" type="text" maxlength="50" required placeholder="例：スタジオ・ヨガ" aria-label="追加する項目の名前"></label><label class="custom-color-label">色を選ぶ<input id="customPartColor" type="color" value="#95613d" aria-label="追加する項目の色"></label></div><button class="custom-save-button" type="submit">追加</button></form><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
+  <div class="card main-calendar"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div class="key-row"><div id="calKey" class="cal-key" aria-label="色の説明"></div><button type="button" id="openPartDialog" class="add-part" aria-label="自分の項目を追加" aria-haspopup="dialog">＋</button></div><details id="paintTools" class="paint-tools"><summary>自分で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
   <div class="card volume-summary-card">
       <h3>総重量</h3><div class="volume-summary">
         <div class="volume-summary-item"><div class="volume-summary-label" id="todayVolumeLabel">今日</div><strong id="todayVolumeTotal">0 <small>kg</small></strong><div id="todayVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
@@ -559,6 +562,13 @@ body,.card h3{letter-spacing:0}
 <section class="card settings" aria-labelledby="settingsTitle"><h3 id="settingsTitle">設定</h3>
   <label class="setting-row"><span>電撃エフェクト</span><input id="settingZap" class="switch" type="checkbox" role="switch" checked></label>
 </section>
+<div id="partDialog" class="part-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="partDialogTitle"><form id="customPartForm" class="part-sheet" novalidate>
+  <h3 id="partDialogTitle">何を何色で追加しますか？</h3>
+  <input id="customPartName" type="text" maxlength="50" placeholder="例：スタジオ" aria-label="追加する項目の名前" autocomplete="off">
+  <div class="swatches" role="group" aria-label="色"><button type="button" class="swatch" data-color="#ff5a4d" style="--c:#ff5a4d" aria-label="赤" aria-pressed="true"></button><button type="button" class="swatch" data-color="#ffb3d1" style="--c:#ffb3d1" aria-label="桜色" aria-pressed="false"></button><button type="button" class="swatch" data-color="#c68a5b" style="--c:#c68a5b" aria-label="茶" aria-pressed="false"></button><button type="button" class="swatch" data-color="#ffffff" style="--c:#ffffff" aria-label="白" aria-pressed="false"></button><button type="button" class="swatch" data-color="#b8bcc0" style="--c:#b8bcc0" aria-label="グレー" aria-pressed="false"></button><button type="button" class="swatch" data-color="#a8e6ff" style="--c:#a8e6ff" aria-label="水色" aria-pressed="false"></button><button type="button" class="swatch" data-color="#8f9bff" style="--c:#8f9bff" aria-label="藍色" aria-pressed="false"></button><button type="button" class="swatch" data-color="#14b8b0" style="--c:#14b8b0" aria-label="青緑" aria-pressed="false"></button><label class="swatch other-color"><span>ほか</span><input id="customPartColor" type="color" value="#ff5a4d" aria-label="ほかの色を選ぶ"></label></div>
+  <p id="customPartError" class="part-error" role="alert"></p>
+  <div class="part-actions"><button type="button" id="closePartDialog" class="ghost">やめる</button><button type="submit" class="primary">追加</button></div>
+</form></div>
 <div id="photoViewer" class="photo-viewer" hidden role="dialog" aria-modal="true" aria-label="写真"><img id="photoViewerImg" alt=""><div class="photo-viewer-bar"><button type="button" id="photoDelete" class="photo-viewer-btn danger">削除</button><button type="button" id="photoClose" class="photo-viewer-btn">閉じる</button></div></div>
 
 </main>
@@ -1115,13 +1125,38 @@ updatePrevious();renderExtras();
       box.appendChild(button);
     });
   }
+  // Add a calendar item: opened with the + under the calendar, asks only for a name and a color.
+  function choosePartColor(color,other=false){
+    $('customPartColor').value=color;const label=document.querySelector('.other-color');label.classList.toggle('chosen',other);label.style.setProperty('--c',color);
+    document.querySelectorAll('.swatch[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(!other&&b.dataset.color===color)));
+  }
+  function closePartDialog(){$('partDialog').hidden=true;$('openPartDialog').focus();}
+  $('openPartDialog').addEventListener('click',()=>{
+    $('customPartName').value='';$('customPartError').textContent='';
+    // Start from a color that no item uses yet.
+    const swatches=[...document.querySelectorAll('.swatch[data-color]')].map(b=>b.dataset.color);
+    choosePartColor(swatches.find(c=>!customParts.some(p=>p.color.toLowerCase()===c))||swatches[0]);
+    $('partDialog').hidden=false;$('customPartName').focus();
+  });
+  $('closePartDialog').addEventListener('click',closePartDialog);
+  $('partDialog').addEventListener('click',e=>{if(e.target===$('partDialog'))closePartDialog();const b=e.target.closest('.swatch[data-color]');if(b)choosePartColor(b.dataset.color);});
+  $('partDialog').addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closePartDialog();return;}
+    if(e.key!=='Tab')return;
+    const items=[...$('partDialog').querySelectorAll('button,input')],edge=e.shiftKey?items[0]:items[items.length-1];
+    if(document.activeElement===edge){e.preventDefault();(e.shiftKey?items[items.length-1]:items[0]).focus();}
+  });
+  $('customPartColor').addEventListener('input',e=>choosePartColor(e.target.value,true));
   $('customPartForm').addEventListener('submit',e=>{
-    e.preventDefault();const name=$('customPartName').value.trim(),color=$('customPartColor').value;
-    if(!name)return;
-    if(customParts.some(p=>p.name===name)){notify('その名前はすでに追加されているよ');return;}
+    e.preventDefault();const name=$('customPartName').value.trim(),color=$('customPartColor').value,fail=text=>{$('customPartError').textContent=text;$('customPartName').focus();};
+    if(!name){fail('名前を入れてね');return;}
+    if(VALID_PARTS.includes(name)||['背','腹'].includes(name)||customParts.some(p=>p.name===name)){fail('その名前はもうあるよ');return;}
     const item={id:'custom:'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),name,color};
-    customParts.push(item);if(!saveCustomParts()){customParts.pop();return;}
-    $('customPartName').value='';drawCustomButtons();drawCalendar();drawHistory();notify(name+'を追加したよ');
+    customParts.push(item);if(!saveCustomParts()){customParts.pop();fail('保存できませんでした。端末の空き容量を確認してね');return;}
+    // Ready to paint with the new item straight away.
+    calendarResetMode=false;$('calendarResetMode').setAttribute('aria-pressed','false');
+    calendarSelectedParts.clear();calendarSelectedParts.add(item.id);document.querySelectorAll('#calendarPartButtons [data-part]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    $('paintTools').open=true;drawCustomButtons();drawCalendar();drawHistory();closePartDialog();notify(name+'を追加したよ。日付を押すと塗れるよ');
   });
   const calendarSelectedParts=new Set();
    let calendarResetMode=false;
