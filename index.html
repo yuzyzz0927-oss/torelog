@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.0y">
+  <meta name="torelog-build" content="20261222-v1.1a">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -500,10 +500,13 @@ body,.card h3{letter-spacing:0}
 .part-button[data-custom]{grid-column:span 2;padding:5px 6px;font-size:15px;line-height:1.25}
 .part-button[data-custom] span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .part-button[data-custom][aria-pressed="true"]{background:var(--c);color:var(--ink)}
-.exercise-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.exercise-field .exercise-heading{margin-left:calc(50% + 4px)}
-.cardio-toggle{min-height:62px;padding:8px;border:1.5px solid #5a6063;border-radius:10px;background:#252729;color:#f1f3f0;font-size:15px;font-weight:900;line-height:1.35;word-break:keep-all}
-#workoutForm.cardio .cardio-toggle{border-color:#d9ff43;color:#d9ff43}
+.exercise-row{display:grid;gap:8px}
+.cardio-toggle[hidden]{display:none}
+#workoutForm:not(.split) textarea#exercise{padding-inline:16px;font-size:20px;line-height:1.2}
+#workoutForm.split .exercise-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+#workoutForm.split .exercise-heading{margin-left:calc(50% + 4px)}
+.cardio-toggle{min-height:62px;padding:5px 10px;border:2px solid var(--lime);border-radius:10px;background:#14170f;color:#caff37;box-shadow:0 0 0 1px #caff3722,0 0 16px #caff3730;font-size:17px;font-weight:900;line-height:1.4;letter-spacing:inherit;text-align:left;word-break:keep-all}
+.cardio-toggle[aria-pressed="true"]{background:#d9ff43;color:#121212}
 #workoutForm.cardio .sets-head,#workoutForm.cardio .set-list,#workoutForm.cardio .add-set{display:none}
 .minutes-field{margin-top:18px}
 .minutes-field[hidden]{display:none}
@@ -548,7 +551,7 @@ body[data-active-tab="history"] .settings,body[data-active-tab="analysis"] .sett
         <div class="fields">
           <div id="dayPhotoSection" class="field wide day-photo" hidden><div class="day-photo-head"><span id="dayPhotoHeading" class="part-heading">📸 今日の写真</span></div><div id="dayPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div>
           <div class="field wide"><span class="part-heading">部位</span><div id="partButtons" class="part-buttons" role="group" aria-label="鍛えた部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button></div></div>
-          <div class="field wide exercise-field"><label for="exercise" class="part-heading exercise-heading">種目</label><div class="exercise-row"><button type="button" id="cardioToggle" class="cardio-toggle">スタジオ・<wbr>コアの場合</button><textarea id="exercise" rows="1" maxlength="48" placeholder="＋ 種目を入力" aria-label="種目名" autocomplete="off" enterkeyhint="done" aria-controls="exerciseSuggestions" aria-expanded="false" required></textarea></div><div id="exerciseSuggestions" class="exercise-suggestions" role="listbox" aria-label="過去の種目候補" hidden></div></div>
+          <div class="field wide exercise-field"><label for="exercise" class="part-heading exercise-heading">種目</label><div class="exercise-row"><button type="button" id="cardioToggle" class="cardio-toggle" aria-pressed="false" hidden>スタジオ・<wbr>コアの場合</button><textarea id="exercise" rows="1" maxlength="48" placeholder="＋ 種目を入力" aria-label="種目名" autocomplete="off" enterkeyhint="done" aria-controls="exerciseSuggestions" aria-expanded="false" required></textarea></div><div id="exerciseSuggestions" class="exercise-suggestions" role="listbox" aria-label="過去の種目候補" hidden></div></div>
           
         </div>
         <div id="draftNotice" class="draft-notice" role="status" hidden><span id="draftNoticeText"></span><button type="button" id="draftDiscard" class="ghost tiny">入力を消す</button></div>
@@ -1094,7 +1097,9 @@ updatePrevious();renderExtras();
   function syncEntryMode(){
     const item=selectedCustomPart(),exercise=$('exercise');
     $('workoutForm').classList.toggle('cardio',cardio);$('minutesField').hidden=!cardio;$('minutes').disabled=!cardio;
-    $('cardioToggle').textContent=cardio?'筋トレに戻す':'スタジオ・\u200bコアの場合';
+    // The switch is offered only for items added with +; the original parts keep the full-width exercise field.
+    const split=!!item||cardio;$('cardioToggle').hidden=!split;$('workoutForm').classList.toggle('split',split);fitExercise();
+    $('cardioToggle').setAttribute('aria-pressed',String(cardio));
     // Disabled fields are left out of the form check, so hidden ones never block saving.
     setList.querySelectorAll('.set-weight,.set-reps').forEach(input=>{input.disabled=cardio;});
     exercise.required=!item;exercise.placeholder=item?item.name:cardio?'例：ランニング':'＋ 種目を入力';if(item)exercise.setCustomValidity('');
