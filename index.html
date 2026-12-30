@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20261222-v1.2f">
+  <meta name="torelog-build" content="20261230-v1.2f-message">
   <title>筋トレログ | 筋トレ記録アプリ</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -718,6 +718,40 @@ html[data-look="winter"][data-zap="off"] .snow{display:none}
 @keyframes pressArm{0%,20%,85%,100%{transform:scaleY(.28)}42%,65%{transform:scaleY(1)}}
 @keyframes pressBar{0%,20%,85%,100%{transform:translateY(37px)}42%,65%{transform:none}}
 @media(prefers-reduced-motion:reduce){.look-first{transition:none}.look-new *{animation:none!important}}
+/* messages to the developer */
+.mail-open{position:relative;width:100%;margin-top:10px;min-height:52px;font-size:16px;font-weight:800;color:var(--w-ink,#f5f5f3)}
+.mail-news{display:block;width:100%;min-height:50px;margin:0 0 12px;padding:8px 14px;border:0;border-radius:10px;background:var(--w-ac-b,#d9ff43);color:var(--w-on,#101411);font-size:16px;font-weight:900}
+.mail-news[hidden],.mail-open[hidden],.mail [hidden]{display:none}
+.mail-open b{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:12px;background:var(--w-ac-b,#d9ff43);color:var(--w-on,#101411);font-size:13px}
+.mail{position:fixed;inset:0;z-index:40;overflow-y:auto;overscroll-behavior:contain;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));background:var(--w-g,#0b0c0c);color:var(--w-ink,#f5f5f3)}
+.mail[hidden]{display:none}
+.mail>div{max-width:560px;margin:auto}
+.mail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.mail-head h2{margin:0;font-size:21px;line-height:1.3}
+.mail-head button{flex:none;min-height:44px;padding:0 14px}
+.mail h3{margin:28px 0 10px;font-size:17px}
+.mail-lead{margin:18px 0 8px;font-size:15px;font-weight:800}
+.mail-kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mail-kinds button{min-height:50px;padding:6px;border:1.5px solid var(--w-l,#505558);border-radius:8px;background:var(--w-c,#17191a);color:var(--w-ink,#f5f5f3);font-size:15px;font-weight:800}
+.mail-kinds button[aria-pressed="true"]{border-color:var(--w-ac-b,#d9ff43);background:var(--w-ac-b,#d9ff43);color:var(--w-on,#101411)}
+.mail textarea,.mail input{display:block;width:100%;padding:13px;border:1px solid var(--w-l,#505558);border-radius:8px;background:var(--w-in,#0e1011);color:var(--w-ink,#f5f5f3);font-size:16px;line-height:1.6}
+.mail textarea{min-height:140px;resize:vertical}
+.mail .mail-item textarea{min-height:84px;margin-top:10px}
+.mail input{margin-bottom:10px}
+.mail-note{margin:10px 0 14px;font-size:13px;line-height:1.7;color:var(--w-sub,#b9bcb9)}
+.mail .primary{width:100%;min-height:54px;font-size:17px}
+.mail-status{min-height:1.6em;margin:10px 0 0;font-size:15px;font-weight:700;color:var(--w-ac-t,#d9ff43)}
+.mail-status.bad{color:#ff9dae}
+.mail-item{margin-bottom:12px;padding:14px;border:1px solid var(--w-l,#34383a);border-radius:10px;background:var(--w-c,#17191a)}
+.mail-item p{margin:8px 0 0;font-size:16px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.mail-meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--w-sub,#b9bcb9)}
+.mail-meta strong{color:var(--w-ac-t,#d9ff43)}
+.mail-meta button{margin-left:auto;min-height:44px;padding:0 10px;border:0;background:transparent;color:var(--w-sub,#b9bcb9);font-size:13px;text-decoration:underline}
+.mail-reply{margin-top:12px;padding:10px 12px;border-left:4px solid var(--w-ac-b,#d9ff43);border-radius:4px;background:var(--w-in,#0e1011)}
+.mail-reply p{margin-top:4px}
+.mail-reply span{font-size:13px;font-weight:800;color:var(--w-ac-t,#d9ff43)}
+.mail-item .primary{min-height:48px;margin-top:8px;font-size:15px}
+.mail-owner{display:block;margin:34px auto 0;min-height:44px;padding:0 12px;border:0;background:transparent;color:var(--w-sub,#b9bcb9);font-size:13px;text-decoration:underline}
 /* look switch in the settings card */
 .look-toggle{width:100%;margin-top:10px;min-height:52px;padding-inline:6px;white-space:nowrap;font-size:min(16px,4.3vw);font-weight:800;color:var(--w-ink,#f5f5f3)}
 </style>
@@ -732,6 +766,7 @@ html[data-look="winter"][data-zap="off"] .snow{display:none}
 </svg>
 <main class="page">
   <h1 class="app-name">筋トレログ</h1>
+  <button type="button" id="mailNews" class="mail-news" aria-haspopup="dialog" hidden></button>
   <nav class="tabs" aria-label="画面を選択"><button class="tab active" data-tab="record" aria-current="page" type="button"><span class="tab-icon" aria-hidden="true">＋</span>記録する</button><button class="tab" data-tab="history" type="button"><span class="tab-icon" aria-hidden="true">▦</span>履歴</button><button class="tab" data-tab="analysis" type="button"><span class="tab-icon" aria-hidden="true">↗</span>分析</button></nav>
   <section id="record" class="panel active" aria-label="記録する">
     <div class="date-line"><div class="wild" aria-hidden="true"><svg class="owl" viewBox="0 0 76 62"><path fill="#2b2f58" d="M76 62V20C71 30 70 38 70 44 58 42 42 41 24 45L23 48C42 46 58 47 69 51L68 62Z"/><path fill="#eaf3ff" d="M71 41C58 38.5 42 38.5 24 44.5 42 42.5 58 43.5 70 46Z"/><path fill="#8d6b52" d="M31 26C31 16 37 11 44 11S57 16 57 26C57 36 52 42 44 42S31 36 31 26Z"/><path fill="#f3e6d2" d="M36 29C38 25 50 25 52 29 52 36 49 40 44 40S36 36 36 29Z"/><path fill="none" stroke="#b99878" stroke-width="1.3" stroke-linecap="round" d="M40 31l1.5 1.5L43 31M45 31l1.5 1.5L48 31M42.5 35l1.5 1.5 1.5-1.5"/><path fill="#6d503c" d="M31 24C29 31 31 37 35 39 34 34 34 29 34 24ZM57 24C59 31 57 37 53 39 54 34 54 29 54 24Z"/><g class="face"><path fill="#8d6b52" d="M31.5 20C31 15 32 11 32 7L38 10.5C42 9.5 46 9.5 50 10.5L56 7C56 11 57 15 56.5 20 55 27 33 27 31.5 20Z"/><circle cx="38.5" cy="18.5" r="5.6" fill="#f3e6d2"/><circle cx="49.5" cy="18.5" r="5.6" fill="#f3e6d2"/><circle cx="38.9" cy="18.5" r="3.5" fill="#ffc94d"/><circle cx="49.1" cy="18.5" r="3.5" fill="#ffc94d"/><circle cx="39.1" cy="18.5" r="2" fill="#1b1c2c"/><circle cx="48.9" cy="18.5" r="2" fill="#1b1c2c"/><circle class="lid" cx="38.5" cy="18.5" r="4.2" fill="#a98568"/><circle class="lid" cx="49.5" cy="18.5" r="4.2" fill="#a98568"/><path fill="#e59a3c" d="M42.3 20.5h3.4L44 24.5Z"/></g><path fill="none" stroke="#e59a3c" stroke-width="1.7" stroke-linecap="round" d="M40 41v2M42.5 41v2.3M46 41v2.3M48.5 41v2"/></svg><div class="ground"></div><svg class="rabbit" viewBox="0 0 34 34"><g><g class="ears"><path fill="#dfeafa" d="M21 14C17 8 15 2 18 1 21 0 24 7 24 13Z"/><path fill="#fff" d="M24 13C22 7 22 0 25 0 28.5 0 28.5 8 27 13Z"/><path fill="#ffc4d2" d="M25 11C24 7 24 3 25.2 3 26.7 3 26.7 8 26.2 11Z"/></g><circle cx="4" cy="24" r="3.6" fill="#fff"/><path fill="#fff" d="M4 26C4 18 11 14 17 16 23 18 25 24 23 31L8 32.5C5 32 4 29 4 26Z"/><path fill="#d5e3f6" d="M8 32.8C7 28 11 25 15 27 17 28 18 31 19 32.8Z"/><path fill="#fff" d="M21 26h4.5l1 6.8H21Z"/><path fill="#fff" d="M18 17C18 12 22 10.5 26 11.5 30 12.5 32.5 15.5 32 18.5 31.5 21.5 27 22.5 23.5 22 20 21.5 18 20 18 17Z"/><circle cx="27" cy="15.8" r="1.4" fill="#1b1c2c"/><circle cx="32" cy="17.7" r="1.1" fill="#ff9db3"/></g></svg><svg class="bear" viewBox="-22 0 124 96"><g class="body"><ellipse cx="25" cy="90" rx="11" ry="5.5" fill="#fff"/><ellipse cx="55" cy="90" rx="11" ry="5.5" fill="#fff"/><path fill="#fff" d="M14 70C14 54 24 47 40 47S66 54 66 70C66 85 58 92 40 92S14 85 14 70Z"/><ellipse cx="40" cy="73" rx="16" ry="15" fill="#e3ecf9"/><ellipse cx="23" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><ellipse cx="57" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><svg class="bear-head" x="15" y="14" width="50" height="43.75" viewBox="0 0 48 42" overflow="visible"><use href="#headBear" width="48" height="42"/><path class="crown" fill="#ffd34d" stroke="#e0a21c" stroke-width=".8" d="M12 5 10-9l8 6 6-9 6 9 8-6-2 14Z"/></svg></g><g class="arm" fill="none" stroke-linecap="round"><path stroke="#b9cbe6" stroke-width="11.5" d="M19 60 5 19M61 60 75 19"/><path stroke="#fff" stroke-width="9.5" d="M19 60 5 19M61 60 75 19"/></g><g class="bar"><rect x="-20" y="14" width="120" height="3.6" rx="1.8" fill="#dbe6f5"/><rect x="-16" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="-9.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><rect x="89.5" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="84.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><g fill="#fff" stroke="#b9cbe6"><circle cx="5" cy="16" r="6.2"/><circle cx="75" cy="16" r="6.2"/></g></g></svg><svg class="fox" viewBox="0 0 66 40"><g><g fill="#7a3f2a"><path class="leg b" d="M22 24h4.5l-.6 13h-3.4Z"/><path class="leg a" d="M43 24h4.5l-.6 13h-3.4Z"/></g><path class="tail" fill="#ee8a4a" d="M18 21C12 11 2 9 1 17 0 25 10 29 18 26Z"/><path class="tail" fill="#fff" d="M6.5 12C3 12 1 14 1 17c0 4 2.5 6.5 5.5 8 1-3 .3-4.5 1.5-6.5-1.5-2-1.2-4.5-1.5-6.5Z"/><path fill="#ee8a4a" d="M14 21C17 13 30 14 41 13L50 18 47 27C38 30 24 30 17 28 14 27 13 24 14 21Z"/><path fill="#fff" d="M43 24C45 21 48 20 51 20 51 25 49 28.5 45 28.5 42.5 28.5 42 26 43 24Z"/><g fill="#4d2a22"><path class="leg a" d="M17 24h5l-.7 13.5h-3.6Z"/><path class="leg b" d="M39 25h4.7l-.6 12.5h-3.5Z"/></g><g class="head"><path fill="#ee8a4a" d="M42 17C42 13 43 11 44 9L44.5 2 50 7 55 7 60 2.5 60 10C61 13 63 15 65.5 17 62 21 57 22.5 52 22.5 46 22.5 42 21 42 17Z"/><path fill="#fff" d="M49 22.3C51 18.5 55 17.5 58 17.5 61 17.5 63 16.5 65.5 17 62 21 57 23 49 22.3Z"/><path fill="#4d2a22" d="M45.3 4.5 48.5 7.3 45.6 8.5ZM59.3 5 56.5 7.5 59.3 8.5Z"/><circle cx="65" cy="16.9" r="1.5" fill="#1b1c2c"/><circle cx="57" cy="13.3" r="1.5" fill="#1b1c2c"/></g></g></svg></div><div class="date-heading"><div class="logo logo-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="38" height="38" fill="#caff37"><rect x="4" y="17" width="5" height="14" rx="1.5"/><rect x="10" y="12" width="7" height="24" rx="2"/><rect x="17" y="22" width="14" height="4" rx="1"/><rect x="31" y="12" width="7" height="24" rx="2"/><rect x="39" y="17" width="5" height="14" rx="1.5"/></svg></div><div class="date-picker"><span id="dateDisplay" aria-hidden="true"></span><label class="calendar-change">日付を変更<input id="date" type="date" required aria-label="トレーニング日"></label></div></div></div>
@@ -793,6 +828,7 @@ html[data-look="winter"][data-zap="off"] .snow{display:none}
 <section class="card settings" aria-labelledby="settingsTitle"><h3 id="settingsTitle">設定</h3>
   <label class="setting-row"><span id="settingZapLabel">電撃エフェクト</span><input id="settingZap" class="switch" type="checkbox" role="switch" checked></label>
   <button type="button" id="lookToggle" class="ghost look-toggle">ウィンターナイトバージョンを使う</button>
+  <button type="button" id="mailOpen" class="ghost mail-open" aria-haspopup="dialog" hidden>開発者Yにメッセージ</button>
 </section>
 <div id="partDialog" class="part-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="partDialogTitle"><form id="customPartForm" class="part-sheet" novalidate>
   <h3 id="partDialogTitle">何を何色で追加しますか？</h3>
@@ -816,6 +852,26 @@ html[data-look="winter"][data-zap="off"] .snow{display:none}
   <button type="button" class="look-card" data-first="winter"><span class="pic" aria-hidden="true"><svg class="bear" viewBox="-22 0 124 96"><g class="body"><ellipse cx="25" cy="90" rx="11" ry="5.5" fill="#fff"/><ellipse cx="55" cy="90" rx="11" ry="5.5" fill="#fff"/><path fill="#fff" d="M14 70C14 54 24 47 40 47S66 54 66 70C66 85 58 92 40 92S14 85 14 70Z"/><ellipse cx="40" cy="73" rx="16" ry="15" fill="#e3ecf9"/><ellipse cx="23" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><ellipse cx="57" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><svg class="bear-head" x="15" y="14" width="50" height="43.75" viewBox="0 0 48 42" overflow="visible"><use href="#headBear" width="48" height="42"/><path class="crown" fill="#ffd34d" stroke="#e0a21c" stroke-width=".8" d="M12 5 10-9l8 6 6-9 6 9 8-6-2 14Z"/></svg></g><g class="arm" fill="none" stroke-linecap="round"><path stroke="#b9cbe6" stroke-width="11.5" d="M19 60 5 19M61 60 75 19"/><path stroke="#fff" stroke-width="9.5" d="M19 60 5 19M61 60 75 19"/></g><g class="bar"><rect x="-20" y="14" width="120" height="3.6" rx="1.8" fill="#dbe6f5"/><rect x="-16" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="-9.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><rect x="89.5" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="84.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><g fill="#fff" stroke="#b9cbe6"><circle cx="5" cy="16" r="6.2"/><circle cx="75" cy="16" r="6.2"/></g></g></svg><span class="day"></span></span><span class="go">ウィンターナイトバージョンを使う</span></button></div>
   <button type="button" class="look-card" data-first="now"><span class="pic" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMax meet"><path d="M180 58 162 84 188 90 158 122 176 126 166 150M188 90 214 104 204 116 232 134M162 84 132 92 140 104 104 122M46 74 34 96 52 100 36 128 48 132 42 150M52 100 74 116M312 70 326 94 306 100 324 126 312 130 320 150M306 100 284 118"/></svg><span class="day"></span></span><span class="go">いつものトレログ</span></button>
   <p>どちらもいつでも切り替えられます</p>
+</div></div>
+<div id="mail" class="mail" hidden role="dialog" aria-modal="true" aria-labelledby="mailTitle"><div>
+  <div class="mail-head"><h2 id="mailTitle" tabindex="-1">開発者Yにメッセージ</h2><button type="button" id="mailClose" class="ghost">閉じる</button></div>
+  <form id="mailForm" novalidate>
+    <p class="mail-lead" id="mailKindLabel">どんな内容？</p>
+    <div id="mailKinds" class="mail-kinds" role="group" aria-labelledby="mailKindLabel"></div>
+    <p class="mail-lead"><label for="mailText">メッセージ</label></p>
+    <textarea id="mailText" maxlength="500" placeholder="ここに書いてね"></textarea>
+    <p class="mail-note">開発者Yだけに届き、返事はこの画面で読めます。<br>送られるのは、ここに書いた文と種類、返事を届けるための番号です。筋トレの記録は送られません。<br>名前、住所、電話番号などは書かないでください。</p>
+    <button type="submit" id="mailSend" class="primary">送る</button>
+  </form>
+  <form id="mailLogin" hidden novalidate>
+    <p class="mail-note">ここは開発者Yだけの入口です。</p>
+    <input id="mailAddress" type="email" autocomplete="username" autocapitalize="off" placeholder="メールアドレス" aria-label="メールアドレス">
+    <input id="mailPassword" type="password" autocomplete="current-password" placeholder="パスワード" aria-label="パスワード">
+    <button type="submit" class="primary">開く</button>
+  </form>
+  <p id="mailStatus" class="mail-status" role="status"></p>
+  <div id="mailList"></div>
+  <button type="button" id="mailOwner" class="mail-owner">開発者用</button>
 </div></div>
 <div id="cheer" class="cheer" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1800,6 +1856,181 @@ updatePrevious();renderExtras();
 })();
 </script>
 
+<script>
+/* Messages to the developer, kept in Cloud Firestore. Nothing is sent until someone sends a message.
+   MAIL only says which mailbox to use; it does not let anyone read it. Who may read is decided on the
+   server by firestore.rules. While MAIL is empty the whole feature stays hidden. */
+(()=>{
+  'use strict';
+  const MAIL={key:'',project:''};
+  if(!MAIL.key||!MAIL.project)return;
+  const KINDS=['筋トレの悩み','要望','ご意見','追加してほしい機能'],PER_DAY=5;
+  const DB=`projects/${MAIL.project}/databases/(default)/documents`,API='https://firestore.googleapis.com/v1/';
+  const $=id=>document.getElementById(id),page=document.querySelector('.page');
+  // The developer's sign-in is left out of the torelog.* copy that the iPhone app keeps.
+  const KEYS={sender:'torelog.mail.v1',owner:'torelogOwner.v1'};
+  const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:null;}catch(e){return null;}};
+  const write=(k,v)=>{try{if(v)localStorage.setItem(k,JSON.stringify(v));else localStorage.removeItem(k);return true;}catch(e){return false;}};
+  const state={sender:read(KEYS.sender),owner:read(KEYS.owner)},tokens={};
+  const role=()=>state.owner?'owner':'sender';
+  let kind='',items=[],signingIn=false;
+
+  async function call(url,options={}){
+    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),20000);
+    try{
+      const response=await fetch(url,{...options,signal:stop.signal}),body=await response.json().catch(()=>({}));
+      if(!response.ok){const info=(Array.isArray(body)?body[0]:body)?.error;throw Object.assign(new Error(info?.message||'http'),{status:response.status});}
+      return body;
+    }finally{clearTimeout(timer);}
+  }
+  const post=(url,data,token)=>call(url,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});
+  const account=(action,data)=>post(`https://identitytoolkit.googleapis.com/v1/accounts:${action}?key=${MAIL.key}`,{...data,returnSecureToken:true});
+  const lostAccount=e=>/USER_NOT_FOUND|USER_DISABLED|TOKEN_EXPIRED|INVALID_REFRESH_TOKEN/.test(e.message);
+
+  async function token(who,fresh){
+    if(!fresh&&tokens[who]?.until>Date.now())return tokens[who].id;
+    const answer=await call(`https://securetoken.googleapis.com/v1/token?key=${MAIL.key}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:state[who].refresh})});
+    tokens[who]={id:answer.id_token,until:Date.now()+3000000};
+    return answer.id_token;
+  }
+  // A nameless sender number is made the first time someone sends, so replies can find their way back.
+  async function senderToken(){
+    if(state.sender?.refresh){
+      try{return await token('sender',true);}catch(e){if(!lostAccount(e))throw e;}
+    }
+    const made=await account('signUp',{}),next={uid:made.localId,refresh:made.refreshToken,seen:{}};
+    if(!write(KEYS.sender,next))throw new Error('storage');
+    state.sender=next;
+    return token('sender',true);
+  }
+  const value=(d,k)=>d.fields?.[k]?.stringValue||'',time=(d,k)=>d.fields?.[k]?.timestampValue||'';
+  const toItem=d=>({name:d.name,kind:value(d,'kind'),text:value(d,'text'),reply:value(d,'reply'),at:time(d,'createdAt'),repliedAt:time(d,'repliedAt')});
+  async function load(){
+    const who=role();if(!state[who]?.refresh)return[];
+    const query={from:[{collectionId:'messages'}]};
+    if(who==='owner'){query.orderBy=[{field:{fieldPath:'createdAt'},direction:'DESCENDING'}];query.limit=200;}
+    else query.where={fieldFilter:{field:{fieldPath:'uid'},op:'EQUAL',value:{stringValue:state.sender.uid}}};
+    const rows=await post(`${API}${DB}:runQuery`,{structuredQuery:query},await token(who));
+    return rows.filter(r=>r.document).map(r=>toItem(r.document)).sort((a,b)=>b.at.localeCompare(a.at));
+  }
+  async function send(text){
+    const id=await senderToken();
+    // The server's own clock names the day, so a wrong clock on the phone does not matter.
+    const day=Math.floor(JSON.parse(atob(id.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).iat/86400);
+    for(let n=0;n<PER_DAY;n++){
+      try{
+        await post(`${API}${DB}:commit`,{writes:[{
+          update:{name:`${DB}/messages/${state.sender.uid}_${day}_${n}`,fields:{uid:{stringValue:state.sender.uid},kind:{stringValue:kind},text:{stringValue:text}}},
+          updateTransforms:[{fieldPath:'createdAt',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]},id);
+        return true;
+      }catch(e){if(e.status!==409&&e.status!==403)throw e;}
+    }
+    return false;
+  }
+  const reply=async(item,text)=>post(`${API}${DB}:commit`,{writes:[{
+    update:{name:item.name,fields:{reply:{stringValue:text}}},updateMask:{fieldPaths:['reply']},
+    updateTransforms:[{fieldPath:'repliedAt',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:true}}]},await token('owner'));
+  const remove=async item=>post(`${API}${DB}:commit`,{writes:[{delete:item.name}]},await token(role()));
+
+  const say=(text,bad)=>{$('mailStatus').textContent=text;$('mailStatus').classList.toggle('bad',!!bad);};
+  const trouble=e=>!navigator.onLine||e.name==='AbortError'||e instanceof TypeError?'つながりませんでした。電波のよいところで、もう一度試してね':e.status===429?'いま混み合っています。明日もう一度試してね':'うまくいきませんでした。少し待ってから、もう一度試してね';
+  const make=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!=null)el.textContent=text;return el;};
+  const day=at=>at?new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'long',day:'numeric'}).format(new Date(at)):'';
+  const waiting=()=>state.owner?items.filter(i=>!i.reply).length:items.filter(i=>i.reply&&state.sender?.seen?.[i.name]!==i.repliedAt).length;
+  function drawButton(){
+    const n=waiting(),b=$('mailOpen');
+    b.textContent=state.owner?'届いたメッセージ':'開発者Yにメッセージ';
+    $('mailNews').hidden=!n;$('mailNews').textContent=state.owner?`メッセージが${n}件届いています`:'開発者Yから返事が来たよ';
+    if(n)b.append(make('b','',state.owner?`${n}件`:'返事が来たよ'));
+  }
+  async function act(button,work,done){
+    button.disabled=true;say('');
+    try{await work();await refresh();say(done);}catch(e){say(trouble(e),true);}
+    button.disabled=false;
+  }
+  function card(item){
+    const box=make('article','mail-item'),meta=make('div','mail-meta'),del=make('button','','消す');
+    del.type='button';del.addEventListener('click',()=>{if(confirm('このメッセージを消しますか？返事も一緒に消えます。'))act(del,()=>remove(item),'消しました');});
+    meta.append(make('strong','',item.kind),make('span','',day(item.at)),del);box.append(meta,make('p','',item.text));
+    if(item.reply){const r=make('div','mail-reply');r.append(make('span','',state.owner?'自分の返事':'開発者Yの返事'),make('p','',item.reply));box.append(r);}
+    else if(state.owner){
+      const text=make('textarea'),go=make('button','primary','返事を送る');text.maxLength=1000;text.placeholder='返事を書く';text.setAttribute('aria-label','返事');go.type='button';
+      go.addEventListener('click',()=>{const t=text.value.trim();if(!t){say('返事を書いてね',true);text.focus();return;}act(go,()=>reply(item,t),'返事を送ったよ');});
+      box.append(text,go);
+    }else box.append(make('p','mail-note','返事を待っています'));
+    return box;
+  }
+  function draw(){
+    const owner=!!state.owner,list=$('mailList');
+    // Keep replies that are still being written when the list is drawn again.
+    const typing=list.contains(document.activeElement)&&document.activeElement.matches('textarea')?document.activeElement:null,typingIn=typing?.closest('.mail-item').dataset.name,caret=typing?.selectionStart;
+    const drafts=new Map([...list.querySelectorAll('.mail-item')].map(el=>[el.dataset.name,el.querySelector('textarea')?.value||'']));
+    $('mailTitle').textContent=owner?'届いたメッセージ':signingIn?'開発者用':'開発者Yにメッセージ';
+    $('mailForm').hidden=owner||signingIn;$('mailLogin').hidden=owner||!signingIn;
+    $('mailOwner').textContent=owner?'開発者用を閉じる（ログアウト）':signingIn?'戻る':'開発者用';
+    list.replaceChildren();
+    if(!signingIn){
+      const groups=owner?[['まだ返事をしていない',items.filter(i=>!i.reply)],['返事をした',items.filter(i=>i.reply)]]:[['送ったメッセージ',items]];
+      for(const [title,group] of groups)if(group.length){list.append(make('h3','',title));for(const item of group){const el=card(item);el.dataset.name=item.name;const t=el.querySelector('textarea');if(t)t.value=drafts.get(item.name)||'';list.append(el);if(t&&item.name===typingIn){t.focus({preventScroll:true});t.setSelectionRange(caret,caret);}}}
+    }
+    drawButton();
+  }
+  async function refresh(){
+    const who=role(),next=await load();if(who!==role())return;
+    // Leave the list alone when nothing is new, so a reply being typed is not interrupted.
+    const changed=JSON.stringify(next)!==JSON.stringify(items);items=next;
+    if(changed&&!$('mail').hidden)draw();
+    drawButton();
+    if(!$('mail').hidden&&who==='sender'&&state.sender&&waiting()){
+      state.sender.seen=Object.fromEntries(items.filter(i=>i.reply).map(i=>[i.name,i.repliedAt]));write(KEYS.sender,state.sender);drawButton();
+    }
+  }
+  async function show(){
+    say(state[role()]?'読み込み中…':'');
+    try{await refresh();say(state.owner&&!items.length?'まだメッセージは届いていません':'');}
+    catch(e){
+      if(state.owner&&(e.status===403||lostAccount(e))){signOut();signingIn=true;draw();say(e.status===403?'開発者Yのアカウントではありません':'もう一度ログインしてね',true);}
+      else say(trouble(e),true);
+    }
+  }
+  function signOut(){state.owner=null;delete tokens.owner;write(KEYS.owner,null);items=[];}
+  function close(){$('mail').hidden=true;page.inert=false;document.body.style.overflow='';signingIn=false;$('mailPassword').value='';$('mailOpen').focus();}
+
+  KINDS.forEach(name=>{const b=make('button','',name);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{kind=name;say('');[...$('mailKinds').children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});$('mailKinds').append(b);});
+  $('mailOpen').hidden=false;drawButton();
+  const open=()=>{$('mail').hidden=false;$('mail').scrollTop=0;page.inert=true;document.body.style.overflow='hidden';draw();$('mailTitle').focus();show();};
+  $('mailOpen').addEventListener('click',open);$('mailNews').addEventListener('click',open);
+  $('mailClose').addEventListener('click',close);
+  $('mail').addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  $('mailForm').addEventListener('submit',async e=>{
+    e.preventDefault();const text=$('mailText').value.trim();
+    if(!kind){say('どんな内容か、上から選んでね',true);return;}
+    if(!text){say('メッセージを書いてね',true);$('mailText').focus();return;}
+    $('mailSend').disabled=true;say('送っています…');
+    try{
+      if(await send(text)){$('mailText').value='';await refresh().catch(()=>{});say('送ったよ。ありがとう！');}
+      else say('送れるのは1日5通までです。明日また送ってね',true);
+    }catch(err){say(err.message==='storage'?'端末の空き容量が足りず、送れませんでした':trouble(err),true);}
+    $('mailSend').disabled=false;
+  });
+  $('mailOwner').addEventListener('click',()=>{
+    if(state.owner){signOut();signingIn=false;draw();show();return;}
+    signingIn=!signingIn;draw();say('');
+  });
+  $('mailLogin').addEventListener('submit',async e=>{
+    e.preventDefault();const button=$('mailLogin').querySelector('button');button.disabled=true;say('');
+    try{
+      const got=await account('signInWithPassword',{email:$('mailAddress').value.trim(),password:$('mailPassword').value});
+      state.owner={refresh:got.refreshToken};write(KEYS.owner,state.owner);tokens.owner={id:got.idToken,until:Date.now()+3000000};
+      items=[];signingIn=false;$('mailPassword').value='';draw();await show();
+    }catch(err){say(err.status===400?'メールアドレスかパスワードが違います':trouble(err),true);}
+    button.disabled=false;
+  });
+  // Only someone who has sent a message, or the developer, asks the server for news.
+  const check=()=>{if(!document.hidden&&state[role()])refresh().catch(()=>{});};
+  check();document.addEventListener('visibilitychange',check);
+})();
+</script>
 <script>
 /* Check the deployed HTML when opened from the Home Screen or brought to the foreground.
    Only the page is reloaded; workout data in localStorage is never cleared. */
