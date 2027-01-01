@@ -507,7 +507,7 @@ body,.card h3{letter-spacing:0}
 .settings{padding:14px 16px;margin-top:22px}
 .settings h3{font-size:15px;color:var(--w-sub,#b9bcb9)}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:16px;font-weight:700;cursor:pointer}
-.setting-row+.setting-row{border-top:1px solid var(--w-l,#34383a)}
+.setting-row[hidden]{display:none}.setting-row+.setting-row{border-top:1px solid var(--w-l,#34383a)}
 .switch{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:52px;height:32px;margin:0;border-radius:16px;background:var(--w-f2,#4a4f52);cursor:pointer;transition:background .15s}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--w-ink,#fff);transition:transform .15s}
 .switch:checked{background:var(--w-ac-b,#d9ff43)}
@@ -841,6 +841,7 @@ html[data-ny="s"][data-look] .wild .lead{left:auto;right:max(14px,calc(50vw - 47
 html[data-ny="s"][data-look] .march .lead{left:auto;right:max(18px,calc(50vw - 460px));width:168px;margin:0;bottom:-10px}
 html[data-ny="s"][data-look] .nyrow{left:max(14px,calc(50vw - 460px));bottom:-10px;width:168px;height:152px}html[data-ny="s"][data-look] .nyrow .ny{width:168px}
 html[data-ny="s"][data-look] .grown .growth-arrow{background:linear-gradient(90deg,#0a3ce0,#0a3ce044)}
+html[data-ny="s"][data-look] .peek{overflow:visible;clip-path:inset(-24px -24px 0)}
 html[data-ny="s"][data-look] .peek .ny[data-c="kuma"]{width:118px;left:-18px;background-image:var(--kuma)}
 
 
@@ -903,6 +904,8 @@ html[data-ny="s"][data-look] :is(#todayList,#historyList) .empty::before{content
 html[data-kuma][data-ny="s"][data-look]{--w-g:#ffedcf;--w-c:#fffdf8;--w-f:#fff3de;--w-f2:#ffe8c6;--w-in:#ffffff;--w-l:#e6c495;--w-ink:#131a2b;--w-sub:#6b5440;--w-ac-t:#0a3ce0;--w-ac-b:#ff7a2b;--w-on:#131a2b;--w-soft:#0a3ce01f;--ny-bar:#131a2b;--ny-ph:#94795a;--ny-tabs:#0a3cff;--ny-chip:#0029c4;--ny-g1:#e6c495;--ny-g2:#f6e2c4;--ny-g3:#b9966a;--ny-g4:#e6c495;--ny-done:#dbe5ff;--ny-motto:#c2410c}
 html[data-kuma][data-ny="s"][data-look] .footer{color:#6b5440}
 html[data-kuma][data-ny="s"][data-look] .card{box-shadow:0 8px 22px #8a4a0026}
+/* The filled button uses the ink color as its background, so its text must be white here. */
+html[data-ny="s"][data-look] .secondary{color:#fff}
 html[data-kuma][data-ny="s"][data-look] .tabs{border-top-color:#131a2b}
 html[data-kuma][data-ny="s"][data-look] .tabs .tab:not(.active){color:#fff!important}
 html[data-kuma][data-ny="s"][data-look] .kuma-say{background:#fffaf0}
@@ -951,7 +954,7 @@ html[data-kuma][data-ny="s"][data-look] .nyrow .ny:first-child{width:57px;bottom
 #lookClose{display:block;width:100%;min-height:50px;margin-top:16px;border:2px solid #ffffff80;border-radius:14px;background:none;color:#fff;font-size:16px;font-weight:800;letter-spacing:0}#lookClose[hidden]{display:none}
 .look-card{position:relative}.look-card[aria-current]::after{content:"使用中";position:absolute;z-index:2;top:8px;right:8px;padding:4px 10px;border:2px solid #131a2b;border-radius:99px;background:#fff;color:#131a2b;font-size:12px;font-weight:900;line-height:1.3}
 /* ================= LOVELY CHOCOLATE =================
-   All year. Kuma Sensei's layout in vivid pink, pale pink and chocolate: data-val="1" on top of data-kuma. Melting chocolate runs along the header, a heart stands behind the bear. */
+   All year. Kuma Sensei's layout in vivid pink, pale pink and chocolate: data-val="1" on top of data-kuma. Melting chocolate runs along the header, a heart stands behind the bear when it is on. */
 :root{--val-drip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 34'%3E%3Cpath fill='%235a2b1c' d='M0 0H160V12C154 12 153 20 146 20S138 11 130 11 122 31 113 31 105 12 97 12 90 23 82 23 74 11 66 11 58 34 48 34 40 13 32 13 25 22 17 22 9 12 0 12Z'/%3E%3Cg fill='none' stroke='%23a8664d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M44 9V25M109 9V23M14 8V14'/%3E%3C/g%3E%3C/svg%3E");--val-hearts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cpath transform='translate(16 20) scale(0.26)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ff8fb9' opacity='0.55'/%3E%3Cpath transform='translate(92 96) scale(0.16)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ffc2d6' opacity='0.5'/%3E%3Cpath transform='translate(170 26) scale(0.18)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ff8fb9' opacity='0.5'/%3E%3Cpath transform='translate(236 84) scale(0.3)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ff8fb9' opacity='0.4'/%3E%3Cpath transform='translate(34 142) scale(0.2)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ff8fb9' opacity='0.4'/%3E%3Cpath transform='translate(150 150) scale(0.12)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ffc2d6' opacity='0.5'/%3E%3C/svg%3E");--val-heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 1 96 91' preserveAspectRatio='none'%3E%3Cpath d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ffe3ec' stroke='%235a2b1c' stroke-width='2'/%3E%3C/svg%3E")}
 html[data-val][data-kuma][data-ny="s"][data-look]{--w-g:#ffe3ec;--w-c:#fffafb;--w-f:#fff0f4;--w-f2:#f9e6d9;--w-in:#ffffff;--w-l:#eeb9c9;--w-ink:#3a1a10;--w-sub:#7b4838;--w-ac-t:#c80e54;--w-ac-b:#e5156a;--w-on:#ffffff;--w-soft:#e5156a24;--w-ice:#e5156a;--ny-bar:#3a1a10;--ny-ph:#a5796b;--ny-tabs:#5a2b1c;--ny-chip:#a90c4c;--ny-g1:#eeb9c9;--ny-g2:#f9dce5;--ny-g3:#c98a9f;--ny-g4:#eeb9c9;--ny-done:#ffd3e1;--ny-motto:#c80e54}
 html[data-val][data-kuma][data-ny="s"][data-look] .date-line::before,html[data-val][data-kuma][data-ny="s"][data-look] #history::before,html[data-val][data-kuma][data-ny="s"][data-look] #analysis::before{border:0;background:var(--val-drip) center bottom/160px 34px repeat-x,var(--val-hearts) center bottom 30px/300px 200px repeat-x,linear-gradient(#e0125f,#ff3f8a) 0 0/100% calc(100% - 26px) no-repeat}
@@ -963,11 +966,17 @@ html[data-val][data-kuma][data-ny="s"][data-look] .footer{color:#7b4838}
 html[data-val][data-kuma][data-ny="s"][data-look] .card{box-shadow:0 8px 22px #8a1e4a24}
 html[data-val][data-kuma][data-ny="s"][data-look] .tabs{border-top-color:#3a1a10}
 html[data-val][data-kuma][data-ny="s"][data-look] .toast{color:#fff}
+/* Lovely Chocolate starts without the bear, for a simple page. The switch in the settings brings it in (data-bear), in a pink hoodie. */
+html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] :is(.ny[data-c="kuma"],.nyrow,.peek,.kuma-say,.cheer){display:none!important}
+html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] .wild{background:none}
+html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] .date-line{margin-bottom:64px}html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] .date-line::before{bottom:-54px}
+html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] #history,html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] #analysis{padding-top:72px}html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] #history::before,html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] #analysis::before{top:-462px}
+html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] .has-peek{margin-top:0}
+html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] :is(#todayList,#historyList) .empty{text-align:center}html[data-val]:not([data-bear])[data-kuma][data-ny="s"][data-look] :is(#todayList,#historyList) .empty::before{display:none}
 .look-card[data-first="choco"]{border-color:#5a2b1c;box-shadow:0 0 0 2px #ffffffd9;background:#5a2b1c}
-.look-card[data-first="choco"] .pic{background:var(--val-drip) center bottom/120px 26px repeat-x,var(--val-heart) center 8px/108px 98px no-repeat,var(--val-hearts) center/300px 200px,#f5297a}
+.look-card[data-first="choco"] .pic{background:var(--val-drip) center bottom/120px 26px repeat-x,var(--val-heart) center 5px/62px 56px no-repeat,var(--val-hearts) center/300px 200px,#f5297a}
 .look-card[data-first="choco"] .go{background:#5a2b1c;color:#fff}
 .look-card[data-first="choco"]{grid-column:1/-1}
-.look-pair .look-card[data-first="choco"] .kuma{right:50%;translate:50% 0;height:84%;bottom:2px}
 .look-card .go small{display:block;font-size:12px;font-weight:700;line-height:1.4}
 .look-pair .look-card[data-first="choco"] .go{display:block;padding-block:9px;font-size:16px;line-height:1.35}
 .look-pair>*{margin-top:0}
@@ -1053,6 +1062,7 @@ html[data-val][data-kuma][data-ny="s"][data-look] .toast{color:#fff}
 </div>
 <section class="card settings" aria-labelledby="settingsTitle"><h3 id="settingsTitle">設定</h3>
   <label class="setting-row"><span id="settingZapLabel">電撃エフェクト</span><input id="settingZap" class="switch" type="checkbox" role="switch" checked></label>
+  <label id="settingBearRow" class="setting-row" hidden><span>クマ先生を出す</span><input id="settingBear" class="switch" type="checkbox" role="switch"></label>
   <button type="button" id="guideOpen" class="ghost look-toggle">クマ先生の案内を見る</button>
   <button type="button" id="designOpen" class="ghost look-toggle">デザインの変更</button>
 </section>
@@ -1080,7 +1090,7 @@ html[data-val][data-kuma][data-ny="s"][data-look] .toast{color:#fff}
   <button type="button" class="look-card" data-first="newyear"><span class="pic" aria-hidden="true"><i class="ny l" data-slot="1" data-p="wave"></i><i class="ny r" data-slot="2" data-p="point"></i><i class="ny lead" data-slot="0" data-p="peace"></i><span class="day"></span></span><span class="go">お正月バージョンを使う</span></button></div>
   <div class="look-pair"><div class="look-new look-sky"><button type="button" class="look-card" data-first="sky"><span class="pic" aria-hidden="true"><i class="kuma"></i><span class="day"></span></span><span class="go">ブルースカイ</span></button></div><div class="look-new look-winter"><span class="badge">ニューリリース！</span><svg class="twinkle t1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L12.0 2.0M9.0 3.0L12.0 6.0L15.0 3.0M12 12L20.7 7.0M18.3 4.9L17.2 9.0L21.3 10.1M12 12L20.7 17.0M21.3 13.9L17.2 15.0L18.3 19.1M12 12L12.0 22.0M15.0 21.0L12.0 18.0L9.0 21.0M12 12L3.3 17.0M5.7 19.1L6.8 15.0L2.7 13.9M12 12L3.3 7.0M2.7 10.1L6.8 9.0L5.7 4.9"/></svg><svg class="twinkle t2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L12.0 2.0M9.0 3.0L12.0 6.0L15.0 3.0M12 12L20.7 7.0M18.3 4.9L17.2 9.0L21.3 10.1M12 12L20.7 17.0M21.3 13.9L17.2 15.0L18.3 19.1M12 12L12.0 22.0M15.0 21.0L12.0 18.0L9.0 21.0M12 12L3.3 17.0M5.7 19.1L6.8 15.0L2.7 13.9M12 12L3.3 7.0M2.7 10.1L6.8 9.0L5.7 4.9"/></svg><svg class="twinkle t3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L12.0 2.0M9.0 3.0L12.0 6.0L15.0 3.0M12 12L20.7 7.0M18.3 4.9L17.2 9.0L21.3 10.1M12 12L20.7 17.0M21.3 13.9L17.2 15.0L18.3 19.1M12 12L12.0 22.0M15.0 21.0L12.0 18.0L9.0 21.0M12 12L3.3 17.0M5.7 19.1L6.8 15.0L2.7 13.9M12 12L3.3 7.0M2.7 10.1L6.8 9.0L5.7 4.9"/></svg><svg class="twinkle t4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L12.0 2.0M9.0 3.0L12.0 6.0L15.0 3.0M12 12L20.7 7.0M18.3 4.9L17.2 9.0L21.3 10.1M12 12L20.7 17.0M21.3 13.9L17.2 15.0L18.3 19.1M12 12L12.0 22.0M15.0 21.0L12.0 18.0L9.0 21.0M12 12L3.3 17.0M5.7 19.1L6.8 15.0L2.7 13.9M12 12L3.3 7.0M2.7 10.1L6.8 9.0L5.7 4.9"/></svg>
   <button type="button" class="look-card" data-first="winter"><span class="pic" aria-hidden="true"><svg class="bear" viewBox="-22 0 124 96"><g class="body"><ellipse cx="25" cy="90" rx="11" ry="5.5" fill="#fff"/><ellipse cx="55" cy="90" rx="11" ry="5.5" fill="#fff"/><path fill="#fff" d="M14 70C14 54 24 47 40 47S66 54 66 70C66 85 58 92 40 92S14 85 14 70Z"/><ellipse cx="40" cy="73" rx="16" ry="15" fill="#e3ecf9"/><ellipse cx="23" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><ellipse cx="57" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><svg class="bear-head" x="15" y="14" width="50" height="43.75" viewBox="0 0 48 42" overflow="visible"><use href="#headBear" width="48" height="42"/><path class="crown" fill="#ffd34d" stroke="#e0a21c" stroke-width=".8" d="M12 5 10-9l8 6 6-9 6 9 8-6-2 14Z"/></svg></g><g class="arm" fill="none" stroke-linecap="round"><path stroke="#b9cbe6" stroke-width="11.5" d="M19 60 5 19M61 60 75 19"/><path stroke="#fff" stroke-width="9.5" d="M19 60 5 19M61 60 75 19"/></g><g class="bar"><rect x="-20" y="14" width="120" height="3.6" rx="1.8" fill="#dbe6f5"/><rect x="-16" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="-9.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><rect x="89.5" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="84.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><g fill="#fff" stroke="#b9cbe6"><circle cx="5" cy="16" r="6.2"/><circle cx="75" cy="16" r="6.2"/></g></g></svg><span class="day"></span></span><span class="go">ウィンターナイト</span></button></div>
-  <button type="button" class="look-card" data-first="choco"><span class="pic" aria-hidden="true"><i class="kuma"></i></span><span class="go">ラブリーチョコレートバージョン<small>バレンタイン時期などにぴったり</small></span></button>
+  <button type="button" class="look-card" data-first="choco"><span class="pic" aria-hidden="true"></span><span class="go">ラブリーチョコレートバージョン<small>バレンタイン時期などにぴったり</small></span></button>
   <button type="button" class="look-card look-now" data-first="now"><span class="pic" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMax meet"><path d="M180 58 162 84 188 90 158 122 176 126 166 150M188 90 214 104 204 116 232 134M162 84 132 92 140 104 104 122M46 74 34 96 52 100 36 128 48 132 42 150M52 100 74 116M312 70 326 94 306 100 324 126 312 130 320 150M306 100 284 118"/></svg><span class="day"></span></span><span class="go">稲妻トレログ</span></button></div>
   <p id="lookFirstNote">どれもいつでも切り替えられます</p><button type="button" id="lookClose" hidden>とじる</button>
 </div></div>
@@ -1091,7 +1101,7 @@ html[data-val][data-kuma][data-ny="s"][data-look] .toast{color:#fff}
 <script>
 /* App settings, kept on this device. Add a default here and a .setting-row in the settings card for each new one. */
 window.torelogSettings=(()=>{
-  const KEY='torelog.settings.v1',DEFAULTS={zap:true,charts:[],look:'now',lookBase:'now',nyStart:'',nyAsked:0,skyAsked:false,guideSeen:false};
+  const KEY='torelog.settings.v1',DEFAULTS={zap:true,charts:[],look:'now',lookBase:'now',nyStart:'',nyAsked:0,skyAsked:false,guideSeen:false,chocoBear:false};
   let saved={};
   try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))saved=v;}catch(e){}
   const get=k=>typeof saved[k]===typeof DEFAULTS[k]?saved[k]:DEFAULTS[k];
@@ -1106,6 +1116,31 @@ window.torelogSettings=(()=>{
   }
   // What is on screen now: outside January the New Year look steps back to the one used before it.
   const current=()=>get('look')==='newyear'?(newYear()?'newyear':get('lookBase')):get('look');
+  // The bear's pictures with the orange clothes turned pink, made on this device from the pictures already here. Only the cloth changes: it is far more vivid than the fur. The other looks and the guide keep the orange ones.
+  let dressed=false,dressing=false;
+  function pink(p,all){
+    const W=p.naturalWidth,H=p.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(p,0,0);
+    const im=g.getImageData(0,0,W,H),d=im.data,sure=new Uint8Array(W*H),near=new Uint8Array(W*H),R=8;
+    const cloth=(o,low,span,lit)=>{const r=d[o],G=d[o+1],b=d[o+2];if(!d[o+3]||r<80||r<=G||G<b||60*(G-b)/(r-b)>36)return 0;return Math.min(1,Math.max(0,((r-b)/r+(lit?r/510:0)-low)/span));};
+    if(!all){
+      for(let i=0;i<W*H;i++)sure[i]=cloth(i*4,1.18,.07,true)>.9?1:0;
+      // A patch of cloth, not a single bright hair.
+      for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){let n=0;for(let j=-2;j<3;j++)for(let k=-2;k<3;k++)n+=sure[(y+j)*W+x+k];if(n>22)for(let j=Math.max(0,y-R);j<=Math.min(H-1,y+R);j++)near.fill(1,j*W+Math.max(0,x-R),j*W+Math.min(W,x+R+1));}
+    }
+    for(let i=0;i<W*H;i++){if(!all&&!near[i])continue;const o=i*4,w=all?cloth(o,.7,.08):cloth(o,.6,.1);if(w){const r=d[o];d[o+1]+=(r*.22-d[o+1])*w;d[o+2]+=(r*.5-d[o+2])*w;}}
+    g.putImageData(im,0,0);return `url(${c.toDataURL('image/png')})`;
+  }
+  async function dress(){
+    if(dressing)return;dressing=true;
+    try{
+      const url=v=>v.trim().replace(/^url\(["']?|["']?\)$/g,''),load=async(v,all)=>{const p=new Image();p.src=url(v);await p.decode();return pink(p,all);};
+      const base=getComputedStyle(document.documentElement),vars=[],rules=[];
+      for(const n of ['--kuma','--p-wait','--p-dumb'])vars.push(`${n}:${await load(base.getPropertyValue(n),n==='--kuma')}`);
+      for(const k of ['good','squat','bench','plank']){const i=document.createElement('i');i.className='pose';i.dataset.k=k;i.style.visibility='hidden';document.body.appendChild(i);const v=getComputedStyle(i).backgroundImage;i.remove();rules.push(`html[data-bear] :is(.page .pose,.cheer .pose,body>.pose)[data-k="${k}"]{background-image:${await load(v)}}`);}
+      const s=document.createElement('style');s.textContent=`html[data-bear] :is(.page,.cheer,body>.ny,body>.pose){${vars.join(';')}}`+rules.join('');document.head.appendChild(s);dressed=true;
+    }catch(e){}
+    dressing=false;if(dressed)apply();
+  }
   const apply=()=>{
     const root=document.documentElement,look=current(),ny=look==='newyear'?newYear():null;
     root.dataset.zap=get('zap')?'on':'off';
@@ -1113,7 +1148,10 @@ window.torelogSettings=(()=>{
     if(look==='now')delete root.dataset.look;else root.dataset.look='winter';
     if(ny){root.dataset.ny=ny.scene;document.querySelectorAll('.ny[data-slot]').forEach(el=>{el.dataset.c=ny.cast[el.dataset.slot];});}else if(['sky','kuma','choco'].includes(look)){root.dataset.ny='s';document.querySelectorAll('.ny[data-slot]').forEach(el=>{el.dataset.c='kuma';});}else delete root.dataset.ny;
     if(look==='kuma'||look==='choco')root.dataset.kuma='1';else delete root.dataset.kuma;if(look==='choco')root.dataset.val='1';else delete root.dataset.val;
-    document.getElementById('settingZapLabel').textContent=ny?'お正月のエフェクト':['sky','kuma','choco'].includes(look)?'クマ先生とボタンの動き':look==='winter'?'雪のエフェクト':'電撃エフェクト';
+    // The bear in Lovely Chocolate is a choice, off at first. It comes in once its pink clothes are ready.
+    const bear=look==='choco'&&get('chocoBear');document.getElementById('settingBearRow').hidden=look!=='choco';document.getElementById('settingBear').checked=get('chocoBear');
+    if(bear&&dressed)root.dataset.bear='1';else delete root.dataset.bear;if(bear&&!dressed)dress();
+    document.getElementById('settingZapLabel').textContent=ny?'お正月のエフェクト':look==='choco'&&!get('chocoBear')?'ハートとボタンの動き':['sky','kuma','choco'].includes(look)?'クマ先生とボタンの動き':look==='winter'?'雪のエフェクト':'電撃エフェクト';
   };
   const set=(k,v)=>{saved={...saved,[k]:v};apply();try{localStorage.setItem(KEY,JSON.stringify(saved));return true;}catch(e){return false;}};
   if(!get('nyStart'))set('nyStart',japanDay());
@@ -1156,6 +1194,7 @@ window.torelogSettings=(()=>{
     document.getElementById('lookNewsClose').addEventListener('click',hide);document.getElementById('lookNewsOpen').addEventListener('click',()=>{hide();showLooks(true,true);});document.addEventListener('torelog:saved',hide,{once:true});
   }else if(!('look' in saved)||!get('skyAsked')||(january&&get('look')!=='newyear'&&get('nyAsked')!==january.year))showLooks(false);
   zap.addEventListener('change',()=>set('zap',zap.checked));
+  document.getElementById('settingBear').addEventListener('change',e=>set('chocoBear',e.target.checked));
   return{get,set,apply};
 })();
 </script>
@@ -2290,9 +2329,10 @@ updatePrevious();renderExtras();
   const ny=()=>document.documentElement.dataset.ny||'';
   function plum(r,color){const g=document.createElementNS(NS,'g');for(let i=0;i<6;i++){const c=document.createElementNS(NS,'circle'),t=i*Math.PI*.4,k=i<5;c.setAttribute('cx',k?Math.sin(t)*r*.55:0);c.setAttribute('cy',k?-Math.cos(t)*r*.55:0);c.setAttribute('r',k?r*.46:r*.24);c.setAttribute('fill',k?color:'#ffd34d');g.appendChild(c);}return g;}
   // Blue Sky: a little dumbbell, outlined like the bear's picture.
-  function choco(r){const g=document.createElementNS(NS,'g'),k=r/50,c=++chocoAt%3;g.innerHTML=`<g transform="scale(${k}) rotate(${c*14-14}) translate(-50 -46)"><path d="'+heart+'" fill="${['#ff3f8a','#6b3422','#ffb3cc'][c]}" stroke="#3a1a10" stroke-width="6"/><path d="M22 30C22 22 28 18 33 18" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/></g>`;return g;}let chocoAt=0;
+  const HEART='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z',bearless=()=>{const d=document.documentElement.dataset;return !!d.val&&!d.bear;};
+  function choco(r){const g=document.createElementNS(NS,'g'),k=r/50,c=++chocoAt%3;g.innerHTML=`<g transform="scale(${k}) rotate(${c*14-14}) translate(-50 -46)"><path d="${HEART}" fill="${['#ff3f8a','#6b3422','#ffb3cc'][c]}" stroke="#3a1a10" stroke-width="6"/><path d="M22 30C22 22 28 18 33 18" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/></g>`;return g;}let chocoAt=0;
   function dumbbell(r){const g=document.createElementNS(NS,'g'),k=r/12;g.innerHTML=`<g transform="scale(${k}) rotate(-20)" stroke="#131a2b" stroke-width="1.6" stroke-linejoin="round"><path fill="#f3e4c9" d="M-7-1.6H7V1.6H-7Z"/><path fill="#ff6a1f" d="M-8.5-6h4V6h-4ZM4.500-6h4V6h-4Z"/><path fill="#ff8c3d" d="M-11.500-3.800h3v7.600h-3ZM8.500-3.800h3v7.600h-3Z"/></g>`;return g;}
-  const coin=(x,y,d)=>`<g transform="translate(${x} ${y}) scale(${d/100})"><circle cx="50" cy="50" r="46" fill="#0a3cff" stroke="#131a2b" stroke-width="7"/><svg x="6" y="6" width="88" height="88" viewBox="190 0 400 400" style="border-radius:50%;overflow:hidden"><image width="560" height="507" x="98" y="18" href="${nyUrl('kuma','')}"/></svg></g>`;
+  const coin=(x,y,d)=>bearless()?`<g transform="translate(${x} ${y}) scale(${d/100})"><path d="${HEART}" fill="#ff3f8a" stroke="#3a1a10" stroke-width="6"/><path d="M22 30C22 22 28 18 33 18" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/></g>`:`<g transform="translate(${x} ${y}) scale(${d/100})"><circle cx="50" cy="50" r="46" fill="${document.documentElement.dataset.val?'#ffd9e5':'#0a3cff'}" stroke="#131a2b" stroke-width="7"/><svg x="6" y="6" width="88" height="88" viewBox="190 0 400 400" style="border-radius:50%;overflow:hidden"><image width="560" height="507" x="98" y="18" href="${nyUrl('kuma','')}"/></svg></g>`;
   const nyUrl=(c,p)=>{const i=document.createElement('i');i.className='ny';i.dataset.c=c;i.dataset.p=p;document.body.appendChild(i);const u=getComputedStyle(i).backgroundImage.slice(5,-2);i.remove();return u;};
   // size 0: any button, 1: a body part, 2: save
   // A friend jumps up from behind the tapped part, a different one each time.
@@ -2466,6 +2506,7 @@ updatePrevious();renderExtras();
   window.torelogPose=poseFor;
   const REPS={squat:['none','translateY(3%) scale(1.03,.86)'],bench:['none','translateY(1%) scale(1.01,.95)'],plank:['none','translateY(-2%) scale(1,1.03)'],dumb:['none','translateY(-2%) rotate(-2.5deg)']};
   async function skyCheer(id,best){
+    if(bearless()){skyBest=false;return;}
     const kind=best?'good':poseFor();skyBest=false;if(kind==='good'&&!best)return;
     const b=document.createElement('i');b.className='pose';b.dataset.k=kind;cheer.replaceChildren(b);cheer.classList.add('on');
     await rise(b);const k=REPS[b.dataset.k];
@@ -2635,13 +2676,13 @@ updatePrevious();renderExtras();
   // month: {y,m,now,days:[[colour,…] or null],key:[{name,color}]} from the app's own calendar
   async function draw(date,month){
     const list=month?[]:all(),day=dayOf(list,date),bests=bestsOf(list,date);if(!month&&!day.length)return null;
-    const L=look(),lead=day.find(x=>bests.has(x.id))||day[day.length-1],bear=await picture(month?'good':window.torelogPose(lead));
+    const L=look(),lead=day.find(x=>bests.has(x.id))||day[day.length-1],plain=!!document.documentElement.dataset.val&&!document.documentElement.dataset.bear,bear=plain?null:await picture(month?'good':window.torelogPose(lead));
     const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
     const text=(t,x,y,size,color=INK,weight=900,max=0)=>{g.font=`${weight} ${size}px ${FONT}`;g.fillStyle=color;if(max){const k=Math.max(.68,Math.min(1,max/g.measureText(t).width));g.font=`${weight} ${size*k}px ${FONT}`;}if(max)while(g.measureText(t).width>max&&t.length>2)t=t.replace(/…$/,'').slice(0,-1)+'…';g.fillText(t,x,y);return g.measureText(t).width;};
     const round=(x,y,w,h,r,fill,line=6,edge=INK)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=fill;g.fill();if(line){g.lineWidth=line;g.strokeStyle=edge;g.stroke();}};
     const shape=(pts,fill)=>{g.beginPath();pts.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();};
     const heart=(x,y,r,fill,line=0)=>{g.beginPath();g.moveTo(x,y+r*.95);g.bezierCurveTo(x-r*1.5,y-r*.05,x-r*.95,y-r*1.1,x,y-r*.45);g.bezierCurveTo(x+r*.95,y-r*1.1,x+r*1.5,y-r*.05,x,y+r*.95);g.closePath();g.fillStyle=fill;g.fill();if(line){g.lineWidth=line;g.strokeStyle=L.foot;g.stroke();}};
-    const stand=(cx,foot,w,h)=>{const k=Math.min(w/bear.width,h/bear.height);g.drawImage(bear,cx-bear.width*k/2,foot-bear.height*k,bear.width*k,bear.height*k);};
+    const stand=(cx,foot,w,h)=>{if(!bear)return;const k=Math.min(w/bear.width,h/bear.height);g.drawImage(bear,cx-bear.width*k/2,foot-bear.height*k,bear.width*k,bear.height*k);};
     const halo=(x,y,r)=>{if(L.heart)return heart(x,y,r*1.06,L.halo,8);g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=L.halo;g.fill();g.lineWidth=6;g.strokeStyle=INK;g.stroke();};
     g.fillStyle=L.bg;g.fillRect(0,0,W,H);
     if(L.heart)for(const [x,y,r] of [[500,70,26],[930,80,36],[60,420,30],[420,520,24],[1010,420,28],[250,300,20],[610,190,18]])heart(x,y,r,L.mark);
@@ -2649,7 +2690,7 @@ updatePrevious();renderExtras();
     else{shape([[1080,90],[560,330],[430,520],[1080,300]],L.mark);shape([[0,500],[330,370],[0,440]],L.mark);shape([[0,760],[420,560],[560,520],[0,860]],L.mark);}
     if(month){
       const n=month.days.filter(Boolean).length,cy=452,ch=744;
-      halo(866,cy-176,186);stand(866,cy+4,400,400);
+      halo(866,cy-(plain?206:176),plain?150:186);if(plain)heart(866,cy-206,104,L.bg);stand(866,cy+4,400,400);
       text(month.now?'今月のトレーニング':`${month.y}年${month.m}月のトレーニング`,64,112,44,'#fff',900,580);
       const w=text(String(n),58,312,210,L.hi);text('日',58+w+14,312,96,'#fff');text('行ったよ！',62,398,62,'#fff');
       round(44,cy,W-88,ch,40,L.card,6,L.line);
@@ -2684,10 +2725,14 @@ updatePrevious();renderExtras();
       }
       text(date===today()?'今日の記録':'トレーニングの記録',64,104,42,'#fff');const w=text(`${m}月${d}日`,58,224,112,L.hi);text(`(${wd})`,58+w+18,224,56,'#fff');
       const ch=Math.max(n===1?300:400,Math.min(740,n*104+40)),cy=1196-ch,room=Math.min(560,cy-262),rad=room/2;
-      halo(745,cy-rad+10,rad);stand(745,cy+4,580,room);
+      if(!plain){halo(745,cy-rad+10,rad);stand(745,cy+4,580,room);}
       const say=bests.size?['自己ベスト','更新！']:day.length>2?[`${day.length}種目`,'やったよ！']:['今日も','ナイス！'],q=Math.min(1,room/300),by=cy-room+(room-190*q)/3;
+      if(plain){
+        // Without the bear the words stand in a heart of their own.
+        const r=Math.min(250,room*.46),hy=262+(cy-262)/2;halo(W/2,hy,r);g.textAlign='center';text(say[0],W/2,hy-r*.08,r*.27,L.ink,900,r*1.5);text(say[1],W/2,hy+r*.26,r*.27,L.ink,900,r*1.3);g.textAlign='left';
+      }else{
       round(56,by,350*q,190*q,34*q,'#fff');shape([[56+346*q,by+62*q],[56+384*q,by+92*q],[56+346*q,by+122*q]],'#fff');g.beginPath();g.moveTo(56+349*q,by+59*q);g.lineTo(56+386*q,by+92*q);g.lineTo(56+349*q,by+125*q);g.lineWidth=6;g.strokeStyle=INK;g.stroke();
-      text(say[0],56+34*q,by+80*q,52*q,INK,900,300*q);text(say[1],56+34*q,by+150*q,52*q,INK,900,300*q);
+      text(say[0],56+34*q,by+80*q,52*q,INK,900,300*q);text(say[1],56+34*q,by+150*q,52*q,INK,900,300*q);}
       round(44,cy,W-88,ch,40,L.card,6,L.line);menu(84,cy+16,W-168,ch-32);
     }
     g.fillStyle=L.foot;g.fillRect(0,1226,W,124);g.fillStyle=INK;g.fillRect(0,1222,W,6);
