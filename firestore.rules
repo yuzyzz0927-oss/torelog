@@ -2,8 +2,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner() {
-      // Replace with the developer's user ID from Firebase Authentication.
-      return request.auth != null && request.auth.uid == 'OWNER_UID';
+      // The numbers shown under 開発者用 in the app, on the developer's own devices.
+      return request.auth != null && request.auth.uid in ['OWNER_UID'];
     }
     match /messages/{id} {
       allow read: if isOwner() || (request.auth != null && resource.data.uid == request.auth.uid);
