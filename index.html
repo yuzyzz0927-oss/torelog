@@ -763,6 +763,8 @@ html[data-ny="c"] .snow::after,html[data-ny="a"] .snow::after{display:none}
 /* Mt. Fuji, hawk and eggplant: pictures drawn for this app, one per pose, all on the same 400x396 canvas */
 .ny{display:none;position:absolute;aspect-ratio:400/396;background:center bottom/100% 100% no-repeat;transform-origin:50% 100%}
 html[data-ny][data-look] .ny,.look-ny .ny{display:block}
+/* Each figure keeps a layer of its own. Without it the page is re-layered whenever one hops, and on iPhone a fast scroll at that moment left the bottom tabs unpainted. */
+:is(.wild,.march,.peek,.slope) .ny,.nyrow{will-change:transform}
 .wild .lead,.march .lead{left:50%;width:124px;margin-left:-62px;bottom:5px}
 .wild .l,.march .l{left:18%;width:88px;margin-left:-44px;bottom:6px}.wild .r,.march .r{left:82%;width:88px;margin-left:-44px;bottom:6px}
 .nyrow{position:absolute;left:0;bottom:7px;width:236px;height:78px;display:none}html[data-ny][data-look] .nyrow{display:block}.nyrow .ny{width:78px;bottom:0;left:0}.nyrow .ny:nth-child(2){left:78px}.nyrow .ny:nth-child(3){left:156px}
