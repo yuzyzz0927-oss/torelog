@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20270102-v1.6b">
+  <meta name="torelog-build" content="20270102-v1.7a">
   <title>クマ先生のトレログ | 筋トレ記録</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -946,6 +946,33 @@ html[data-kuma][data-ny="s"][data-look] .nyrow .ny:first-child{width:57px;bottom
 .from-settings .badge{display:none}
 #lookClose{display:block;width:100%;min-height:50px;margin-top:16px;border:2px solid #ffffff80;border-radius:14px;background:none;color:#fff;font-size:16px;font-weight:800;letter-spacing:0}#lookClose[hidden]{display:none}
 .look-card{position:relative}.look-card[aria-current]::after{content:"使用中";position:absolute;z-index:2;top:8px;right:8px;padding:4px 10px;border:2px solid #131a2b;border-radius:99px;background:#fff;color:#131a2b;font-size:12px;font-weight:900;line-height:1.3}
+/* ================= LOVELY CHOCOLATE =================
+   All year. Kuma Sensei's layout in vivid pink, pale pink and chocolate: data-val="1" on top of data-kuma. Melting chocolate runs along the header, a heart stands behind the bear. */
+:root{--val-drip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 34'%3E%3Cpath fill='%235a2b1c' d='M0 0H160V12C154 12 153 20 146 20S138 11 130 11 122 31 113 31 105 12 97 12 90 23 82 23 74 11 66 11 58 34 48 34 40 13 32 13 25 22 17 22 9 12 0 12Z'/%3E%3Cg fill='none' stroke='%23a8664d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M44 9V25M109 9V23M14 8V14'/%3E%3C/g%3E%3C/svg%3E");--val-hearts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cpath transform='translate(16 20) scale(0.26)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ff8fb9' opacity='0.55'/%3E%3Cpath transform='translate(92 96) scale(0.16)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ffc2d6' opacity='0.5'/%3E%3Cpath transform='translate(170 26) scale(0.18)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ff8fb9' opacity='0.5'/%3E%3Cpath transform='translate(236 84) scale(0.3)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ff8fb9' opacity='0.4'/%3E%3Cpath transform='translate(34 142) scale(0.2)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ff8fb9' opacity='0.4'/%3E%3Cpath transform='translate(150 150) scale(0.12)' d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ffc2d6' opacity='0.5'/%3E%3C/svg%3E");--val-heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 1 96 91' preserveAspectRatio='none'%3E%3Cpath d='M50 88C20 64 6 46 6 28 6 13 17 5 28 5 38 5 46 11 50 20 54 11 62 5 72 5 83 5 94 13 94 28 94 46 80 64 50 88Z' fill='%23ffe3ec' stroke='%235a2b1c' stroke-width='2'/%3E%3C/svg%3E")}
+html[data-val][data-kuma][data-ny="s"][data-look]{--w-g:#ffe3ec;--w-c:#fffafb;--w-f:#fff0f4;--w-f2:#f9e6d9;--w-in:#ffffff;--w-l:#eeb9c9;--w-ink:#3a1a10;--w-sub:#7b4838;--w-ac-t:#c80e54;--w-ac-b:#e5156a;--w-on:#ffffff;--w-soft:#e5156a24;--w-ice:#e5156a;--ny-bar:#3a1a10;--ny-ph:#a5796b;--ny-tabs:#5a2b1c;--ny-chip:#a90c4c;--ny-g1:#eeb9c9;--ny-g2:#f9dce5;--ny-g3:#c98a9f;--ny-g4:#eeb9c9;--ny-done:#ffd3e1;--ny-motto:#c80e54}
+html[data-val][data-kuma][data-ny="s"][data-look] .date-line::before,html[data-val][data-kuma][data-ny="s"][data-look] #history::before,html[data-val][data-kuma][data-ny="s"][data-look] #analysis::before{border:0;background:var(--val-drip) center bottom/160px 34px repeat-x,var(--val-hearts) center bottom 30px/300px 200px repeat-x,linear-gradient(#e0125f,#ff3f8a) 0 0/100% calc(100% - 26px) no-repeat}
+html[data-val][data-kuma][data-ny="s"][data-look] .date-line{margin-bottom:203px;--w-ink:#fff;--w-sub:#fff;--w-ac-t:#ffdbe7;--fg:#fff;--muted:#fff;--lime:#ffe6ee;--cyan:#ffe6ee}html[data-val][data-kuma][data-ny="s"][data-look] .date-line::before{bottom:-193px}
+html[data-val][data-kuma][data-ny="s"][data-look] #history,html[data-val][data-kuma][data-ny="s"][data-look] #analysis{padding-top:180px}html[data-val][data-kuma][data-ny="s"][data-look] #history::before,html[data-val][data-kuma][data-ny="s"][data-look] #analysis::before{top:-350px}
+html[data-val][data-kuma][data-ny="s"][data-look] .date-heading .logo{background:#5a2b1c;border-color:#fff}html[data-val][data-kuma][data-ny="s"][data-look] .logo svg{fill:#ffc2d6}
+html[data-val][data-kuma][data-ny="s"][data-look] .wild{background:var(--val-heart) calc(100% - max(14px,50vw - 470px) - 2px) 42px/184px 166px no-repeat}
+html[data-val][data-kuma][data-ny="s"][data-look] .footer{color:#7b4838}
+html[data-val][data-kuma][data-ny="s"][data-look] .card{box-shadow:0 8px 22px #8a1e4a24}
+html[data-val][data-kuma][data-ny="s"][data-look] .tabs{border-top-color:#3a1a10}
+html[data-val][data-kuma][data-ny="s"][data-look] .toast{color:#fff}
+.look-card[data-first="choco"]{border-color:#5a2b1c;box-shadow:0 0 0 2px #ffffffd9;background:#5a2b1c}
+.look-card[data-first="choco"] .pic{background:var(--val-drip) center bottom/120px 26px repeat-x,var(--val-heart) center 8px/108px 98px no-repeat,var(--val-hearts) center/300px 200px,#f5297a}
+.look-card[data-first="choco"] .go{background:#5a2b1c;color:#fff}
+.look-card[data-first="choco"]{grid-column:1/-1}
+.look-pair .look-card[data-first="choco"] .kuma{right:50%;translate:50% 0;height:84%;bottom:2px}
+.look-card .go small{display:block;font-size:12px;font-weight:700;line-height:1.4}
+.look-pair .look-card[data-first="choco"] .go{display:block;padding-block:9px;font-size:16px;line-height:1.35}
+.look-pair>*{margin-top:0}
+/* the 1RM calculator */
+.rm-calc h3{margin-bottom:4px}.rm-calc .hint{margin:0}
+.rm-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;margin-top:12px}.rm-row .field{margin:0}.rm-row>span{padding-bottom:13px;font-weight:800;color:var(--w-sub,#9b9ea1)}
+.rm-row label{font-size:13px}.rm-row input{font-size:22px!important;font-weight:800;text-align:center}
+.rm-out{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 10px;min-height:64px;margin:14px 0 0;padding:10px;border-radius:12px;background:var(--w-f,#1d2023);font-size:14px;font-weight:700;text-align:center}
+.rm-out b{font-size:38px;line-height:1.15;font-weight:900;color:var(--w-ac-t,#d9ff43);font-variant-numeric:tabular-nums}.rm-out small{flex-basis:100%;font-size:13px;color:var(--w-sub,#9b9ea1)}
 /* look switch in the settings card */
 .look-toggle{width:100%;margin-top:10px;min-height:52px;padding-inline:6px;white-space:nowrap;font-size:min(16px,4.3vw);font-weight:800;color:var(--w-ink,#f5f5f3)}
 </style>
@@ -1002,6 +1029,7 @@ html[data-kuma][data-ny="s"][data-look] .nyrow .ny:first-child{width:57px;bottom
   <section id="analysis" class="panel" aria-label="分析"><div class="march" aria-hidden="true"><i class="ny l" data-slot="2" data-p="wow"></i><i class="ny r" data-slot="1" data-p="cross"></i><i class="ny lead" data-slot="0" data-p="point"></i><div class="ground"></div><svg class="bear" viewBox="-22 0 124 96"><g class="body"><ellipse cx="25" cy="90" rx="11" ry="5.5" fill="#fff"/><ellipse cx="55" cy="90" rx="11" ry="5.5" fill="#fff"/><path fill="#fff" d="M14 70C14 54 24 47 40 47S66 54 66 70C66 85 58 92 40 92S14 85 14 70Z"/><ellipse cx="40" cy="73" rx="16" ry="15" fill="#e3ecf9"/><ellipse cx="23" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><ellipse cx="57" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><svg class="bear-head" x="15" y="14" width="50" height="43.75" viewBox="0 0 48 42" overflow="visible"><use href="#headBear" width="48" height="42"/><path class="crown" fill="#ffd34d" stroke="#e0a21c" stroke-width=".8" d="M12 5 10-9l8 6 6-9 6 9 8-6-2 14Z"/></svg></g><g class="arm" fill="none" stroke-linecap="round"><path stroke="#b9cbe6" stroke-width="11.5" d="M19 60 5 19M61 60 75 19"/><path stroke="#fff" stroke-width="9.5" d="M19 60 5 19M61 60 75 19"/></g><g class="bar"><rect x="-20" y="14" width="120" height="3.6" rx="1.8" fill="#dbe6f5"/><rect x="-16" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="-9.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><rect x="89.5" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="84.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><g fill="#fff" stroke="#b9cbe6"><circle cx="5" cy="16" r="6.2"/><circle cx="75" cy="16" r="6.2"/></g></g></svg></div>
     
 
+    <div class="card rm-calc"><h3>最大重量（1RM）を計算</h3><p class="hint">1回だけなら何kg上がるかの目安です。</p><div class="rm-row"><div class="field"><label for="rmWeight">重さ（kg）</label><input id="rmWeight" type="text" inputmode="decimal" maxlength="6" placeholder="60" autocomplete="off"></div><span aria-hidden="true">×</span><div class="field"><label for="rmReps">回数</label><input id="rmReps" type="text" inputmode="numeric" maxlength="2" placeholder="10" autocomplete="off"></div></div><p id="rmOut" class="rm-out" aria-live="polite"></p><p id="rmFrom" class="hint" hidden></p></div>
     <div class="card"><p class="motto"><span>筋力増大＝若さ<i aria-hidden="true">筋力増大＝若さ</i></span><span>筋肉減少＝老い</span></p><h3>成長グラフ</h3><p class="hint rm-help">推定1RMを、<wbr>これまでの<wbr>トレーニングを<wbr>分析して<wbr>自動計算しています。</p><p class="hint rm-help">1RMとは、<wbr>あなたがその種目で、<wbr>全力で一度成功できる重さの目安です。</p><div id="topProgressCharts" class="growth-charts"></div><button type="button" id="addChart" class="add-set add-chart" aria-expanded="false" aria-controls="chartChoices" hidden><span class="plus">＋</span>種目を追加</button><div id="chartChoices" class="exercise-suggestions" role="group" aria-label="グラフに追加する種目" hidden></div></div>
   </section>
 
@@ -1047,6 +1075,7 @@ html[data-kuma][data-ny="s"][data-look] .nyrow .ny:first-child{width:57px;bottom
   <button type="button" class="look-card" data-first="newyear"><span class="pic" aria-hidden="true"><i class="ny l" data-slot="1" data-p="wave"></i><i class="ny r" data-slot="2" data-p="point"></i><i class="ny lead" data-slot="0" data-p="peace"></i><span class="day"></span></span><span class="go">お正月バージョンを使う</span></button></div>
   <div class="look-pair"><div class="look-new look-sky"><button type="button" class="look-card" data-first="sky"><span class="pic" aria-hidden="true"><i class="kuma"></i><span class="day"></span></span><span class="go">ブルースカイ</span></button></div><div class="look-new look-winter"><span class="badge">ニューリリース！</span><svg class="twinkle t1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L12.0 2.0M9.0 3.0L12.0 6.0L15.0 3.0M12 12L20.7 7.0M18.3 4.9L17.2 9.0L21.3 10.1M12 12L20.7 17.0M21.3 13.9L17.2 15.0L18.3 19.1M12 12L12.0 22.0M15.0 21.0L12.0 18.0L9.0 21.0M12 12L3.3 17.0M5.7 19.1L6.8 15.0L2.7 13.9M12 12L3.3 7.0M2.7 10.1L6.8 9.0L5.7 4.9"/></svg><svg class="twinkle t2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L12.0 2.0M9.0 3.0L12.0 6.0L15.0 3.0M12 12L20.7 7.0M18.3 4.9L17.2 9.0L21.3 10.1M12 12L20.7 17.0M21.3 13.9L17.2 15.0L18.3 19.1M12 12L12.0 22.0M15.0 21.0L12.0 18.0L9.0 21.0M12 12L3.3 17.0M5.7 19.1L6.8 15.0L2.7 13.9M12 12L3.3 7.0M2.7 10.1L6.8 9.0L5.7 4.9"/></svg><svg class="twinkle t3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L12.0 2.0M9.0 3.0L12.0 6.0L15.0 3.0M12 12L20.7 7.0M18.3 4.9L17.2 9.0L21.3 10.1M12 12L20.7 17.0M21.3 13.9L17.2 15.0L18.3 19.1M12 12L12.0 22.0M15.0 21.0L12.0 18.0L9.0 21.0M12 12L3.3 17.0M5.7 19.1L6.8 15.0L2.7 13.9M12 12L3.3 7.0M2.7 10.1L6.8 9.0L5.7 4.9"/></svg><svg class="twinkle t4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L12.0 2.0M9.0 3.0L12.0 6.0L15.0 3.0M12 12L20.7 7.0M18.3 4.9L17.2 9.0L21.3 10.1M12 12L20.7 17.0M21.3 13.9L17.2 15.0L18.3 19.1M12 12L12.0 22.0M15.0 21.0L12.0 18.0L9.0 21.0M12 12L3.3 17.0M5.7 19.1L6.8 15.0L2.7 13.9M12 12L3.3 7.0M2.7 10.1L6.8 9.0L5.7 4.9"/></svg>
   <button type="button" class="look-card" data-first="winter"><span class="pic" aria-hidden="true"><svg class="bear" viewBox="-22 0 124 96"><g class="body"><ellipse cx="25" cy="90" rx="11" ry="5.5" fill="#fff"/><ellipse cx="55" cy="90" rx="11" ry="5.5" fill="#fff"/><path fill="#fff" d="M14 70C14 54 24 47 40 47S66 54 66 70C66 85 58 92 40 92S14 85 14 70Z"/><ellipse cx="40" cy="73" rx="16" ry="15" fill="#e3ecf9"/><ellipse cx="23" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><ellipse cx="57" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><svg class="bear-head" x="15" y="14" width="50" height="43.75" viewBox="0 0 48 42" overflow="visible"><use href="#headBear" width="48" height="42"/><path class="crown" fill="#ffd34d" stroke="#e0a21c" stroke-width=".8" d="M12 5 10-9l8 6 6-9 6 9 8-6-2 14Z"/></svg></g><g class="arm" fill="none" stroke-linecap="round"><path stroke="#b9cbe6" stroke-width="11.5" d="M19 60 5 19M61 60 75 19"/><path stroke="#fff" stroke-width="9.5" d="M19 60 5 19M61 60 75 19"/></g><g class="bar"><rect x="-20" y="14" width="120" height="3.6" rx="1.8" fill="#dbe6f5"/><rect x="-16" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="-9.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><rect x="89.5" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="84.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><g fill="#fff" stroke="#b9cbe6"><circle cx="5" cy="16" r="6.2"/><circle cx="75" cy="16" r="6.2"/></g></g></svg><span class="day"></span></span><span class="go">ウィンターナイト</span></button></div>
+  <button type="button" class="look-card" data-first="choco"><span class="pic" aria-hidden="true"><i class="kuma"></i></span><span class="go">ラブリーチョコレートバージョン<small>バレンタイン時期などにぴったり</small></span></button>
   <button type="button" class="look-card look-now" data-first="now"><span class="pic" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMax meet"><path d="M180 58 162 84 188 90 158 122 176 126 166 150M188 90 214 104 204 116 232 134M162 84 132 92 140 104 104 122M46 74 34 96 52 100 36 128 48 132 42 150M52 100 74 116M312 70 326 94 306 100 324 126 312 130 320 150M306 100 284 118"/></svg><span class="day"></span></span><span class="go">稲妻トレログ</span></button></div>
   <p id="lookFirstNote">どれもいつでも切り替えられます</p><button type="button" id="lookClose" hidden>とじる</button>
 </div></div>
@@ -1075,11 +1104,11 @@ window.torelogSettings=(()=>{
   const apply=()=>{
     const root=document.documentElement,look=current(),ny=look==='newyear'?newYear():null;
     root.dataset.zap=get('zap')?'on':'off';
-    // The New Year and Blue Sky looks are built on the winter one: data-look="winter" plus data-ny (s is Blue Sky, all year). Kuma Sensei is Blue Sky in other colours: data-kuma on top.
+    // The New Year and Blue Sky looks are built on the winter one: data-look="winter" plus data-ny (s is Blue Sky, all year). Kuma Sensei is Blue Sky in other colours: data-kuma on top. Lovely Chocolate adds data-val to that.
     if(look==='now')delete root.dataset.look;else root.dataset.look='winter';
-    if(ny){root.dataset.ny=ny.scene;document.querySelectorAll('.ny[data-slot]').forEach(el=>{el.dataset.c=ny.cast[el.dataset.slot];});}else if(look==='sky'||look==='kuma'){root.dataset.ny='s';document.querySelectorAll('.ny[data-slot]').forEach(el=>{el.dataset.c='kuma';});}else delete root.dataset.ny;
-    if(look==='kuma')root.dataset.kuma='1';else delete root.dataset.kuma;
-    document.getElementById('settingZapLabel').textContent=ny?'お正月のエフェクト':look==='sky'||look==='kuma'?'クマ先生とボタンの動き':look==='winter'?'雪のエフェクト':'電撃エフェクト';
+    if(ny){root.dataset.ny=ny.scene;document.querySelectorAll('.ny[data-slot]').forEach(el=>{el.dataset.c=ny.cast[el.dataset.slot];});}else if(['sky','kuma','choco'].includes(look)){root.dataset.ny='s';document.querySelectorAll('.ny[data-slot]').forEach(el=>{el.dataset.c='kuma';});}else delete root.dataset.ny;
+    if(look==='kuma'||look==='choco')root.dataset.kuma='1';else delete root.dataset.kuma;if(look==='choco')root.dataset.val='1';else delete root.dataset.val;
+    document.getElementById('settingZapLabel').textContent=ny?'お正月のエフェクト':['sky','kuma','choco'].includes(look)?'クマ先生とボタンの動き':look==='winter'?'雪のエフェクト':'電撃エフェクト';
   };
   const set=(k,v)=>{saved={...saved,[k]:v};apply();try{localStorage.setItem(KEY,JSON.stringify(saved));return true;}catch(e){return false;}};
   if(!get('nyStart'))set('nyStart',japanDay());
@@ -2226,6 +2255,7 @@ updatePrevious();renderExtras();
   const winter=()=>!!document.documentElement.dataset.look;
   const tone=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   function crystal(r,color,w){
+    if(document.documentElement.dataset.val)return choco(r>40?r*.7:r);
     if(ny()==='s')return dumbbell(r>40?r*.7:r);
     if(ny()&&ny()!=='b')return plum(r>40?r*.55:r,color);
     const el=document.createElementNS(NS,'path');let d='';
@@ -2242,6 +2272,7 @@ updatePrevious();renderExtras();
   const ny=()=>document.documentElement.dataset.ny||'';
   function plum(r,color){const g=document.createElementNS(NS,'g');for(let i=0;i<6;i++){const c=document.createElementNS(NS,'circle'),t=i*Math.PI*.4,k=i<5;c.setAttribute('cx',k?Math.sin(t)*r*.55:0);c.setAttribute('cy',k?-Math.cos(t)*r*.55:0);c.setAttribute('r',k?r*.46:r*.24);c.setAttribute('fill',k?color:'#ffd34d');g.appendChild(c);}return g;}
   // Blue Sky: a little dumbbell, outlined like the bear's picture.
+  function choco(r){const g=document.createElementNS(NS,'g'),k=r/50,c=++chocoAt%3;g.innerHTML=`<g transform="scale(${k}) rotate(${c*14-14}) translate(-50 -46)"><path d="'+heart+'" fill="${['#ff3f8a','#6b3422','#ffb3cc'][c]}" stroke="#3a1a10" stroke-width="6"/><path d="M22 30C22 22 28 18 33 18" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/></g>`;return g;}let chocoAt=0;
   function dumbbell(r){const g=document.createElementNS(NS,'g'),k=r/12;g.innerHTML=`<g transform="scale(${k}) rotate(-20)" stroke="#131a2b" stroke-width="1.6" stroke-linejoin="round"><path fill="#f3e4c9" d="M-7-1.6H7V1.6H-7Z"/><path fill="#ff6a1f" d="M-8.5-6h4V6h-4ZM4.500-6h4V6h-4Z"/><path fill="#ff8c3d" d="M-11.500-3.800h3v7.600h-3ZM8.500-3.800h3v7.600h-3Z"/></g>`;return g;}
   const coin=(x,y,d)=>`<g transform="translate(${x} ${y}) scale(${d/100})"><circle cx="50" cy="50" r="46" fill="#0a3cff" stroke="#131a2b" stroke-width="7"/><svg x="6" y="6" width="88" height="88" viewBox="190 0 400 400" style="border-radius:50%;overflow:hidden"><image width="560" height="507" x="98" y="18" href="${nyUrl('kuma','')}"/></svg></g>`;
   const nyUrl=(c,p)=>{const i=document.createElement('i');i.className='ny';i.dataset.c=c;i.dataset.p=p;document.body.appendChild(i);const u=getComputedStyle(i).backgroundImage.slice(5,-2);i.remove();return u;};
@@ -2257,7 +2288,7 @@ updatePrevious();renderExtras();
   }
   function snowPop(el,color,size){
     if(layer.childElementCount>140)return;
-    const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0},x=r.left+r.width/2,y=r.top+r.height/2,ice=tone('--w-ice'),pale=tone('--w-snow'),tones=ny()==='s'?['#ff6a1f','#fff','#ffd9a0',color||'#2f6bff']:[ice,pale,ice,color||pale];
+    const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0},x=r.left+r.width/2,y=r.top+r.height/2,ice=tone('--w-ice'),pale=tone('--w-snow'),tones=document.documentElement.dataset.val?['#e5156a','#ffc2d6','#5a2b1c',color||'#ff3f8a']:ny()==='s'?['#ff6a1f','#fff','#ffd9a0',color||'#2f6bff']:[ice,pale,ice,color||pale];
     const n=[9,18,36][size],reach=[44,82,Math.min(innerWidth*.48,230)][size];
     for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rand(-.2,.2),d=reach*rand(.5,1),c=document.createElementNS(NS,'circle');c.setAttribute('r',rand(1.4,[2.8,4,5.5][size]).toFixed(1));c.setAttribute('fill',tones[i%4]);
       fly(c,x+Math.cos(a)*r.width*.35,y+Math.sin(a)*r.height*.35,Math.cos(a)*d,Math.sin(a)*d*(size===2?.8:1),{ms:rand(600,size===2?1100:850),fall:rand(12,34)});}
@@ -2475,7 +2506,7 @@ updatePrevious();renderExtras();
     ['.exercise-row','つぎに、種目','候補からえらぶか、自分で入力。前にやった種目なら、前回の重さと回数が自動で入るよ。'],
     ['#setList','重さと回数を入れる','重さは「−」「＋」で2.5kgずつ変えられるよ。おもりなしの日は「自重」を押してね。'],
     ['#submitLabel','終わったら、保存','押すと記録できて、カレンダーのその日に部位の色がつくよ。'],
-    ['.tabs','ふり返りは、ここから','「履歴」で前の記録、「分析」で成長グラフが見られるよ。'],
+    ['.tabs','ふり返りは、ここから','「履歴」で前の記録、「分析」で成長グラフと最大重量の計算が見られるよ。'],
     ['','さあ、最初の1セット！','記録はこの端末の中だけに保存されるよ。「履歴」の「バックアップ」で、ときどき控えを残してね。']
   ];
   // ---- the mouth follows the words: wide for a, middle for e and o, small for i and u, closed for n and at commas. Kanji take turns.
@@ -2547,7 +2578,10 @@ updatePrevious();renderExtras();
     const list=entries().filter(x=>x&&typeof x.exercise==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)),today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo'}).format(new Date());
     const done=list.filter(x=>x.date===today).length,past=list.filter(x=>x.date<today).sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0))[0];
     const days=past?Math.round((Date.parse(today)-Date.parse(past.date))/864e5):0;
-    const text=done?`今日は${done}つ記録したね。ナイス！`:past?`前回は${days===1?'きのう':days+'日前'}、${past.exercise.trim()}だったね。`:'最初の1セット、いってみよう！';
+    // Weeks in a row with training, Sunday to Saturday as in the calendar. This week counts once it has a day; until then the run up to last week stands. A gap is never mentioned.
+    const week=d=>Math.floor((Date.parse(d)/864e5+4)/7),weeks=new Set(list.filter(x=>x.date<=today).map(x=>week(x.date))),now=week(today);let run=0;for(let w=weeks.has(now)?now:now-1;weeks.has(w);w--)run++;
+    const praise=run>1?`${run}週つづいてるね、${run>=12?'さすが！':run>=4?'すごい！':'いい感じ！'}`:'';
+    const text=done?praise+`今日は${done}つ記録したね。${praise?'':'ナイス！'}`:past?praise+`前回は${days===1?'きのう':days+'日前'}、${[...past.exercise.trim()].length>12?[...past.exercise.trim()].slice(0,11).join('')+'…':past.exercise.trim()}だったね。`:'最初の1セット、いってみよう！';
     if(say.textContent!==text){say.textContent=text;setTimeout(sayIt,700);}
   }
   speak();new MutationObserver(speak).observe($('todayList'),{childList:true});document.addEventListener('torelog:saved',speak);document.addEventListener('visibilitychange',()=>{if(!document.hidden)speak();});
@@ -2650,6 +2684,25 @@ updatePrevious();renderExtras();
     const l=$(list),b=$(button),show=()=>{const v=all(),date=l.dataset.date,has=v.some(x=>x.date===date);b.hidden=!has;if(has)b.textContent=date===today()?'今日のメニューをシェア':'この日のメニューをシェア';};
     new MutationObserver(show).observe(l,{childList:true});b.addEventListener('click',()=>open(l.dataset.date,b));show();
   }
+})();
+</script>
+<script>
+/* One-rep max from a weight and a number of reps, with the same formula as the growth graphs. It starts from the person's latest set. Nothing here is saved. */
+(()=>{
+  const $=id=>document.getElementById(id),w=$('rmWeight'),r=$('rmReps'),out=$('rmOut'),from=$('rmFrom');let touched=false;
+  const num=v=>{const t=String(v).normalize('NFKC').replace(',','.').trim();return /^\d+(\.\d+)?$/.test(t)?Number(t):NaN;},fmt=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:1});
+  function show(){
+    const a=num(w.value),b=num(r.value),empty=!w.value.trim()||!r.value.trim(),ok=a>0&&a<=1000&&Number.isInteger(b)&&b>=1&&b<=30;
+    if(!ok){out.textContent=empty?'重さと回数を入れると、すぐ出るよ':'重さは1000kgまで、回数は1〜30回で入れてね';return;}
+    const max=b===1?a:a*(1+b/30),big=document.createElement('b'),sub=document.createElement('small');big.textContent=fmt(max)+' kg';sub.textContent=`10回なら約${fmt(Math.floor(max/(1+10/30)/2.5)*2.5)}kgが目安`;out.replaceChildren('1回だけなら約',big,sub);
+  }
+  function fill(){
+    if(touched)return;let x=null;try{x=JSON.parse(localStorage.getItem('torelog.entries.v2')||'[]').filter(e=>!e.noSets&&(e.setsData||[]).some(s=>s.weight>0&&s.reps>=1&&s.reps<=30)).sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0))[0];}catch(e){}
+    from.hidden=!x;w.value=r.value='';
+    if(x){const s=x.setsData.filter(s=>s.weight>0&&s.reps>=1&&s.reps<=30).sort((a,b)=>b.weight*(b.reps===1?1:1+b.reps/30)-a.weight*(a.reps===1?1:1+a.reps/30))[0];w.value=s.weight;r.value=s.reps;from.textContent=`最近の「${x.exercise}」の記録を入れてあるよ`;}show();
+  }
+  for(const el of [w,r])el.addEventListener('input',()=>{touched=true;from.hidden=true;show();});
+  document.querySelectorAll('[data-tab="analysis"]').forEach(b=>b.addEventListener('click',()=>{touched=false;fill();}));fill();
 })();
 </script>
 </body>
