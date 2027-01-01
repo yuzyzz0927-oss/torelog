@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#161337">
   <meta name="description" content="セットごとの重量と回数、総重量、推定1RMが分かる筋トレ記録アプリ">
-  <meta name="torelog-build" content="20270102-v1.7a">
+  <meta name="torelog-build" content="20270102-v1.7b">
   <title>クマ先生のトレログ | 筋トレ記録</title>
   <style>
 :root{color-scheme:dark;--bg:#11102a;--panel:#1d1b3c;--panel2:#262348;--line:#423b68;--fg:#fcf9ff;--muted:#b8b2d7;--cyan:#45e5fa;--pink:#ff69bb;--orange:#ffbd61;--lime:#b3fc73;--purple:#aa8bff;--shadow:0 15px 38px #07051166}
@@ -923,18 +923,22 @@ html[data-kuma][data-ny="s"][data-look] .march>.lead{width:86px;right:max(30px,c
 .with-ny .look-pair .look-card .pic{height:clamp(70px,10vh,100px)!important}.with-ny .look-pair .look-card[data-first="now"] .pic{height:44px!important}
 .look-pair .look-card .day,.with-ny .look-ny .day{display:none}
 /* the day's training as a picture */
-.share-day{display:block;width:100%;min-height:48px;margin-top:12px;font-weight:800}.share-day[hidden]{display:none}
+.share-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-10px -6px -10px 0;padding:0;border:0;border-radius:12px;background:none;color:var(--w-ac-t,#d9ff43)}.share-icon[hidden]{display:none}
+.share-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.share-icon:active{opacity:.6}
+@media(max-width:359px){.main-calendar .cal-year{display:block}}
+.look-news{position:fixed;z-index:29;left:50%;translate:-50% 0;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;width:min(calc(100% - 20px),460px);padding:8px 8px 8px 14px;border:1px solid var(--w-l,#3a3f41);border-radius:14px;background:var(--w-c,#1b1f20);color:var(--w-ink,#fff);box-shadow:0 8px 26px #0007}
+.look-news[hidden]{display:none}.look-news p{flex:1;margin:0;font-size:13px;line-height:1.5;word-break:auto-phrase}
+.look-news button{flex:none;min-height:44px;padding:0 9px;border:0;background:none;color:var(--w-ac-t,#d9ff43);font-size:14px;font-weight:800;white-space:nowrap}#lookNewsClose{color:var(--w-sub,#c9cdc9)}
+.share-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.topline:has(.share-icon) h3{margin-right:auto}.share-line .share-icon{margin-block:10px -6px}.main-calendar .share-icon{order:-1;margin:-6px auto -6px -2px}.main-calendar #calTitle{margin-right:0}.share-month{display:flex;align-items:center}.share-month .share-icon{margin:-4px -8px -4px 0}
 .share{position:fixed;inset:0;z-index:61;display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));background:#06103cd9;color:#131a2b}
 .share[hidden]{display:none}
 .share-box{width:min(100%,400px);padding:14px;border:3px solid #131a2b;border-radius:20px;background:#fff}
 .share-box h2{margin:0 0 10px;font-size:18px;line-height:1.4;font-weight:900;letter-spacing:0;color:#131a2b}
-.share-box img{display:block;width:auto;max-width:100%;max-height:calc(100dvh - 290px);margin:auto;aspect-ratio:4/5;border-radius:12px;-webkit-touch-callout:default}
+.share-box img{display:block;width:auto;max-width:100%;max-height:calc(100dvh - 230px);margin:auto;aspect-ratio:4/5;border-radius:12px;-webkit-touch-callout:default}
 .share-box p{margin:10px 0 0;font-size:13px;line-height:1.6;letter-spacing:0;color:#4a5878;word-break:auto-phrase}
 .share-foot{display:flex;gap:10px;margin-top:12px}.share-foot button{min-height:48px;border-radius:13px;font-size:16px;font-weight:900;letter-spacing:0}
 #shareClose{padding:0 16px;border:0;background:none;color:#4a5878}#shareGo{flex:1;border:2.5px solid #131a2b;background:#ff7a2b;color:#131a2b}
 .share button:focus-visible{outline:3px solid #0a3ce0;outline-offset:3px}
-.share-back{display:flex;gap:8px;margin-top:10px}.share-back button{flex:1;min-height:44px;padding:0 4px;border:2px solid #aec3f3;border-radius:12px;background:#edf3ff;color:#131a2b;font-size:min(14px,3.6vw);white-space:nowrap;font-weight:800;letter-spacing:-.02em}
-.share-back button[aria-pressed="true"]{border-color:#131a2b;background:#ffe3cf}
 /* Kuma Sensei: a vivid orange line along the lower edge of the blue header. The bears stand on it and the card starts just below */
 html[data-kuma][data-ny="s"][data-look] .date-line::before,html[data-kuma][data-ny="s"][data-look] #history::before,html[data-kuma][data-ny="s"][data-look] #analysis::before{box-sizing:border-box;border-bottom:7px solid #ff6a13;-webkit-mask-image:none;mask-image:none}
 html[data-kuma][data-ny="s"][data-look] .date-line{margin-bottom:185px}html[data-kuma][data-ny="s"][data-look] .date-line::before{bottom:-173px}
@@ -973,6 +977,7 @@ html[data-val][data-kuma][data-ny="s"][data-look] .toast{color:#fff}
 .rm-row label{font-size:13px}.rm-row input{font-size:22px!important;font-weight:800;text-align:center}
 .rm-out{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 10px;min-height:64px;margin:14px 0 0;padding:10px;border-radius:12px;background:var(--w-f,#1d2023);font-size:14px;font-weight:700;text-align:center}
 .rm-out b{font-size:38px;line-height:1.15;font-weight:900;color:var(--w-ac-t,#d9ff43);font-variant-numeric:tabular-nums}.rm-out small{flex-basis:100%;font-size:13px;color:var(--w-sub,#9b9ea1)}
+@media(max-width:359px){#history .history-month{flex-wrap:nowrap;gap:4px}#history .history-month .ghost{padding-inline:8px}}
 /* look switch in the settings card */
 .look-toggle{width:100%;margin-top:10px;min-height:52px;padding-inline:6px;white-space:nowrap;font-size:min(16px,4.3vw);font-weight:800;color:var(--w-ink,#f5f5f3)}
 </style>
@@ -1020,10 +1025,10 @@ html[data-val][data-kuma][data-ny="s"][data-look] .toast{color:#fff}
         
       </form>
     </div>
-    <div class="card has-peek"><div class="peek p-bear" aria-hidden="true"><i class="ny" data-slot="0" data-p="zen"></i><svg class="head" viewBox="0 0 48 42"><use href="#headBear"/></svg><i></i><i></i></div><div class="topline"><h3 id="selectedDateRecordHeading">今日の記録</h3><span class="tag" id="todayTag">0件</span></div><div id="todayList" class="list"></div><button type="button" id="shareToday" class="ghost share-day" hidden></button></div>
+    <div class="card has-peek"><div class="peek p-bear" aria-hidden="true"><i class="ny" data-slot="0" data-p="zen"></i><svg class="head" viewBox="0 0 48 42"><use href="#headBear"/></svg><i></i><i></i></div><div class="topline"><h3 id="selectedDateRecordHeading">今日の記録</h3><span class="tag" id="todayTag">0件</span><button type="button" id="shareToday" class="share-icon" aria-label="シェア" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5.5v11.5h13V9H16M12 15V3M8 6.8l4-4 4 4"/></svg></button></div><div id="todayList" class="list"></div></div>
   </section>
   <section id="history" class="panel" aria-label="履歴"><div class="march" aria-hidden="true"><div class="nyrow"><i class="ny" data-slot="0" data-p="run"></i><i class="ny" data-slot="1" data-p="run"></i><i class="ny" data-slot="2" data-p="run"></i></div><div class="ground"></div><div class="row"><svg class="peng" viewBox="0 0 34 38"><use href="#penguin"/></svg><svg class="peng" viewBox="0 0 34 38"><use href="#penguin"/></svg><svg class="peng" viewBox="0 0 34 38"><use href="#penguin"/></svg></div></div>
-    <div class="card"><h3 class="visually-hidden">トレーニング履歴</h3><div class="btnrow history-month"><button type="button" id="historyPrev" class="ghost tiny">◀ 前月</button><strong id="historyMonth"></strong><button type="button" id="historyNext" class="ghost tiny">翌月 ▶</button></div><div id="historyCalendar" class="cal-grid" aria-label="日付を選んで記録を見る"></div><div id="historyKey" class="cal-key" aria-label="色の説明"></div><h3 id="historyDayTitle">選択日の記録</h3><div id="historyList" class="list"></div><button type="button" id="shareHistory" class="ghost share-day" hidden></button><div class="history-total">その日の総重量 <strong id="historyTotal">0 kg</strong></div><div id="historyPhotoSection" class="history-photos" hidden><h3 class="history-photo-title">写真</h3><div id="historyPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div></div>
+    <div class="card"><h3 class="visually-hidden">トレーニング履歴</h3><div class="btnrow history-month"><button type="button" id="historyPrev" class="ghost tiny">◀ 前月</button><span class="share-month"><strong id="historyMonth"></strong><button type="button" id="shareMonth" class="share-icon" aria-label="シェア" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5.5v11.5h13V9H16M12 15V3M8 6.8l4-4 4 4"/></svg></button></span><button type="button" id="historyNext" class="ghost tiny">翌月 ▶</button></div><div id="historyCalendar" class="cal-grid" aria-label="日付を選んで記録を見る"></div><div id="historyKey" class="cal-key" aria-label="色の説明"></div><div class="share-line"><h3 id="historyDayTitle">選択日の記録</h3><button type="button" id="shareHistory" class="share-icon" aria-label="シェア" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5.5v11.5h13V9H16M12 15V3M8 6.8l4-4 4 4"/></svg></button></div><div id="historyList" class="list"></div><div class="history-total">その日の総重量 <strong id="historyTotal">0 kg</strong></div><div id="historyPhotoSection" class="history-photos" hidden><h3 class="history-photo-title">写真</h3><div id="historyPhotoList" class="day-photo-list" aria-label="この日の写真"></div></div></div>
     <div class="card has-peek"><div class="peek p-fox" aria-hidden="true"><i class="ny" data-slot="2" data-p="cross"></i><svg class="head" viewBox="0 0 48 44"><use href="#headFox"/></svg><i></i><i></i></div><h3>バックアップ</h3><div class="backup-help"><p>記録は、このiPhoneの中だけに保存されています。アプリを削除すると、記録も消えてしまいます。</p><p>「保存」を押すと、記録のコピーをファイルとして残せます。アプリを入れ直したときや機種変更のあとに、「読み込み」でそのファイルを選ぶと、記録を元に戻せます。</p><ul><li>保存先は、「“ファイル”に保存」から「iCloud Drive」を選ぶのがおすすめです。</li><li>コピーに入るのは、保存した時点までの記録です。ときどき保存してください。</li><li>読み込むと、今ある記録は、ファイルの中の記録に置き換わります。</li></ul><p class="csv-help">「CSV」を押すと、記録を表の形のファイルにして書き出せます。ExcelやNumbersなどで開いて、一覧で見たいときに使います。CSVはアプリに読み込めないので、記録を戻すためのコピーは「保存」で残してください。</p></div><div class="btnrow"><button type="button" id="exportJson" class="secondary">保存</button><button type="button" id="importJson" class="ghost">読み込み</button><button type="button" id="exportCsv" class="ghost">CSV</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div>
   </section>
   <section id="analysis" class="panel" aria-label="分析"><div class="march" aria-hidden="true"><i class="ny l" data-slot="2" data-p="wow"></i><i class="ny r" data-slot="1" data-p="cross"></i><i class="ny lead" data-slot="0" data-p="point"></i><div class="ground"></div><svg class="bear" viewBox="-22 0 124 96"><g class="body"><ellipse cx="25" cy="90" rx="11" ry="5.5" fill="#fff"/><ellipse cx="55" cy="90" rx="11" ry="5.5" fill="#fff"/><path fill="#fff" d="M14 70C14 54 24 47 40 47S66 54 66 70C66 85 58 92 40 92S14 85 14 70Z"/><ellipse cx="40" cy="73" rx="16" ry="15" fill="#e3ecf9"/><ellipse cx="23" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><ellipse cx="57" cy="91" rx="5" ry="2.6" fill="#c3d5ee"/><svg class="bear-head" x="15" y="14" width="50" height="43.75" viewBox="0 0 48 42" overflow="visible"><use href="#headBear" width="48" height="42"/><path class="crown" fill="#ffd34d" stroke="#e0a21c" stroke-width=".8" d="M12 5 10-9l8 6 6-9 6 9 8-6-2 14Z"/></svg></g><g class="arm" fill="none" stroke-linecap="round"><path stroke="#b9cbe6" stroke-width="11.5" d="M19 60 5 19M61 60 75 19"/><path stroke="#fff" stroke-width="9.5" d="M19 60 5 19M61 60 75 19"/></g><g class="bar"><rect x="-20" y="14" width="120" height="3.6" rx="1.8" fill="#dbe6f5"/><rect x="-16" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="-9.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><rect x="89.5" y="3" width="6.5" height="26" rx="2.5" fill="#ff6b81"/><rect x="84.5" y="6.5" width="5" height="19" rx="2" fill="#ffd34d"/><g fill="#fff" stroke="#b9cbe6"><circle cx="5" cy="16" r="6.2"/><circle cx="75" cy="16" r="6.2"/></g></g></svg></div>
@@ -1034,7 +1039,7 @@ html[data-val][data-kuma][data-ny="s"][data-look] .toast{color:#fff}
   </section>
 
   <div id="record-extras">
-  <div class="card main-calendar"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div class="key-row"><div id="calKey" class="cal-key" aria-label="色の説明"></div><button type="button" id="openPartDialog" class="add-part" aria-label="自分の項目を追加" aria-haspopup="dialog">＋</button></div><button type="button" id="openRemovePart" class="ghost remove-part-open" aria-haspopup="dialog" hidden>足した項目を消す</button><details id="paintTools" class="paint-tools"><summary>自分で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button><button type="button" class="part-button" data-part="お尻" aria-pressed="false">尻</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
+  <div class="card main-calendar"><h3>部位カレンダー</h3><div class="btnrow history-month"><button id="calPrev" class="ghost tiny" type="button">◀ 前月</button><span id="calTitle"></span><button type="button" id="shareCal" class="share-icon" aria-label="シェア" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5.5v11.5h13V9H16M12 15V3M8 6.8l4-4 4 4"/></svg></button><button id="calNext" class="ghost tiny" type="button">翌月 ▶</button></div><div id="calGrid" class="cal-grid"></div><div class="key-row"><div id="calKey" class="cal-key" aria-label="色の説明"></div><button type="button" id="openPartDialog" class="add-part" aria-label="自分の項目を追加" aria-haspopup="dialog">＋</button></div><button type="button" id="openRemovePart" class="ghost remove-part-open" aria-haspopup="dialog" hidden>足した項目を消す</button><details id="paintTools" class="paint-tools"><summary>自分で色を塗る</summary><p class="cal-help">部位を選んで、日付をタップ</p><div id="calendarPartButtons" class="part-buttons calendar-parts" role="group" aria-label="カレンダーに塗る部位"><button type="button" class="part-button" data-part="胸" aria-pressed="false">胸</button><button type="button" class="part-button" data-part="背中" aria-pressed="false">背</button><button type="button" class="part-button" data-part="足" aria-pressed="false">足</button><button type="button" class="part-button" data-part="肩" aria-pressed="false">肩</button><button type="button" class="part-button" data-part="お腹" aria-pressed="false">腹</button><button type="button" class="part-button" data-part="腕" aria-pressed="false">腕</button><button type="button" class="part-button" data-part="お尻" aria-pressed="false">尻</button></div><div id="customCalendarParts" class="custom-calendar-parts"></div><div class="calendar-reset-row"><button id="calendarResetMode" type="button" aria-pressed="false">↺ リセット</button><span>手で塗った色だけ消せます</span></div></details></div>
   <div class="card volume-summary-card has-peek"><div class="peek p-rabbit" aria-hidden="true"><i class="ny" data-slot="1" data-p="wow"></i><svg class="head" viewBox="0 0 48 58"><use href="#headRabbit"/></svg><i></i><i></i></div>
       <h3>総重量</h3><div class="volume-summary">
         <div class="volume-summary-item"><div class="volume-summary-label" id="todayVolumeLabel">今日</div><strong id="todayVolumeTotal">0 <small>kg</small></strong><div id="todayVolumeComparison" class="volume-comparison" aria-live="polite"></div></div>
@@ -1080,8 +1085,8 @@ html[data-val][data-kuma][data-ny="s"][data-look] .toast{color:#fff}
   <p id="lookFirstNote">どれもいつでも切り替えられます</p><button type="button" id="lookClose" hidden>とじる</button>
 </div></div>
 <div id="guide" class="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle" aria-describedby="guideText"><div id="guideSpot" class="guide-spot none"></div><div id="guideTalk" class="guide-talk"><i class="kuma" aria-hidden="true"></i><i class="pose" data-k="good" aria-hidden="true"></i><div class="guide-box"><div aria-live="polite"><h2 id="guideTitle"></h2><p id="guideText"></p></div><div class="guide-foot"><span id="guideDots" class="guide-dots" aria-hidden="true"></span><button type="button" id="guideSkip">とばす</button><button type="button" id="guideNext">つぎへ</button></div></div></div></div>
-<div id="share" class="share" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle"><div class="share-box"><h2 id="shareTitle">メニューをシェア</h2><img id="shareImg" alt=""><div class="share-back" role="group" aria-label="背景"><button type="button" id="shareCamera">写真を撮る</button><button type="button" id="sharePick">写真をえらぶ</button><button type="button" id="shareBear">クマ先生</button></div><input id="shareCameraFile" type="file" accept="image/*" capture="environment" hidden><input id="sharePickFile" type="file" accept="image/*" hidden><p id="shareNote" aria-live="polite"></p><div class="share-foot"><button type="button" id="shareClose">とじる</button><button type="button" id="shareGo">シェアする</button></div></div></div>
-<div id="cheer" class="cheer" aria-hidden="true"></div>
+<div id="share" class="share" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle"><div class="share-box"><h2 id="shareTitle">記録をシェア</h2><img id="shareImg" alt=""><p id="shareNote" aria-live="polite"></p><div class="share-foot"><button type="button" id="shareClose">とじる</button><button type="button" id="shareGo">シェアする</button></div></div></div>
+<div id="lookNews" class="look-news" role="status" hidden><p>新しいデザインが増えました。今のデザインはそのままです。</p><button type="button" id="lookNewsOpen">見てみる</button><button type="button" id="lookNewsClose">とじる</button></div><div id="cheer" class="cheer" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 /* App settings, kept on this device. Add a default here and a .setting-row in the settings card for each new one. */
@@ -1121,7 +1126,9 @@ window.torelogSettings=(()=>{
   // Asked once: as long as no look has been saved on this device, once when Blue Sky is new to it, and once each January by those not using the New Year look.
   // The same screen opens from the settings at any time, with the look in use marked.
   const first=document.getElementById('lookFirst'),page=document.querySelector('.page'),design=document.getElementById('designOpen'),shut=document.getElementById('lookClose');
-  function showLooks(fromSettings){
+  let stay=false;
+  function showLooks(fromSettings,fromNews=false){
+    stay=fromNews;
     const ny=newYear(),[,m,d]=japanDay().split('-').map(Number);
     first.querySelectorAll('.day').forEach(el=>{el.innerHTML=`<b>${m}</b>月<b>${d}</b>日`;});
     first.classList.toggle('with-ny',!!ny);if(ny){first.querySelector('.look-ny').dataset.ny=ny.scene;first.querySelectorAll('.ny[data-slot]').forEach(el=>{el.dataset.c=ny.cast[el.dataset.slot];});}
@@ -1129,7 +1136,7 @@ window.torelogSettings=(()=>{
     first.classList.toggle('from-settings',fromSettings);first.classList.remove('leaving');shut.hidden=!fromSettings;document.getElementById('lookFirstTitle').textContent=fromSettings?'デザインの変更':'どれで使いますか？';
     first.hidden=false;first.scrollTop=0;page.inert=true;document.body.style.overflow='hidden';if(fromSettings)shut.focus({preventScroll:true});
   }
-  const back=()=>{page.inert=false;document.body.style.overflow='';if(first.classList.contains('from-settings')){design.scrollIntoView({block:'center',behavior:'instant'});design.focus({preventScroll:true});}};
+  const back=()=>{page.inert=false;document.body.style.overflow='';if(!stay&&first.classList.contains('from-settings')){design.scrollIntoView({block:'center',behavior:'instant'});design.focus({preventScroll:true});}};
   design.addEventListener('click',()=>showLooks(true));
   shut.addEventListener('click',()=>{first.hidden=true;back();});
   first.addEventListener('keydown',e=>{
@@ -1141,8 +1148,13 @@ window.torelogSettings=(()=>{
     choose(card.dataset.first);back();
     first.classList.add('leaving');setTimeout(()=>{first.hidden=true;},400);setTimeout(()=>document.dispatchEvent(new CustomEvent('torelog:look-chosen')),1100);window.torelogStorm?.();
   });
-  const january=newYear();
-  if(!('look' in saved)||!get('skyAsked')||(january&&get('look')!=='newyear'&&get('nyAsked')!==january.year))showLooks(false);
+  // People who used the app before this version keep the look they have: nothing opens over the app, only one small notice that can be closed. The full choice is for a first start, and for New Year from the next January.
+  const january=newYear(),used=('look' in saved)||(()=>{try{return JSON.parse(localStorage.getItem('torelog.entries.v2')||'[]').length>0;}catch(e){return true;}})(),news=document.getElementById('lookNews');
+  if(!get('skyAsked')&&used){
+    set('look',get('look'));set('skyAsked',true);set('guideSeen',true);if(january)set('nyAsked',january.year);
+    const hide=()=>{news.hidden=true;};news.hidden=false;
+    document.getElementById('lookNewsClose').addEventListener('click',hide);document.getElementById('lookNewsOpen').addEventListener('click',()=>{hide();showLooks(true,true);});document.addEventListener('torelog:saved',hide,{once:true});
+  }else if(!('look' in saved)||!get('skyAsked')||(january&&get('look')!=='newyear'&&get('nyAsked')!==january.year))showLooks(false);
   zap.addEventListener('change',()=>set('zap',zap.checked));
   return{get,set,apply};
 })();
@@ -1447,6 +1459,12 @@ updatePrevious();renderExtras();
     try{const file=new File([blob],filename,{type});if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[file]});return true;}}catch(e){if(e&&e.name==='AbortError')return false;if(retryIfBlocked&&e&&e.name==='NotAllowedError')return 'blocked';}
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);return true;}
   window.torelogDownload=download;window.torelogNotify=notify;
+  // One month as the calendar shows it: the colours of each day with a record or a painted part.
+  window.torelogMonth=which=>{
+    const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+(which==='parts'?monthOffset:historyMonthOffset));const y=d.getFullYear(),m=d.getMonth(),used=new Set(),order=[...partOrder,...customParts.map(x=>x.id)];
+    const days=Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>{const key=iso(new Date(y,m,i+1)),parts=partsForDay(key);parts.forEach(p=>used.add(p));return parts.length?parts.map(partColorOf):entries.some(e=>e.date===key)?[UNKNOWN_PART_COLOR]:null;});
+    return {y,m:m+1,now:iso(new Date(y,m,1)).slice(0,7)===japanDate().slice(0,7),days,key:order.filter(p=>used.has(p)).map(p=>({name:customParts.find(x=>x.id===p)?.name||p,color:partColorOf(p)}))};
+  };
   $('exportCsv').addEventListener('click',()=>{const cols=['日付','種目','セット番号','重量(kg)','回数','総重量(kg)','推定1RM(kg)','メモ','時間(分)'];const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=sorted(entries).flatMap(x=>x.setsData.map((s,i)=>[x.date,x.exercise,...(x.noSets?['','','','','']:[i+1,s.weight,s.reps,s.weight*s.reps,oneRm(s.weight,s.reps)??'']),x.memo||'',x.durationMinutes||''].map(q).join(',')));download('torelog-'+today+'.csv',[cols.map(q).join(','),...rows].join('\r\n'),'text/csv;charset=utf-8').then(ok=>{if(ok)notify('セットごとのCSVを出力したよ')});});
   const MAX_BACKUP_BYTES=300_000_000,MAX_PHOTO_BYTES=200_000_000;
   const blobToBase64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
@@ -2302,7 +2320,7 @@ updatePrevious();renderExtras();
 
   document.addEventListener('click',e=>{
     if(!window.torelogSettings.get('zap'))return;
-    if(winter()){const b=e.target.closest('button,summary');if(!b||b.disabled||b.matches('.look-toggle,.guide button,.share button,.share-day'))return;
+    if(winter()){const b=e.target.closest('button,summary');if(!b||b.disabled||b.matches('.look-toggle,.guide button,.share button,.share-icon'))return;
       if(b.matches('.part-button')){if(b.getAttribute('aria-pressed')!=='true'){snowPop(b,partColor(b),1);if(ny()!=='s')headPop(b);}}
       else if(b.matches('.save-exercise'))snowPop(b,null,2);else if(!b.matches('.step-btn'))snowPop(b,null,0);
       return;}
@@ -2588,7 +2606,7 @@ updatePrevious();renderExtras();
 })();
 </script>
 <script>
-/* The day's menu as one picture: on a photo taken or chosen here, or with the bear. It is drawn on this device when asked for, shown first, and leaves the app only through the share sheet the person opens. */
+/* The day's records, or the month's calendar, as one picture in the colours of the look in use. It is drawn on this device when asked for, shown first, and leaves the app only through the share sheet the person opens. */
 (()=>{
   const $=id=>document.getElementById(id),box=$('share'),img=$('shareImg'),W=1080,H=1350,INK='#131a2b',FONT='-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif';
   const all=()=>{try{const v=JSON.parse(localStorage.getItem('torelog.entries.v2')||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
@@ -2606,83 +2624,107 @@ updatePrevious();renderExtras();
     const i=document.createElement('i');i.className='pose';i.dataset.k=kind;i.style.visibility='hidden';document.body.appendChild(i);const url=getComputedStyle(i).backgroundImage.replace(/^url\(["']?|["']?\)$/g,'');i.remove();
     const p=new Image();p.src=url;await p.decode();return p;
   }
-  async function draw(date,photo){
-    const list=all(),day=dayOf(list,date),bests=bestsOf(list,date);if(!day.length)return null;
-    const lead=day.find(x=>bests.has(x.id))||day[day.length-1],bear=await picture(window.torelogPose(lead));
+  // The frame of the picture for each look: background, its pattern, strong colour, what stands behind the bear, and the band at the bottom. The panel uses the look's own card colours.
+  const BLUE={bg:'#0a3cff',mark:'#2b5cff',hi:'#ffe2b0',halo:'#fff1d8',foot:'#ff7a2b',on:INK},LOOKS={now:{bg:'#0b0c0d',mark:'#1b2110',hi:'#d9ff43',halo:'#d9ff43',foot:'#d9ff43',on:'#111',dark:1},winter:{bg:'#14224f',mark:'#22356f',hi:'#a8e4ff',halo:'#e6f3ff',foot:'#a8e4ff',on:'#10204a',dark:1,snow:1},
+    c:{bg:'#b71f2a',mark:'#c8353f',hi:'#ffe08a',halo:'#fff8ec',foot:'#7e0f18',on:'#fff'},b:{bg:'#12183f',mark:'#1f2960',hi:'#ffd98a',halo:'#ffe6ae',foot:'#96151f',on:'#fff',dark:1},a:{bg:'#2b1236',mark:'#47204f',hi:'#ffd36b',halo:'#ffd36b',foot:'#c98a2c',on:'#2c0f33',dark:1},
+    s:{...BLUE,halo:'#a9c8ff',foot:'#fff'},kuma:BLUE,choco:{bg:'#ee1f6e',mark:'#f7609a',hi:'#ffdbe7',halo:'#ffd9e5',foot:'#5a2b1c',on:'#fff',heart:1}};
+  function look(){
+    const h=document.documentElement,d=h.dataset,v=(n,f)=>getComputedStyle(h).getPropertyValue(n).trim()||f,t=LOOKS[d.val?'choco':d.kuma?'kuma':d.ny||(d.look==='winter'?'winter':'now')]||LOOKS.now;
+    return {...t,line:t.dark?t.hi:INK,card:v('--w-c','#151819'),ink:v('--w-ink','#fff'),sub:v('--w-sub','#b9bcb9'),rule:v('--w-l','#363c3e'),cell:v('--w-f','#232628'),tag:v('--w-ac-b','#d9ff43'),tagOn:v('--w-on','#151715')};
+  }
+  // month: {y,m,now,days:[[colour,…] or null],key:[{name,color}]} from the app's own calendar
+  async function draw(date,month){
+    const list=month?[]:all(),day=dayOf(list,date),bests=bestsOf(list,date);if(!month&&!day.length)return null;
+    const L=look(),lead=day.find(x=>bests.has(x.id))||day[day.length-1],bear=await picture(month?'good':window.torelogPose(lead));
     const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
     const text=(t,x,y,size,color=INK,weight=900,max=0)=>{g.font=`${weight} ${size}px ${FONT}`;g.fillStyle=color;if(max){const k=Math.max(.68,Math.min(1,max/g.measureText(t).width));g.font=`${weight} ${size*k}px ${FONT}`;}if(max)while(g.measureText(t).width>max&&t.length>2)t=t.replace(/…$/,'').slice(0,-1)+'…';g.fillText(t,x,y);return g.measureText(t).width;};
-    const round=(x,y,w,h,r,fill,line=6)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=fill;g.fill();if(line){g.lineWidth=line;g.strokeStyle=INK;g.stroke();}};
+    const round=(x,y,w,h,r,fill,line=6,edge=INK)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=fill;g.fill();if(line){g.lineWidth=line;g.strokeStyle=edge;g.stroke();}};
     const shape=(pts,fill)=>{g.beginPath();pts.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();};
-    const [y,m,d]=date.split('-').map(Number),wd='日月火水木金土'[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
-    // The whole menu: every exercise with its sets, smaller when there are many. More than ten end in one line.
-    const MAX=10,shown=day.length>MAX?day.slice(0,MAX-1):day,n=shown.length+(day.length>MAX?1:0);
-    function menu(x,y,w,h,ink,sub,rule){
-      const rh=Math.min(150,h/n),big=Math.min(54,rh*.44),small=Math.min(40,rh*.35),y0=y+(h-rh*n)/2;
-      shown.forEach((e,i)=>{
-        const ty=y0+rh*i,best=bests.has(e.id),s=big*.56;g.font=`900 ${s}px ${FONT}`;const tw=best?g.measureText('自己ベスト').width+s*1.2:0,nx=text(String(e.exercise||''),x,ty+rh*.46,big,ink,900,w-(tw?tw+24:0));
-        if(best){round(x+nx+20,ty+rh*.46-big*.84,tw,big,big*.3,'#0a3cff',0);text('自己ベスト',x+nx+20+s*.6,ty+rh*.46-big*.14,s,'#fff');}
-        text(setText(e),x,ty+rh*.86,small,sub,700,w);if(i){g.fillStyle=rule;g.fillRect(x,ty,w,2);}
-      });
-      if(day.length>MAX)text(`ほか${day.length-MAX+1}種目`,x,y0+rh*(MAX-1)+rh*.62,big,sub);
-    }
+    const heart=(x,y,r,fill,line=0)=>{g.beginPath();g.moveTo(x,y+r*.95);g.bezierCurveTo(x-r*1.5,y-r*.05,x-r*.95,y-r*1.1,x,y-r*.45);g.bezierCurveTo(x+r*.95,y-r*1.1,x+r*1.5,y-r*.05,x,y+r*.95);g.closePath();g.fillStyle=fill;g.fill();if(line){g.lineWidth=line;g.strokeStyle=L.foot;g.stroke();}};
     const stand=(cx,foot,w,h)=>{const k=Math.min(w/bear.width,h/bear.height);g.drawImage(bear,cx-bear.width*k/2,foot-bear.height*k,bear.width*k,bear.height*k);};
-    if(photo){
-      // The photo fills the picture; the menu sits on a dark panel at the bottom, so faces stay clear.
-      const k=Math.max(W/photo.naturalWidth,H/photo.naturalHeight),pw=photo.naturalWidth*k,ph=photo.naturalHeight*k;g.fillStyle=INK;g.fillRect(0,0,W,H);g.drawImage(photo,(W-pw)/2,(H-ph)/2,pw,ph);
-      const ih=Math.min(620,n*112),py=H-ih-226,sh=g.createLinearGradient(0,py-120,0,py+40);sh.addColorStop(0,'#0b132b00');sh.addColorStop(1,'#0b132bb8');g.fillStyle=sh;g.fillRect(0,py-120,W,H);
-      const dw=text(`${m}月${d}日`,56,py+66,76,'#fff');text(`(${wd})`,56+dw+12,py+66,42,'#fff');g.fillStyle='#ff7a2b';g.fillRect(56,py+92,W-112,8);
-      stand(880,py+96,300,230);menu(56,py+108,W-112,ih,'#fff','#ffe2b8','#ffffff40');
-      text('クマ先生のトレログ　筋トレ記録',56,H-48,36,'#fff');
+    const halo=(x,y,r)=>{if(L.heart)return heart(x,y,r*1.06,L.halo,8);g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=L.halo;g.fill();g.lineWidth=6;g.strokeStyle=INK;g.stroke();};
+    g.fillStyle=L.bg;g.fillRect(0,0,W,H);
+    if(L.heart)for(const [x,y,r] of [[500,70,26],[930,80,36],[60,420,30],[420,520,24],[1010,420,28],[250,300,20],[610,190,18]])heart(x,y,r,L.mark);
+    else if(L.snow)for(let i=0;i<46;i++){g.beginPath();g.arc(i*397%W,i*i*53%620,3+i%4*2,0,7);g.fillStyle=i%3?'#ffffff59':'#ffffffb3';g.fill();}
+    else{shape([[1080,90],[560,330],[430,520],[1080,300]],L.mark);shape([[0,500],[330,370],[0,440]],L.mark);shape([[0,760],[420,560],[560,520],[0,860]],L.mark);}
+    if(month){
+      const n=month.days.filter(Boolean).length,cy=452,ch=744;
+      halo(866,cy-176,186);stand(866,cy+4,400,400);
+      text(month.now?'今月のトレーニング':`${month.y}年${month.m}月のトレーニング`,64,112,44,'#fff',900,580);
+      const w=text(String(n),58,312,210,L.hi);text('日',58+w+14,312,96,'#fff');text('行ったよ！',62,398,62,'#fff');
+      round(44,cy,W-88,ch,40,L.card,6,L.line);
+      const x0=80,cw=(W-160)/7,first=new Date(Date.UTC(month.y,month.m-1,1)).getUTCDay(),rows=Math.ceil((first+month.days.length)/7),y0=cy+132,rh=(ch-132-82)/rows;
+      text(`${month.y}年${month.m}月`,x0+6,cy+62,42,L.ink);
+      g.textAlign='center';[...'日月火水木金土'].forEach((t,i)=>text(t,x0+cw*(i+.5),cy+114,30,L.sub,800));
+      month.days.forEach((cs,i)=>{
+        const k=first+i,x=x0+k%7*cw+5,y=y0+Math.floor(k/7)*rh+5,w=cw-10,h=rh-10;let fill=L.cell;
+        if(cs){fill=g.createLinearGradient(x,0,x+w,0);cs.forEach((v,j)=>{fill.addColorStop(j/cs.length,v);fill.addColorStop((j+1)/cs.length,v);});}
+        round(x,y,w,h,16,fill,0);text(String(i+1),x+w/2,y+h/2+15,42,cs?'#000':L.sub,cs?900:700);
+      });
+      g.textAlign='left';
+      // The colours that appear this month, smaller when there are many.
+      let size=32;const wide=()=>{g.font=`800 ${size}px ${FONT}`;return month.key.reduce((a,p)=>a+g.measureText(p.name).width+size*2.1,0);};while(size>16&&wide()>W-170)size--;
+      const keys=[...month.key];while(keys.length&&(g.font=`800 ${size}px ${FONT}`,keys.reduce((a,p)=>a+g.measureText(p.name).width+size*2.1,0)>W-170))keys.pop();
+      let x=x0+6;for(const p of keys){round(x,cy+ch-52,size*.85,size*.85,6,p.color,0);x+=size*1.15;x+=text(p.name,x,cy+ch-52+size*.77,size,L.ink,800)+size*.95;}
     }else{
-      g.fillStyle='#ff7a2b';g.fillRect(0,0,W,H);
-      shape([[1080,90],[560,330],[430,520],[1080,300]],'#ff9a4f');shape([[0,500],[330,370],[0,440]],'#ff9a4f');shape([[0,760],[420,560],[560,520],[0,860]],'#ff8f40');
-      text(date===today()?'今日のメニュー':'トレーニングメニュー',64,104,42);const w=text(`${m}月${d}日`,58,224,112);text(`(${wd})`,58+w+18,224,56);
-      const ch=Math.max(400,Math.min(740,n*104+40)),cy=1196-ch,room=cy-262,rad=room/2;
-      g.beginPath();g.arc(745,cy-rad+10,rad,0,7);g.fillStyle='#fff1d8';g.fill();g.lineWidth=6;g.strokeStyle=INK;g.stroke();stand(745,cy+4,580,room);
-      const say=bests.size?['自己ベスト','更新！']:day.length>2?[`${day.length}種目`,'やったよ！']:['今日も','ナイス！'],q=Math.min(1,room/300),by=262+(room-190*q)/3;
-      round(56,by,350*q,190*q,34*q,'#fff');shape([[56+346*q,by+62*q],[56+384*q,by+92*q],[56+346*q,by+122*q]],'#fff');g.beginPath();g.moveTo(56+349*q,by+59*q);g.lineTo(56+386*q,by+92*q);g.lineTo(56+349*q,by+125*q);g.lineWidth=6;g.stroke();
-      text(say[0],56+34*q,by+80*q,52*q,INK,900,300*q);text(say[1],56+34*q,by+150*q,52*q,bests.size?'#0a3ce0':INK,900,300*q);
-      round(44,cy,W-88,ch,40,'#fffdf8');menu(84,cy+16,W-168,ch-32,INK,'#5a4632','#f0dcbc');
-      g.fillStyle='#0a3cff';g.fillRect(0,1226,W,124);g.fillStyle=INK;g.fillRect(0,1222,W,6);
-      g.textAlign='center';text('クマ先生のトレログ　筋トレ記録',W/2,1305,48,'#fff');g.textAlign='left';
+      const [,m,d]=date.split('-').map(Number),wd='日月火水木金土'[new Date(date+'T00:00:00Z').getUTCDay()];
+      // The whole menu: every exercise with its sets, smaller when there are many. More than ten end in one line.
+      const MAX=10,shown=day.length>MAX?day.slice(0,MAX-1):day,n=shown.length+(day.length>MAX?1:0);
+      function menu(x,y,w,h){
+        const rh=Math.min(150,h/n),big=Math.min(54,rh*.44),small=Math.min(40,rh*.35),y0=y+(h-rh*n)/2;
+        shown.forEach((e,i)=>{
+          const ty=y0+rh*i,best=bests.has(e.id),s=big*.56;g.font=`900 ${s}px ${FONT}`;const tw=best?g.measureText('自己ベスト').width+s*1.2:0,nx=text(String(e.exercise||''),x,ty+rh*.4,big,L.ink,900,w-(tw?tw+24:0));
+          if(best){round(x+nx+20,ty+rh*.4-big*.84,tw,big,big*.3,L.tag,0);text('自己ベスト',x+nx+20+s*.6,ty+rh*.4-big*.14,s,L.tagOn);}
+          const st=setText(e),parts=st.split('、');g.font=`700 ${small}px ${FONT}`;
+          // A long list of sets takes two lines when there is room.
+          if(rh>=116&&parts.length>2&&g.measureText(st).width>w){const k=Math.ceil(parts.length/2);text(parts.slice(0,k).join('、')+'、',x,ty+rh*.66,small*.84,L.sub,700,w);text(parts.slice(k).join('、'),x,ty+rh*.93,small*.84,L.sub,700,w);}
+          else text(st,x,ty+rh*.82,small,L.sub,700,w);if(i){g.fillStyle=L.rule;g.fillRect(x,ty,w,2);}
+        });
+        if(day.length>MAX)text(`ほか${day.length-MAX+1}種目`,x,y0+rh*(MAX-1)+rh*.62,big,L.sub);
+      }
+      text(date===today()?'今日の記録':'トレーニングの記録',64,104,42,'#fff');const w=text(`${m}月${d}日`,58,224,112,L.hi);text(`(${wd})`,58+w+18,224,56,'#fff');
+      const ch=Math.max(n===1?300:400,Math.min(740,n*104+40)),cy=1196-ch,room=Math.min(560,cy-262),rad=room/2;
+      halo(745,cy-rad+10,rad);stand(745,cy+4,580,room);
+      const say=bests.size?['自己ベスト','更新！']:day.length>2?[`${day.length}種目`,'やったよ！']:['今日も','ナイス！'],q=Math.min(1,room/300),by=cy-room+(room-190*q)/3;
+      round(56,by,350*q,190*q,34*q,'#fff');shape([[56+346*q,by+62*q],[56+384*q,by+92*q],[56+346*q,by+122*q]],'#fff');g.beginPath();g.moveTo(56+349*q,by+59*q);g.lineTo(56+386*q,by+92*q);g.lineTo(56+349*q,by+125*q);g.lineWidth=6;g.strokeStyle=INK;g.stroke();
+      text(say[0],56+34*q,by+80*q,52*q,INK,900,300*q);text(say[1],56+34*q,by+150*q,52*q,INK,900,300*q);
+      round(44,cy,W-88,ch,40,L.card,6,L.line);menu(84,cy+16,W-168,ch-32);
     }
-    return new Promise(r=>c.toBlob(r,photo?'image/jpeg':'image/png',.9));
+    g.fillStyle=L.foot;g.fillRect(0,1226,W,124);g.fillStyle=INK;g.fillRect(0,1222,W,6);
+    g.textAlign='center';text('クマ先生のトレログ　筋トレ記録',W/2,1305,48,L.on);
+    return new Promise(r=>c.toBlob(r,'image/png'));
   }
-  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo'}).format(new Date()),NOTE='写真も記録も、自分でシェアするまでどこにも送られません。メモは入りません。';
-  let file=null,url='',from=null,busy=false,date='';
+  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo'}).format(new Date()),NOTES=['自分でシェアするまで、どこにも送られません。メモは入りません。','自分でシェアするまで、どこにも送られません。'];
+  let file=null,url='',from=null,busy=false;
   // In the iPhone app the picture goes to the app's own share sheet.
   const app=()=>window.webkit?.messageHandlers?.torelogShare;
   const note=t=>{$('shareNote').textContent=t;};
-  async function show(photo){
-    const b=await draw(date,photo);if(!b)return false;
-    file=new File([b],`torelog-${date}.${photo?'jpg':'png'}`,{type:b.type});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);img.src=url;const [,m,d]=date.split('-').map(Number);
-    img.alt=`${m}月${d}日のメニューを${photo?'写真に重ねた':'クマ先生とまとめた'}画像`;note(NOTE);$('shareBear').setAttribute('aria-pressed',String(!photo));
+  async function open(date,month,button){
+    if(busy||!box.hidden)return;busy=true;let b;
+    try{b=await draw(date,month);}catch(e){}finally{busy=false;}
+    if(!b)return window.torelogNotify?.('画像を作れませんでした。もう一度ためしてね');
+    const [,m,d]=(date||'').split('-').map(Number),name=month?`${month.y}-${String(month.m).padStart(2,'0')}`:date;
+    file=new File([b],`torelog-${name}.png`,{type:b.type});url=URL.createObjectURL(b);img.src=url;
+    img.alt=month?`${month.y}年${month.m}月のカレンダーの画像。${month.days.filter(Boolean).length}日トレーニング`:`${m}月${d}日の記録の画像`;$('shareTitle').textContent=month?'カレンダーをシェア':'記録をシェア';note(NOTES[month?1:0]);
     let can=false;try{can=matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[file]});}catch(e){}
-    $('shareGo').textContent=can||app()?'シェアする':'画像を保存';return true;
-  }
-  async function open(day,button){
-    if(busy||!box.hidden)return;busy=true;date=day;
-    try{if(!await show())return;}catch(e){return window.torelogNotify?.('画像を作れませんでした。もう一度ためしてね');}finally{busy=false;}
+    $('shareGo').textContent=can||app()?'シェアする':'画像を保存';
     from=button;box.hidden=false;document.querySelector('.page').inert=true;document.body.style.overflow='hidden';$('shareGo').focus({preventScroll:true});
   }
   function close(){if(box.hidden)return;box.hidden=true;document.querySelector('.page').inert=false;document.body.style.overflow='';img.removeAttribute('src');URL.revokeObjectURL(url);url='';file=null;from?.focus({preventScroll:true});}
-  // The photo is only read into this picture. It is not kept in the app.
-  async function usePhoto(input){
-    const f=input.files[0];input.value='';if(!f||busy||box.hidden)return;busy=true;note('写真に重ねています…');const u=URL.createObjectURL(f);
-    try{const p=new Image();p.src=u;await p.decode();await show(p);}catch(e){note('この写真は読みこめませんでした。別の写真をためしてね。');}finally{URL.revokeObjectURL(u);busy=false;}
-  }
-  for(const [b,i] of [['shareCamera','shareCameraFile'],['sharePick','sharePickFile']]){$(b).addEventListener('click',()=>$(i).click());$(i).addEventListener('change',()=>usePhoto($(i)));}
-  $('shareBear').addEventListener('click',async()=>{if(busy)return;busy=true;try{await show();}finally{busy=false;}});
   $('shareGo').addEventListener('click',async()=>{if(!file||busy)return;busy=true;try{
     if(app()){const u=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(file);});app().postMessage({filename:file.name,type:file.type,base64:u.slice(u.indexOf(',')+1)});return;}
     if(await window.torelogDownload(file.name,file,file.type)===true)close();}finally{busy=false;}});
   $('shareClose').addEventListener('click',close);
   box.addEventListener('click',e=>{if(e.target===box)close();});
   box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}else if(e.key==='Tab'){const l=[...box.querySelectorAll('button')],i=l.indexOf(document.activeElement);e.preventDefault();l[(i+(e.shiftKey?l.length-1:1))%l.length].focus();}});
-  // One button under each day's list, only when the day has records.
+  // A share mark beside each day's title and each calendar's month, only when there is something to show.
   for(const [list,button] of [['todayList','shareToday'],['historyList','shareHistory']]){
-    const l=$(list),b=$(button),show=()=>{const v=all(),date=l.dataset.date,has=v.some(x=>x.date===date);b.hidden=!has;if(has)b.textContent=date===today()?'今日のメニューをシェア':'この日のメニューをシェア';};
-    new MutationObserver(show).observe(l,{childList:true});b.addEventListener('click',()=>open(l.dataset.date,b));show();
+    const l=$(list),b=$(button),show=()=>{const date=l.dataset.date,has=all().some(x=>x.date===date);b.hidden=!has;if(has){const [,m,d]=date.split('-').map(Number);b.setAttribute('aria-label',(date===today()?'今日':`${m}月${d}日`)+'の記録をシェア');}};
+    new MutationObserver(show).observe(l,{childList:true});b.addEventListener('click',()=>open(l.dataset.date,null,b));show();
+  }
+  for(const [grid,button,which] of [['historyCalendar','shareMonth','history'],['calGrid','shareCal','parts']]){
+    const b=$(button),show=()=>{const v=window.torelogMonth(which);b.hidden=!v.days.some(Boolean);b.setAttribute('aria-label',`${v.m}月のカレンダーをシェア`);};
+    new MutationObserver(show).observe($(grid),{childList:true});b.addEventListener('click',()=>open('',window.torelogMonth(which),b));show();
   }
 })();
 </script>
